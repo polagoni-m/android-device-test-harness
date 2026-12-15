@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e '.[dev]'
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit tests (FakeAdb, no device)
+        run: python -m pytest tests/unit -v --junitxml=unit-junit.xml
+      - name: Device suite collects (skips without a device)
+        run: python -m pytest tests/device -q -rs --co
+      - name: Shell scripts parse
+        run: for f in scripts/*.sh; do bash -n "$f"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-junit
+          path: unit-junit.xml
+
+  probe-apk:
+    # Builds the probe APK with the SDK preinstalled on GitHub's Ubuntu image.
+    # The debug keystore is generated during the build and never committed.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+      - name: Build
+        run: scripts/build_probe_apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dth-probe-apk
+          path: app/build/dth-probe.apk
