@@ -3,8 +3,11 @@
 Every call goes through :meth:`AdbRunner.run`, which
 
 * bounds the call with a timeout (no adb call can hang a test run),
-* retries only *transport* failures (device offline, adb server restart, ...),
-  never a command that ran and returned a non-zero status,
+* retries only *transport* failures (device offline, adb server restart, ...)
+  and timeouts, never a command that ran and returned a non-zero status; a
+  command with side effects (``input``, ``am start``, ``install``, ``reboot``, ...)
+  is not retried after a timeout or a mid-command drop, because it may already
+  have taken effect on the device,
 * appends a :class:`CommandRecord` to ``history`` so a failing test can be
   replayed later from the exact command sequence (see :mod:`dth.repro`).
 
@@ -15,6 +18,7 @@ a scripted fake instead of a device (see :mod:`dth.fake`).
 from __future__ import annotations
 
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -25,17 +29,32 @@ from dataclasses import dataclass
 # (argv, timeout_s, stdin) -> (returncode, stdout, stderr); raises subprocess.TimeoutExpired
 Executor = Callable[[Sequence[str], float, str | None], "tuple[int, str, str]"]
 
-# stderr/stdout fragments that mean "the transport hiccuped", not "the command failed".
-TRANSIENT_MARKERS = (
+# stderr/stdout fragments meaning the command never reached the device: any
+# command, even one with side effects, can be retried after one of these.
+NOT_STARTED_MARKERS = (
     "device offline",
     "no devices/emulators found",
     "device not found",
     "device still authorizing",
+    "cannot connect to daemon",
+    "failed to get feature set",
+)
+# ... plus fragments meaning the transport dropped mid-command: the command may or
+# may not have run, so only idempotent commands are retried after these.
+TRANSIENT_MARKERS = NOT_STARTED_MARKERS + (
     "error: closed",
     "protocol fault",
-    "cannot connect to daemon",
     "connection reset",
-    "failed to get feature set",
+)
+
+# adb verbs / shell commands with side effects that must not run twice. A timed-out
+# `input tap` may already have been delivered; retrying it would inject a second tap.
+_NON_IDEMPOTENT_VERBS = frozenset(
+    {"install", "install-multiple", "uninstall", "reboot", "root", "unroot", "bugreport", "sideload"}
+)
+_NON_IDEMPOTENT_SHELL = re.compile(
+    r"^\s*(?:input\b|am\s+(?:start|start-activity|broadcast|crash|kill)\b|kill\b|"
+    r"reboot\b|pm\s+(?:install|uninstall|clear)\b|monkey\b)"
 )
 
 
@@ -106,9 +125,24 @@ def subprocess_executor(argv: Sequence[str], timeout: float, stdin: str | None) 
     return proc.returncode, proc.stdout, proc.stderr
 
 
-def is_transient(text: str) -> bool:
+def is_transient(text: str, idempotent: bool = True) -> bool:
     low = text.lower()
-    return any(m in low for m in TRANSIENT_MARKERS)
+    markers = TRANSIENT_MARKERS if idempotent else NOT_STARTED_MARKERS
+    return any(m in low for m in markers)
+
+
+def is_idempotent(args: Sequence[str]) -> bool:
+    """False for adb calls that change device state each time they run."""
+    if not args:
+        return True
+    verb = args[0]
+    if verb in _NON_IDEMPOTENT_VERBS:
+        return False
+    if verb == "emu":
+        return not (len(args) > 1 and args[1] == "kill")
+    if verb == "shell":
+        return not _NON_IDEMPOTENT_SHELL.match(" ".join(args[1:]))
+    return True
 
 
 class AdbRunner:
@@ -159,10 +193,15 @@ class AdbRunner:
         retries: int | None = None,
         check: bool = True,
         stdin: str | None = None,
+        idempotent: bool | None = None,
     ) -> AdbResult:
+        """Run one adb command. `idempotent` defaults to :func:`is_idempotent`; a
+        non-idempotent command is retried only if it provably never started."""
         argl = [str(a) for a in args]
         timeout = (self.default_timeout if timeout is None else timeout) * self.timeout_scale
         retries = self.retries if retries is None else retries
+        if idempotent is None:
+            idempotent = is_idempotent(argl)
         argv = self.base_argv() + argl
         last_err: AdbError | None = None
 
@@ -175,14 +214,14 @@ class AdbRunner:
                 dur = time.monotonic() - m0
                 self.history.append(CommandRecord(t0, argl, None, dur, attempt))
                 last_err = AdbTimeout(f"timeout after {timeout:.0f}s: {self.display(argl)}")
-                if attempt <= retries:
+                if idempotent and attempt <= retries:
                     self.sleep(self.retry_delay)
                     continue
                 raise last_err from None
             dur = time.monotonic() - m0
             self.history.append(CommandRecord(t0, argl, rc, dur, attempt))
             result = AdbResult(argv, rc, out, err, dur, attempt)
-            if rc != 0 and is_transient(err + out) and attempt <= retries:
+            if rc != 0 and is_transient(err + out, idempotent) and attempt <= retries:
                 last_err = AdbError(f"transient adb failure: {(err or out).strip()}", result)
                 self.sleep(self.retry_delay)
                 continue

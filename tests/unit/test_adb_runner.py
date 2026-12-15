@@ -2,7 +2,7 @@ import subprocess
 
 import pytest
 
-from dth.adb import AdbError, AdbRunner, AdbTimeout, is_transient, subprocess_executor
+from dth.adb import AdbError, AdbRunner, AdbTimeout, is_idempotent, is_transient, subprocess_executor
 from dth.fake import FakeAdb, timeout_exc
 
 
@@ -80,10 +80,54 @@ def test_mark_and_since():
     assert [h.argv[1] for h in r.since(m)] == ["b", "c"]
 
 
+def test_side_effecting_command_is_not_retried_after_timeout():
+    # The first `input tap` may have been delivered before adb timed out.
+    fake = FakeAdb().on(r"^shell input tap", timeout_exc(), (0, "", ""))
+    r = runner(fake)
+    with pytest.raises(AdbTimeout):
+        r.run("shell", "input tap 10 20")
+    assert len(fake.calls) == 1
+
+
+def test_install_is_not_retried_after_mid_command_drop():
+    fake = FakeAdb().on(r"^install ", (1, "", "error: closed"), (0, "Success\n", ""))
+    r = runner(fake)
+    with pytest.raises(AdbError):
+        r.run("install", "-r", "x.apk")
+    assert len(fake.calls) == 1
+
+
+def test_side_effecting_command_is_retried_if_it_never_started():
+    fake = FakeAdb().on(r"^shell input keyevent", (1, "", "error: device offline"), (0, "", ""))
+    r = runner(fake)
+    assert r.run("shell", "input keyevent 66").ok
+    assert len(fake.calls) == 2
+
+
+def test_idempotent_override():
+    fake = FakeAdb().on(r"^shell input tap", timeout_exc(), (0, "", ""))
+    assert runner(fake).run("shell", "input tap 1 2", idempotent=True).ok
+
+
+def test_is_idempotent():
+    assert is_idempotent(["shell", "getprop sys.boot_completed"])
+    assert is_idempotent(["shell", "am force-stop dev.dth.probe"])
+    assert is_idempotent(["shell", "dumpsys battery set level 15"])
+    assert is_idempotent(["emu", "sensor", "set", "acceleration", "0:9.81:0"])
+    assert not is_idempotent(["shell", "input tap 1 2"])
+    assert not is_idempotent(["shell", "am start -W -n a/.B"])
+    assert not is_idempotent(["shell", "kill -SEGV 123"])
+    assert not is_idempotent(["install", "-r", "x.apk"])
+    assert not is_idempotent(["reboot"])
+
+
 def test_is_transient():
     assert is_transient("error: no devices/emulators found")
     assert is_transient("adb: device offline")
     assert not is_transient("Failure [INSTALL_FAILED_VERSION_DOWNGRADE]")
+    assert is_transient("error: closed")
+    assert not is_transient("error: closed", idempotent=False)
+    assert is_transient("error: device offline", idempotent=False)
 
 
 def test_real_subprocess_timeout_is_enforced():
