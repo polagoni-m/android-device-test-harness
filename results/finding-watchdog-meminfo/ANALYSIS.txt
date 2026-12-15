@@ -1,0 +1,44 @@
+Finding: `dumpsys meminfo` under software CPU emulation triggers a system_server watchdog restart
+=================================================================================================
+
+Setup: Android Emulator (AVD), stock system-images;android-34;default;x86_64 (userdebug),
+started with `-accel off` (TCG software CPU emulation, no KVM available to this user).
+
+What happened
+-------------
+While exploring the device, the harness ran `dumpsys -t 90 meminfo`. The next test
+(`adb install`) failed with:
+
+    cmd: Failure calling service package: Broken pipe (32)
+    cmd: Can't find service: package
+
+How it was isolated (all black-box, over adb)
+---------------------------------------------
+1. `logcat -b crash` showed a burst of `DeadSystemException: The system died` in
+   systemui, phone, permissioncontroller and networkstack  -> system_server died.
+2. `logcat -b events` (boot_progress_events.txt) shows a second
+   `boot_progress_start` at 09:16:43 without a kernel reboot (/proc/uptime kept
+   counting): a framework soft restart, not a reboot.
+3. logcat (logcat_watchdog_excerpt.txt):
+       Watchdog: *** WATCHDOG KILLING SYSTEM PROCESS: Blocked in handler on ActivityManager
+       (ActivityManager) for 99s
+   with the ActivityManager handler waiting to lock ActivityManagerService.
+4. The watchdog's all-thread dump from dropbox (`dumpsys dropbox --print
+   system_server_watchdog`, dropbox_system_server_watchdog.txt) shows the
+   binder thread serving the dump inside
+       ActivityManagerService.dumpApplicationMemoryUsage -> android.os.Debug.getMemoryInfo
+   while other threads wait on the ProcessCpuTracker lock it holds.
+
+Cause: per-process memory accounting reads /proc/<pid>/smaps of every process.
+With software CPU emulation this takes long enough that ActivityManager's
+handler stays blocked past the 60 s watchdog timeout, so the Watchdog kills
+system_server and zygote restarts it.
+
+Consequence for the harness
+---------------------------
+* `dumpsys meminfo` is no longer used by tests or repro snapshots.
+* The kernel memory probe compares /proc/meminfo with sysinfo(2) (`free`) instead.
+* `AndroidDevice.dumpsys()` passes `-t` so slow dumps are bounded by dumpsys itself.
+
+This is a property of running on a heavily slowed (TCG) emulator; it was not
+reproduced with hardware acceleration because none was available here.

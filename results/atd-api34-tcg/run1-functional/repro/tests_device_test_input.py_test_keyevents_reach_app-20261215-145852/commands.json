@@ -1,0 +1,668 @@
+[
+ {
+  "started_at": 1797364455.419,
+  "argv": [
+   "shell",
+   "am force-stop dev.dth.probe"
+  ],
+  "returncode": 0,
+  "duration_s": 3.408,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364458.826,
+  "argv": [
+   "logcat",
+   "-b",
+   "main",
+   "-b",
+   "system",
+   "-b",
+   "crash",
+   "-b",
+   "events",
+   "-c"
+  ],
+  "returncode": 0,
+  "duration_s": 1.743,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364460.569,
+  "argv": [
+   "shell",
+   "input keyevent KEYCODE_WAKEUP"
+  ],
+  "returncode": 0,
+  "duration_s": 2.975,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364464.446,
+  "argv": [
+   "shell",
+   "wm dismiss-keyguard"
+  ],
+  "returncode": 0,
+  "duration_s": 3.095,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364467.541,
+  "argv": [
+   "shell",
+   "input keyevent KEYCODE_MENU"
+  ],
+  "returncode": 0,
+  "duration_s": 2.447,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364469.988,
+  "argv": [
+   "shell",
+   "am start -W -n dev.dth.probe/.MainActivity --es mode idle"
+  ],
+  "returncode": 0,
+  "duration_s": 13.384,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364483.372,
+  "argv": [
+   "logcat",
+   "-d",
+   "-v",
+   "threadtime",
+   "-b",
+   "main",
+   "-b",
+   "system",
+   "-b",
+   "crash"
+  ],
+  "returncode": 0,
+  "duration_s": 1.566,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364484.938,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.38,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364487.318,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.896,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364491.213,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.472,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364493.686,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.668,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364498.253,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.6,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364500.853,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.472,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364505.325,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.276,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364509.601,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.587,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364515.187,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.803,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364518.99,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.462,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364523.452,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 6.532,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364530.967,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.257,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364535.224,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.774,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364538.998,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.301,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364543.299,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.455,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364547.754,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.718,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364552.472,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.766,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364555.237,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.663,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364558.9,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 1.869,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364560.769,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 1.771,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364564.452,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.94,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364567.392,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.223,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364570.616,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.757,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364573.373,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.471,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364576.844,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.208,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364580.052,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.557,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364584.61,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.82,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364588.43,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.786,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364594.215,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.964,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364599.103,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.742,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364603.845,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.606,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364607.451,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.0,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364611.451,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.633,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364615.084,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.504,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364619.588,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.379,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364623.968,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.783,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364628.75,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.028,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364633.702,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.544,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364638.246,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.309,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364641.555,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.064,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364645.619,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.691,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364649.31,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.605,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364653.916,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.835,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364657.751,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 5.132,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364664.812,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 5.001,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364669.813,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.765,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364675.579,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 2.591,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364678.17,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.392,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364682.562,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.021,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364686.582,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.505,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364691.087,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.015,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364695.102,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.545,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364701.567,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 5.185,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364706.752,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.713,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364712.466,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 5.086,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364717.551,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 3.983,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364722.535,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.674,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797364727.209,
+  "argv": [
+   "shell",
+   "dumpsys window | grep -E 'mCurrentFocus='"
+  ],
+  "returncode": 0,
+  "duration_s": 4.332,
+  "attempt": 1
+ }
+]

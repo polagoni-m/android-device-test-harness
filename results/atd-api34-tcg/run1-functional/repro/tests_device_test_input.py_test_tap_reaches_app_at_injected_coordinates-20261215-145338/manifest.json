@@ -1,0 +1,24 @@
+{
+ "nodeid": "tests/device/test_input.py::test_tap_reaches_app_at_injected_coordinates",
+ "created": "20261215-145338",
+ "serial": "emulator-5554",
+ "files": {
+  "repro.sh": 853,
+  "commands.json": 16725,
+  "failure.txt": 2151,
+  "getprop.txt": 36017,
+  "logcat_all.txt": 1800107,
+  "logcat_crash.txt": 0,
+  "dumpsys_battery.txt": 329,
+  "dumpsys_connectivity.txt": 30062,
+  "dumpsys_activity.txt": 21853,
+  "dumpsys_sensorservice.txt": 9968,
+  "dumpsys_power.txt": 59709,
+  "window_focus.txt": 279,
+  "tombstones.txt": 8,
+  "uptime_and_kernel.txt": 317,
+  "dmesg_tail.txt": 32711
+ },
+ "errors": {},
+ "snapshot_commands": 13
+}

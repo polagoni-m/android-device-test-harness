@@ -1,0 +1,4 @@
+cycle,to_adb_s,to_boot_completed_s,to_ready_s,enable_screen_ms,crash_buffer_entries,system_server_crashes
+1,72.67,173.27,178.28,160534,0,0
+2,70.79,179.49,184.92,166141,0,0
+3,75.69,183.45,189.25,169763,0,0

@@ -1,0 +1,300 @@
+[11478.346318] binder: undelivered transaction 44677, process died.
+[11478.346341] binder: undelivered transaction 44797, process died.
+[11478.346401] binder: undelivered transaction 44904, process died.
+[11478.346425] binder: undelivered transaction 45985, process died.
+[11478.346712] binder: undelivered transaction 38296, process died.
+[11486.963621] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11505.909471] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11545.544773] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11545.617914] init: starting service 'artd'...
+[11546.041516] init: ... started service 'artd' has pid 2561
+[11546.042269] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 152 (/system/bin/servicemanager)
+[11546.606654] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11546.621829] init: service 'artd' requested start, but it is already running (flags: 134)
+[11546.622080] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 152 (/system/bin/servicemanager)
+[11546.814130] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11546.849397] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[11553.165308] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[11553.181846] servicemanager: Unregistering artd
+[11553.182169] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11553.234681] init: Service 'artd' (pid 2561) exited with status 0 oneshot service took 7.542000 seconds in background
+[11553.235091] init: Sending signal 9 to service 'artd' (pid 2561) process group...
+[11553.250335] libprocessgroup: Successfully killed process cgroup uid 1082 pid 2561 in 14ms
+[11558.217390] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11559.326762] logd: logdr: UID=0 GID=0 PID=2629 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11560.052715] logd: logdr: UID=0 GID=0 PID=2634 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11560.842810] binder: undelivered transaction 87221, process died.
+[11565.926309] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11568.224631] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11569.575610] logd: logdr: UID=0 GID=0 PID=2693 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[11577.048785] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11578.073650] logd: logdr: UID=0 GID=0 PID=2759 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11579.602137] logd: logdr: UID=0 GID=0 PID=2770 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11581.232887] logd: logdr: UID=0 GID=0 PID=2777 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11582.969380] logd: logdr: UID=0 GID=0 PID=2780 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11584.620785] logd: logdr: UID=10108 GID=10108 PID=2773 n tail=500 logMask=8 pid=2734 start=0ns deadline=0ns
+[11584.640910] logd: logdr: UID=10108 GID=10108 PID=2773 n tail=500 logMask=1 pid=2734 start=0ns deadline=0ns
+[11584.817836] logd: logdr: UID=0 GID=0 PID=2783 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11585.677170] init: Untracked pid 2773 exited with status 0
+[11585.677655] init: Untracked pid 2773 did not have an associated service entry and will not be reaped
+[11585.710798] binder: undelivered transaction 89118, process died.
+[11585.711164] binder: undelivered transaction 89119, process died.
+[11585.729106] logd: logdr: UID=0 GID=0 PID=2788 n tail=0 logMask=9 pid=0 start=0ns deadline=0ns
+[11585.917250] init: Untracked pid 2776 exited with status 0
+[11585.917470] init: Untracked pid 2776 did not have an associated service entry and will not be reaped
+[11588.064641] logd: logdr: UID=0 GID=0 PID=2800 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11589.484941] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11589.495593] init: starting service 'artd'...
+[11589.570506] init: ... started service 'artd' has pid 2813
+[11589.570898] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 152 (/system/bin/servicemanager)
+[11589.858230] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11589.883280] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[11598.178361] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[11598.202338] servicemanager: Unregistering artd
+[11598.202787] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11598.243073] init: Service 'artd' (pid 2813) exited with status 0 oneshot service took 8.725000 seconds in background
+[11598.243662] init: Sending signal 9 to service 'artd' (pid 2813) process group...
+[11598.246807] libprocessgroup: Successfully killed process cgroup uid 1082 pid 2813 in 1ms
+[11601.419468] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11602.666479] logd: logdr: UID=0 GID=0 PID=2877 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11603.167065] logd: logdr: UID=0 GID=0 PID=2880 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11604.042944] binder: undelivered transaction 91054, process died.
+[11611.538724] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11611.642679] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11612.891654] healthd: battery l=37 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11614.304709] healthd: battery l=5 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11615.298518] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11616.283540] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=
+[11617.336036] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11619.510308] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11619.549417] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11625.819839] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11627.109745] logd: logdr: UID=0 GID=0 PID=2998 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11635.770891] logd: logdr: UID=0 GID=0 PID=3026 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11659.290384] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11661.854429] logd: logdr: UID=0 GID=0 PID=3085 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11670.012828] logd: logdr: UID=0 GID=0 PID=3109 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11672.301958] binder: undelivered transaction 94032, process died.
+[11677.545353] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11683.374803] init: Unable to set property 'ro.build.version.sdk' from uid:0 gid:0 pid:3129: Read-only property was already set
+[11710.637347] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11712.979494] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11714.129134] wlan0: deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+[11715.419345] init: Service 'wpa_supplicant' (pid 812) exited with status 0 oneshot service took 11570.715820 seconds in background
+[11715.429609] init: Sending signal 9 to service 'wpa_supplicant' (pid 812) process group...
+[11715.461333] libprocessgroup: Successfully killed process cgroup uid 0 pid 812 in 1ms
+[11715.531174] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11720.482936] binder: undelivered transaction 38294, process died.
+[11720.483112] binder: undelivered transaction 38471, process died.
+[11720.483195] binder: undelivered transaction 38586, process died.
+[11720.483232] binder: undelivered transaction 39700, process died.
+[11720.483256] binder: undelivered transaction 44675, process died.
+[11720.483291] binder: undelivered transaction 44795, process died.
+[11720.483312] binder: undelivered transaction 44902, process died.
+[11720.483333] binder: undelivered transaction 45983, process died.
+[11720.483353] binder: undelivered transaction 85623, process died.
+[11720.483404] binder: undelivered transaction 85729, process died.
+[11722.402649] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11722.453889] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11722.765152] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11723.850073] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11724.671154] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11724.681921] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11724.701160] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11724.777389] init: starting service 'wpa_supplicant'...
+[11724.846992] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[11725.069111] init: ... started service 'wpa_supplicant' has pid 3332
+[11725.069642] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11725.842499] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11725.877579] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[11725.878011] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11726.917956] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11727.029518] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[11727.029955] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11727.447388] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11727.533766] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11729.541427] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11737.259648] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11737.425675] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11737.451519] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11737.595440] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11737.870114] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11738.189929] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11738.601179] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11740.393189] wlan0: authenticate with 02:15:b2:00:00:01
+[11740.393732] wlan0: No basic rates, using min rate instead
+[11740.395491] wlan0: send auth to 02:15:b2:00:00:01 (try 1/3)
+[11740.405228] wlan0: authenticated
+[11740.428816] wlan0: associate with 02:15:b2:00:00:01 (try 1/3)
+[11740.452675] wlan0: RX AssocResp from 02:15:b2:00:00:01 (capab=0x1 status=0 aid=1)
+[11740.452990] wlan0: No basic rates, using min rate instead
+[11740.454332] wlan0: associated
+[11757.933238] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11758.035548] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11758.278938] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11758.827773] wlan0: deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+[11760.494813] init: Service 'wpa_supplicant' (pid 3332) exited with status 0 oneshot service took 35.563999 seconds in background
+[11760.495439] init: Sending signal 9 to service 'wpa_supplicant' (pid 3332) process group...
+[11760.549544] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11760.658028] libprocessgroup: Successfully killed process cgroup uid 0 pid 3332 in 161ms
+[11767.925957] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11767.944941] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11768.414367] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11769.096684] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11769.310765] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11769.322137] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11769.336552] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11769.393316] init: starting service 'wpa_supplicant'...
+[11769.482408] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[11769.729622] init: ... started service 'wpa_supplicant' has pid 3488
+[11769.730620] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11770.437507] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11770.486151] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[11770.486584] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11770.845421] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11770.901056] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11771.609705] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11773.441159] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11773.586818] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11773.645104] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11773.697455] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11773.786662] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11773.830385] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11777.995459] wlan0: authenticate with 02:15:b2:00:00:01
+[11778.006871] wlan0: No basic rates, using min rate instead
+[11778.025117] wlan0: send auth to 02:15:b2:00:00:01 (try 1/3)
+[11778.037378] wlan0: authenticated
+[11778.073387] wlan0: associate with 02:15:b2:00:00:01 (try 1/3)
+[11778.077054] wlan0: RX AssocResp from 02:15:b2:00:00:01 (capab=0x1 status=0 aid=1)
+[11778.077274] wlan0: No basic rates, using min rate instead
+[11778.089120] wlan0: associated
+[11778.814360] binder: 573:684 ioctl 400c620e 73c55f5b2700 returned -11
+[11785.394350] logd: logdr: UID=1002 GID=1002 PID=3462 n tail=500 logMask=8 pid=3358 start=0ns deadline=0ns
+[11785.467050] logd: logdr: UID=1002 GID=1002 PID=3462 n tail=500 logMask=1 pid=3358 start=0ns deadline=0ns
+[11789.568535] init: Untracked pid 3462 exited with status 0
+[11789.568835] init: Untracked pid 3462 did not have an associated service entry and will not be reaped
+[11790.010425] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11790.148754] init: Untracked pid 3467 exited with status 0
+[11790.148955] init: Untracked pid 3467 did not have an associated service entry and will not be reaped
+[11790.346592] wlan0: deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+[11791.129303] init: Service 'wpa_supplicant' (pid 3488) exited with status 0 oneshot service took 21.606001 seconds in background
+[11791.129522] init: Sending signal 9 to service 'wpa_supplicant' (pid 3488) process group...
+[11791.130512] libprocessgroup: Successfully killed process cgroup uid 0 pid 3488 in 0ms
+[11791.165098] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11795.125519] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11795.127287] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11795.363249] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11795.898122] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11796.134759] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11796.162301] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11796.173665] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11796.214337] init: starting service 'wpa_supplicant'...
+[11796.233727] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[11796.432745] init: ... started service 'wpa_supplicant' has pid 3601
+[11796.433014] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11797.197452] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11797.265353] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[11797.265558] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11797.462645] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11797.691036] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11797.825172] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11798.306470] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.241770] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.398450] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.453729] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.525614] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.589023] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.618712] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11799.839512] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11799.854146] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11804.686131] wlan0: authenticate with 02:15:b2:00:00:01
+[11804.686300] wlan0: No basic rates, using min rate instead
+[11804.700792] wlan0: send auth to 02:15:b2:00:00:01 (try 1/3)
+[11804.716457] wlan0: authenticated
+[11804.752956] wlan0: associate with 02:15:b2:00:00:01 (try 1/3)
+[11804.768684] wlan0: RX AssocResp from 02:15:b2:00:00:01 (capab=0x1 status=0 aid=1)
+[11804.769070] wlan0: No basic rates, using min rate instead
+[11804.770796] wlan0: associated
+[11820.526729] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11823.417915] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11827.765243] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11828.243761] wlan0: deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+[11828.967254] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11828.973265] init: Service 'wpa_supplicant' (pid 3601) exited with status 0 oneshot service took 32.660999 seconds in background
+[11828.973647] init: Sending signal 9 to service 'wpa_supplicant' (pid 3601) process group...
+[11828.990868] libprocessgroup: Successfully killed process cgroup uid 0 pid 3601 in 10ms
+[11833.867677] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11833.899101] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11833.917041] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11834.014111] init: starting service 'wpa_supplicant'...
+[11834.033705] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[11834.266191] init: ... started service 'wpa_supplicant' has pid 3798
+[11834.266657] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11834.978468] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11835.021177] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[11835.021404] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 152 (/system/bin/servicemanager)
+[11835.442470] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[11835.478798] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11836.095375] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11838.253041] wlan0: authenticate with 02:15:b2:00:00:01
+[11838.253463] wlan0: No basic rates, using min rate instead
+[11838.255085] wlan0: send auth to 02:15:b2:00:00:01 (try 1/3)
+[11838.272980] wlan0: authenticated
+[11838.315384] wlan0: associate with 02:15:b2:00:00:01 (try 1/3)
+[11838.336801] wlan0: RX AssocResp from 02:15:b2:00:00:01 (capab=0x1 status=0 aid=1)
+[11838.337009] wlan0: No basic rates, using min rate instead
+[11838.389929] wlan0: associated
+[11838.506435] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11838.529641] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11842.946835] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[11849.853331] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11849.859260] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11857.465563] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11867.071456] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11868.837912] logd: logdr: UID=0 GID=0 PID=3971 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11871.542570] logd: logdr: UID=0 GID=0 PID=3979 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11871.816978] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11871.845358] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11874.172831] logd: logdr: UID=0 GID=0 PID=3999 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11874.980605] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11877.398977] logd: logdr: UID=0 GID=0 PID=4010 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11878.981035] logd: logdr: UID=0 GID=0 PID=4018 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11880.724022] logd: logdr: UID=0 GID=0 PID=4026 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11881.697725] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11881.736711] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11889.105557] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11889.141097] init: starting service 'artd'...
+[11889.307551] init: ... started service 'artd' has pid 4069
+[11889.314064] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 152 (/system/bin/servicemanager)
+[11890.226426] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[11890.259825] init: service 'artd' requested start, but it is already running (flags: 134)
+[11890.278795] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 152 (/system/bin/servicemanager)
+[11890.422759] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11890.482922] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[11903.163129] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[11903.200448] servicemanager: Unregistering artd
+[11903.200929] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[11903.309727] init: Service 'artd' (pid 4069) exited with status 0 oneshot service took 14.132000 seconds in background
+[11903.310230] init: Sending signal 9 to service 'artd' (pid 4069) process group...
+[11903.351771] libprocessgroup: Successfully killed process cgroup uid 1082 pid 4069 in 40ms
+[11909.996828] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11910.022671] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11917.465124] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11917.763087] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11917.785019] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11937.234119] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11937.242115] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11943.769006] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11943.787501] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11970.394925] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[11970.442695] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[11977.461026] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[11978.722688] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11978.737187] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[11978.963412] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[11981.358798] logd: logdr: UID=0 GID=0 PID=4444 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[11982.431942] logd: logdr: UID=0 GID=0 PID=4447 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[11985.947457] logd: logdr: UID=0 GID=0 PID=4456 n tail=0 logMask=1d pid=0 start=0ns deadline=0ns
+[11988.095361] logd: logdr: UID=0 GID=0 PID=4460 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[12000.834053] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[12000.842058] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.

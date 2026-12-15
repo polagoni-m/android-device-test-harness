@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- ~/ws/android-device-test-harness/.venv/bin/python
+rootdir: ~/ws/android-device-test-harness
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/device/test_repro_demo.py::test_demo_probe_should_not_crash FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_demo_probe_should_not_crash _______________________
+
+device = <dth.device.AndroidDevice object at 0x7f14c7fe7b00>
+launch = <function launch.<locals>._launch at 0x7f14c7cfab60>, scale = 4.0
+
+    @pytest.mark.demo
+    @pytest.mark.skipif(os.environ.get("DTH_DEMO") != "1", reason="set DTH_DEMO=1 to run the repro demo")
+    def test_demo_probe_should_not_crash(device, launch, scale):
+        launch("crash")
+        try:
+            device.wait_for_log(r"FATAL EXCEPTION", timeout=30 * scale, buffers=("crash",))
+        except DeviceTimeout:
+            pass
+        crashes = [c for c in device.crashes() if c.process == "dev.dth.probe"]
+>       assert crashes == [], f"probe crashed: {crashes[0].summary if crashes else ''}"
+E       AssertionError: probe crashed: java.lang.IllegalStateException: DTH_PROBE intentional crash
+E       assert [Crash(kind='....java:971)'])] == []
+E         
+E         Left contains one more item: Crash(kind='java', process='dev.dth.probe', pid=4395, signal=None, summary='java.lang.IllegalStateException: DTH_PROBE... '12-15 18:42:08.001  4395  4395 E AndroidRuntime: \tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)'])
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     Crash(...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/device/test_repro_demo.py:24: AssertionError
+------------------------------- dth repro bundle -------------------------------
+~/ws/android-device-test-harness/results/atd-api34-tcg/repro-demo/tests_device_test_repro_demo.py_test_demo_probe_should_not_crash-20261215-184219
+=========================== short test summary info ============================
+FAILED tests/device/test_repro_demo.py::test_demo_probe_should_not_crash - As...
+======================== 1 failed in 104.60s (0:01:44) =========================

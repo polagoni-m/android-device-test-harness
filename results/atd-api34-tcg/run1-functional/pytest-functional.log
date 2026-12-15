@@ -1,0 +1,139 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- ~/ws/android-device-test-harness/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/ws/android-device-test-harness
+configfile: pyproject.toml
+collecting ... collected 21 items / 3 deselected / 18 selected
+
+tests/device/test_app_lifecycle.py::test_install_and_cold_launch PASSED  [  5%]
+tests/device/test_app_lifecycle.py::test_java_crash_is_detected PASSED   [ 11%]
+tests/device/test_app_lifecycle.py::test_native_crash_detected PASSED    [ 16%]
+tests/device/test_app_lifecycle.py::test_reinstall_keeps_package_and_clears_crash PASSED [ 22%]
+tests/device/test_battery.py::test_framework_override_does_not_touch_hal PASSED [ 27%]
+tests/device/test_battery.py::test_emulated_battery_flows_through_hal PASSED [ 33%]
+tests/device/test_input.py::test_tap_reaches_app_at_injected_coordinates FAILED [ 38%]
+tests/device/test_input.py::test_keyevents_reach_app FAILED              [ 44%]
+tests/device/test_kernel_probe.py::test_kernel_version_consistent PASSED [ 50%]
+tests/device/test_kernel_probe.py::test_build_props PASSED               [ 55%]
+tests/device/test_kernel_probe.py::test_meminfo_two_kernel_interfaces_agree PASSED [ 61%]
+tests/device/test_kernel_probe.py::test_selinux_enforcing PASSED         [ 66%]
+tests/device/test_kernel_probe.py::test_dmesg_readable_as_root PASSED    [ 72%]
+tests/device/test_kernel_probe.py::test_hal_services_registered PASSED   [ 77%]
+tests/device/test_network.py::test_airplane_mode_toggle_recovers PASSED  [ 83%]
+tests/device/test_network.py::test_wifi_toggle_reports_state PASSED      [ 88%]
+tests/device/test_sensors.py::test_accelerometer_values_reach_app PASSED [ 94%]
+tests/device/test_sensors.py::test_sensorservice_lists_core_sensors PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_tap_reaches_app_at_injected_coordinates _________________
+
+device = <dth.device.AndroidDevice object at 0x774972221be0>
+launch = <function launch.<locals>._launch at 0x77497220ae80>
+metrics = {'started': '2026-12-15T14:44:24', 'timeout_scale': 4.0, 'app': {'install_s': 2.47, 'cold_launch_total_ms': 13639, 'la... crash'}, 'native': {'pid': 9547, 'signal': 'SIGSEGV', 'tombstone_file': None, 'tombstoned_notify_failed': True}}, ...}
+scale = 4.0
+
+    def test_tap_reaches_app_at_injected_coordinates(device, launch, metrics, scale):
+        launch("idle")
+        device.wait_for_log(r"DTH_PROBE.*STARTED", timeout=60 * scale)
+>       _wait_probe_focused(device, 60 * scale)
+
+tests/device/test_input.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/device/test_input.py:29: in _wait_probe_focused
+    wait_until(focused, timeout, interval=1.0, what="probe window to have input focus")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+predicate = <function _wait_probe_focused.<locals>.focused at 0x774972208ea0>
+timeout = 240.0, interval = 1.0, what = 'probe window to have input focus'
+clock = <built-in function monotonic>, sleep = <built-in function sleep>
+
+    def wait_until(
+        predicate: Callable[[], bool],
+        timeout: float,
+        interval: float = 1.0,
+        what: str = "condition",
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> float:
+        """Poll `predicate` until true; return elapsed seconds or raise DeviceTimeout."""
+        start = clock()
+        while True:
+            try:
+                if predicate():
+                    return clock() - start
+            except (AdbError, AdbTimeout):
+                pass  # transport errors while polling are expected (e.g. mid-reboot)
+            if clock() - start > timeout:
+>               raise DeviceTimeout(f"timed out after {timeout:.0f}s waiting for {what}")
+E               dth.device.DeviceTimeout: timed out after 240s waiting for probe window to have input focus
+
+dth/device.py:50: DeviceTimeout
+------------------------------- dth repro bundle -------------------------------
+~/ws/android-device-test-harness/results/atd-api34-tcg/repro/tests_device_test_input.py_test_tap_reaches_app_at_injected_coordinates-20261215-145338
+___________________________ test_keyevents_reach_app ___________________________
+
+device = <dth.device.AndroidDevice object at 0x774972221be0>
+launch = <function launch.<locals>._launch at 0x77497224d1c0>
+metrics = {'started': '2026-12-15T14:44:24', 'timeout_scale': 4.0, 'app': {'install_s': 2.47, 'cold_launch_total_ms': 13639, 'la... crash'}, 'native': {'pid': 9547, 'signal': 'SIGSEGV', 'tombstone_file': None, 'tombstoned_notify_failed': True}}, ...}
+scale = 4.0
+
+    def test_keyevents_reach_app(device, launch, metrics, scale):
+        launch("idle")
+        device.wait_for_log(r"DTH_PROBE.*STARTED", timeout=60 * scale)
+>       _wait_probe_focused(device, 60 * scale)
+
+tests/device/test_input.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/device/test_input.py:29: in _wait_probe_focused
+    wait_until(focused, timeout, interval=1.0, what="probe window to have input focus")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+predicate = <function _wait_probe_focused.<locals>.focused at 0x77497224cfe0>
+timeout = 240.0, interval = 1.0, what = 'probe window to have input focus'
+clock = <built-in function monotonic>, sleep = <built-in function sleep>
+
+    def wait_until(
+        predicate: Callable[[], bool],
+        timeout: float,
+        interval: float = 1.0,
+        what: str = "condition",
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> float:
+        """Poll `predicate` until true; return elapsed seconds or raise DeviceTimeout."""
+        start = clock()
+        while True:
+            try:
+                if predicate():
+                    return clock() - start
+            except (AdbError, AdbTimeout):
+                pass  # transport errors while polling are expected (e.g. mid-reboot)
+            if clock() - start > timeout:
+>               raise DeviceTimeout(f"timed out after {timeout:.0f}s waiting for {what}")
+E               dth.device.DeviceTimeout: timed out after 240s waiting for probe window to have input focus
+
+dth/device.py:50: DeviceTimeout
+------------------------------- dth repro bundle -------------------------------
+~/ws/android-device-test-harness/results/atd-api34-tcg/repro/tests_device_test_input.py_test_keyevents_reach_app-20261215-145852
+==================================== PASSES ====================================
+- generated xml file: ~/ws/android-device-test-harness/results/atd-api34-tcg/junit-functional.xml -
+=========================== short test summary info ============================
+PASSED tests/device/test_app_lifecycle.py::test_install_and_cold_launch
+PASSED tests/device/test_app_lifecycle.py::test_java_crash_is_detected
+PASSED tests/device/test_app_lifecycle.py::test_native_crash_detected
+PASSED tests/device/test_app_lifecycle.py::test_reinstall_keeps_package_and_clears_crash
+PASSED tests/device/test_battery.py::test_framework_override_does_not_touch_hal
+PASSED tests/device/test_battery.py::test_emulated_battery_flows_through_hal
+PASSED tests/device/test_kernel_probe.py::test_kernel_version_consistent
+PASSED tests/device/test_kernel_probe.py::test_build_props
+PASSED tests/device/test_kernel_probe.py::test_meminfo_two_kernel_interfaces_agree
+PASSED tests/device/test_kernel_probe.py::test_selinux_enforcing
+PASSED tests/device/test_kernel_probe.py::test_dmesg_readable_as_root
+PASSED tests/device/test_kernel_probe.py::test_hal_services_registered
+PASSED tests/device/test_network.py::test_airplane_mode_toggle_recovers
+PASSED tests/device/test_network.py::test_wifi_toggle_reports_state
+PASSED tests/device/test_sensors.py::test_accelerometer_values_reach_app
+PASSED tests/device/test_sensors.py::test_sensorservice_lists_core_sensors
+FAILED tests/device/test_input.py::test_tap_reaches_app_at_injected_coordinates
+FAILED tests/device/test_input.py::test_keyevents_reach_app - dth.device.Devi...
+=========== 2 failed, 16 passed, 3 deselected in 1166.98s (0:19:26) ============

@@ -1,0 +1,300 @@
+[ 2219.029480] init: Untracked pid 8123 received signal 9
+[ 2219.029753] init: Untracked pid 8123 did not have an associated service entry and will not be reaped
+[ 2224.025574] binder: 1170:1143 reply target not found
+[ 2224.025708] binder: 1143:1170 transaction reply to 0:0 failed 398022/29189/0, size 4-0 line 3140
+[ 2224.025856] binder: send failed reply for transaction 394784, target dead
+[ 2232.209689] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2232.453095] wlan0: deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 2233.910303] init: Service 'wpa_supplicant' (pid 8094) exited with status 0 oneshot service took 25.816999 seconds in background
+[ 2233.922044] init: Sending signal 9 to service 'wpa_supplicant' (pid 8094) process group...
+[ 2233.972964] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2233.978055] libprocessgroup: Successfully killed process cgroup uid 0 pid 8094 in 55ms
+[ 2234.404476] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2234.432419] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2238.286682] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2238.340869] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2238.736630] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2239.351796] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2239.646328] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2239.813906] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[ 2239.839749] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2239.944314] init: starting service 'wpa_supplicant'...
+[ 2239.972825] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[ 2240.383885] init: ... started service 'wpa_supplicant' has pid 8244
+[ 2240.384284] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 156 (/system/bin/servicemanager)
+[ 2240.887295] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2240.896288] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[ 2240.896678] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 156 (/system/bin/servicemanager)
+[ 2241.352506] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[ 2241.373327] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[ 2241.842776] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2242.190010] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2243.965132] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2244.068398] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2244.222346] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2244.330560] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2244.410041] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2244.427541] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2249.673662] wlan0: authenticate with 02:15:b2:00:00:01
+[ 2249.674485] wlan0: No basic rates, using min rate instead
+[ 2249.702633] wlan0: send auth to 02:15:b2:00:00:01 (try 1/3)
+[ 2249.723735] wlan0: authenticated
+[ 2249.796258] wlan0: associate with 02:15:b2:00:00:01 (try 1/3)
+[ 2249.804252] wlan0: RX AssocResp from 02:15:b2:00:00:01 (capab=0x1 status=0 aid=1)
+[ 2249.804588] wlan0: No basic rates, using min rate instead
+[ 2249.813358] wlan0: associated
+[ 2270.282477] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2273.714292] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2279.666108] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2279.963994] wlan0: deauthenticating from 02:15:b2:00:00:01 by local choice (Reason: 3=DEAUTH_LEAVING)
+[ 2280.715643] init: Service 'wpa_supplicant' (pid 8244) exited with status 0 oneshot service took 40.713001 seconds in background
+[ 2280.715970] init: Sending signal 9 to service 'wpa_supplicant' (pid 8244) process group...
+[ 2280.716840] libprocessgroup: Successfully killed process cgroup uid 0 pid 8244 in 0ms
+[ 2280.763634] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2285.882085] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2286.053059] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[ 2286.054299] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2286.102596] init: starting service 'wpa_supplicant'...
+[ 2286.120060] init: Created socket '/dev/socket/wpa_wlan0', mode 660, user 1010, group 1010
+[ 2286.207905] init: ... started service 'wpa_supplicant' has pid 8392
+[ 2286.208225] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 156 (/system/bin/servicemanager)
+[ 2287.084683] servicemanager: Since 'android.hardware.wifi.supplicant.ISupplicant/default' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2287.164498] init: service 'wpa_supplicant' requested start, but it is already running (flags: 134)
+[ 2287.164757] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.wifi.supplicant.ISupplicant/default' from pid: 156 (/system/bin/servicemanager)
+[ 2287.176415] servicemanager: Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[ 2287.200165] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[ 2287.727560] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2291.825134] wlan0: authenticate with 02:15:b2:00:00:01
+[ 2291.868117] wlan0: No basic rates, using min rate instead
+[ 2291.869907] wlan0: send auth to 02:15:b2:00:00:01 (try 1/3)
+[ 2291.872671] wlan0: authenticated
+[ 2291.924558] wlan0: associate with 02:15:b2:00:00:01 (try 1/3)
+[ 2291.936927] wlan0: RX AssocResp from 02:15:b2:00:00:01 (capab=0x1 status=0 aid=1)
+[ 2291.937138] wlan0: No basic rates, using min rate instead
+[ 2291.949806] wlan0: associated
+[ 2294.626056] servicemanager: Found android.hardware.wifi.IWifi/default in device VINTF manifest.
+[ 2297.836386] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2297.842465] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2301.765339] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2305.190183] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2305.200994] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2317.720315] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 2320.464061] logd: logdr: UID=0 GID=0 PID=8562 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2321.536157] binder: undelivered TRANSACTION_COMPLETE
+[ 2321.536320] binder: undelivered transaction 417388, process died.
+[ 2322.878684] logd: logdr: UID=0 GID=0 PID=8569 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2325.112288] logd: logdr: UID=0 GID=0 PID=8591 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2329.826309] logd: logdr: UID=0 GID=0 PID=8599 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2331.987649] logd: logdr: UID=0 GID=0 PID=8602 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2333.524801] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2333.569355] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2343.788818] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2343.893189] init: starting service 'artd'...
+[ 2344.056762] init: ... started service 'artd' has pid 8650
+[ 2344.057184] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 156 (/system/bin/servicemanager)
+[ 2344.895775] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2344.976088] init: service 'artd' requested start, but it is already running (flags: 134)
+[ 2344.976561] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 156 (/system/bin/servicemanager)
+[ 2345.317474] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[ 2345.363938] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[ 2354.068937] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[ 2354.093889] servicemanager: Unregistering artd
+[ 2354.094272] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[ 2354.245333] init: Service 'artd' (pid 8650) exited with status 0 oneshot service took 10.341000 seconds in background
+[ 2354.245664] init: Sending signal 9 to service 'artd' (pid 8650) process group...
+[ 2354.266314] libprocessgroup: Successfully killed process cgroup uid 1082 pid 8650 in 20ms
+[ 2361.800231] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2370.225874] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2370.250498] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2375.222505] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2375.241274] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2396.926034] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2396.941585] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2401.786456] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2401.793058] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2421.139572] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2421.150217] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2421.740482] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2426.840143] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2426.858404] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2441.705162] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2441.746708] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2448.547988] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2448.568834] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2479.798226] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2479.884763] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2481.749175] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2489.216898] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2489.248865] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2507.373710] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2507.403826] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2526.205526] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2526.232278] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2536.923720] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2536.952102] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2539.352530] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 2541.840627] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2542.031950] logd: logdr: UID=0 GID=0 PID=9333 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2546.017815] logd: logdr: UID=0 GID=0 PID=9340 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2549.922052] binder: undelivered transaction 468393, process died.
+[ 2559.005580] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2559.021373] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2567.844004] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2567.845659] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2571.140686] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 2573.632921] logd: logdr: UID=0 GID=0 PID=9461 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[ 2590.318065] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2590.331849] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2599.854237] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2599.860460] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2600.707761] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 2601.779951] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2603.228113] logd: logdr: UID=0 GID=0 PID=9591 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2610.780089] logd: logdr: UID=0 GID=0 PID=9604 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2614.233745] logd: logdr: UID=0 GID=0 PID=9611 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2617.154288] logd: logdr: UID=0 GID=0 PID=9614 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2620.311673] logd: logdr: UID=0 GID=0 PID=9618 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2623.464552] logd: logdr: UID=0 GID=0 PID=9638 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2625.809305] logd: logdr: UID=10109 GID=10109 PID=9607 n tail=500 logMask=8 pid=9547 start=0ns deadline=0ns
+[ 2625.824432] logd: logdr: UID=10109 GID=10109 PID=9607 n tail=500 logMask=1 pid=9547 start=0ns deadline=0ns
+[ 2626.567182] logd: logdr: UID=0 GID=0 PID=9643 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2627.736804] init: Untracked pid 9607 exited with status 0
+[ 2627.737291] init: Untracked pid 9607 did not have an associated service entry and will not be reaped
+[ 2627.988589] init: Untracked pid 9610 exited with status 0
+[ 2627.988779] init: Untracked pid 9610 did not have an associated service entry and will not be reaped
+[ 2628.788207] logd: logdr: UID=0 GID=0 PID=9651 n tail=0 logMask=9 pid=0 start=0ns deadline=0ns
+[ 2630.254407] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2630.636329] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2635.696478] logd: logdr: UID=0 GID=0 PID=9679 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2641.020181] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2641.033097] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2642.218501] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2642.282123] init: starting service 'artd'...
+[ 2642.505400] init: ... started service 'artd' has pid 9712
+[ 2642.505877] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 156 (/system/bin/servicemanager)
+[ 2643.346530] servicemanager: Since 'artd' could not be found, trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[ 2643.440931] init: service 'artd' requested start, but it is already running (flags: 134)
+[ 2643.441317] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 156 (/system/bin/servicemanager)
+[ 2643.942341] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[ 2644.036350] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[ 2656.814644] logd: Skipping entries from slow reader, pid 443, fd 14, from LogBuffer::Prune()
+[ 2659.071835] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[ 2659.085019] servicemanager: Unregistering artd
+[ 2659.085659] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[ 2659.290045] init: Service 'artd' (pid 9712) exited with status 0 oneshot service took 16.979000 seconds in background
+[ 2659.290323] init: Sending signal 9 to service 'artd' (pid 9712) process group...
+[ 2659.313676] libprocessgroup: Successfully killed process cgroup uid 1082 pid 9712 in 22ms
+[ 2661.761901] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2673.720833] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2673.748051] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2676.620213] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 2679.314182] logd: logdr: UID=0 GID=0 PID=9834 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2681.093808] logd: logdr: UID=0 GID=0 PID=9841 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2683.320014] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2683.334374] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2699.336556] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2699.430294] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2701.678496] healthd: battery l=37 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2704.333291] healthd: battery l=5 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2705.334099] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2705.375730] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2707.149511] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2709.738637] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=
+[ 2711.206476] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2716.165129] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2716.218423] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2716.638522] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2716.648947] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2720.328751] logd: Skipping entries from slow reader, pid 443, fd 14, from LogBuffer::Prune()
+[ 2735.301252] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2735.324258] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2742.652997] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 2745.533287] logd: logdr: UID=0 GID=0 PID=10084 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 2746.284589] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2746.308809] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2764.189088] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2764.265676] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2770.358792] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2770.370027] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2771.512473] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2787.913781] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2787.922230] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2794.133072] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2794.143998] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2823.996112] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2824.022443] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2831.453958] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2834.765557] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2834.777460] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2858.931906] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2859.002542] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2868.948839] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2868.959817] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2891.388912] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2891.724862] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2891.750122] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2905.194596] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2905.233165] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2922.230089] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2922.250003] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2930.098610] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2930.124341] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2951.183987] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2951.209588] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2951.381512] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 2959.063624] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2959.069173] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2981.567603] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 2981.582121] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 2988.298115] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2988.320760] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 2992.905210] logd: logdr: UID=0 GID=0 PID=11075 n tail=0 logMask=1d pid=0 start=0ns deadline=0ns
+[ 2998.937996] logd: logdr: UID=0 GID=0 PID=11079 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[ 3009.577559] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3009.590526] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3011.396867] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 3021.486115] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3021.516507] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3023.320080] binder: undelivered transaction 561357, process died.
+[ 3049.864289] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3049.870313] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3051.304661] servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+[ 3053.664826] logd: logdr: UID=0 GID=0 PID=11276 n tail=0 logMask=19 pid=0 start=0ns deadline=0ns
+[ 3060.632090] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3060.644208] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3071.669088] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 3093.192209] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3093.249045] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3112.577761] binder: 558:651 ioctl 400c620e 733898d10700 returned -11
+[ 3115.813536] binder: 558:651 ioctl 400c620e 733898d10700 returned -11
+[ 3124.677924] logd: logdr: UID=1002 GID=1002 PID=11395 n tail=500 logMask=8 pid=11342 start=0ns deadline=0ns
+[ 3124.728511] logd: logdr: UID=1002 GID=1002 PID=11395 n tail=500 logMask=1 pid=11342 start=0ns deadline=0ns
+[ 3126.070334] init: Untracked pid 11395 exited with status 0
+[ 3126.076560] init: Untracked pid 11395 did not have an associated service entry and will not be reaped
+[ 3126.146246] init: Untracked pid 11399 exited with status 0
+[ 3126.161367] init: Untracked pid 11399 did not have an associated service entry and will not be reaped
+[ 3131.412854] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 3137.906296] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3137.966160] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3149.901453] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3149.929650] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3171.936533] binder: undelivered TRANSACTION_COMPLETE
+[ 3171.936774] binder: undelivered transaction 577196, process died.
+[ 3184.120329] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3184.149792] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3191.601229] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 3206.898129] binder: 558:651 ioctl 400c620e 733898d10700 returned -11
+[ 3214.699941] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3214.741466] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3248.980493] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3249.023489] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3251.513772] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[ 3263.658417] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3263.745676] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3296.568723] servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: suspend_control
+[ 3296.593887] servicemanager: Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[ 3299.604711] logd: logdr: UID=0 GID=0 PID=11913 n tail=0 logMask=1d pid=0 start=0ns deadline=0ns
+[ 3304.293078] logd: logdr: UID=0 GID=0 PID=11927 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+[ 3308.665908] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3308.683787] servicemanager: Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[ 3311.448485] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a

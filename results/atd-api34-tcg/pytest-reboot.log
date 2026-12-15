@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- ~/ws/android-device-test-harness/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/ws/android-device-test-harness
+configfile: pyproject.toml
+collecting ... collected 21 items / 19 deselected / 2 selected
+
+tests/device/test_boot.py::test_boot_to_ready PASSED                     [ 50%]
+tests/device/test_boot.py::test_reboot_loop_soak PASSED                  [100%]
+
+==================================== PASSES ====================================
+- generated xml file: ~/ws/android-device-test-harness/results/atd-api34-tcg/junit-reboot.xml -
+=========================== short test summary info ============================
+PASSED tests/device/test_boot.py::test_boot_to_ready
+PASSED tests/device/test_boot.py::test_reboot_loop_soak
+================= 2 passed, 19 deselected in 925.58s (0:15:25) =================

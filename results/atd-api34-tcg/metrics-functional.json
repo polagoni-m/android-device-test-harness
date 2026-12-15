@@ -1,0 +1,95 @@
+{
+ "app": {
+  "cold_launch_total_ms": 3641,
+  "install_s": 3.59,
+  "launch_state": "COLD"
+ },
+ "battery": {
+  "framework_override": {
+   "set": 15,
+   "sysfs_unchanged": 100
+  },
+  "hal_propagation_s": {
+   "5": 1.03,
+   "37": 1.36,
+   "100": 0.99
+  }
+ },
+ "crash": {
+  "java": {
+   "pid": 2669,
+   "summary": "java.lang.IllegalStateException: DTH_PROBE intentional crash"
+  },
+  "native": {
+   "pid": 2734,
+   "signal": "SIGSEGV",
+   "tombstone_file": "tombstone_00",
+   "tombstoned_notify_failed": false
+  }
+ },
+ "device": {
+  "adb_root": true,
+  "kernel": "6.1.23-android14-4-00257-g7e35917775b8-ab9964412",
+  "ro.build.fingerprint": "Android/sdk_slim_x86_64/emulator64_x86_64:14/UE1A.230829.036.A1/11228894:userdebug/test-keys",
+  "ro.build.type": "userdebug",
+  "ro.build.version.release": "14",
+  "ro.build.version.sdk": "34",
+  "ro.hardware": "ranchu",
+  "ro.product.cpu.abi": "x86_64",
+  "ro.product.model": "Android SDK built for x86_64"
+ },
+ "finished": "2026-12-15T18:40:45",
+ "input": {
+  "keys_verified": 3,
+  "screen": "1080x2340",
+  "taps_verified": 3
+ },
+ "kernel": {
+  "dmesg_lines": 1334,
+  "dmesg_mentions_goldfish_or_virtio": true,
+  "hal_services": {
+   "aidl": 51,
+   "hidl": 14
+  },
+  "memtotal_kb": 2534116,
+  "release": "6.1.23-android14-4-00257-g7e35917775b8-ab9964412",
+  "ro_props": 388,
+  "selinux": "Enforcing"
+ },
+ "network": {
+  "airplane": {
+   "cycles": 3,
+   "down_s": [
+    8.68,
+    9.64,
+    4.16
+   ],
+   "recover_max_s": 31.78,
+   "recover_median_s": 22.24,
+   "recover_s": [
+    31.78,
+    19.25,
+    22.24
+   ]
+  },
+  "wifi": {
+   "default_network_while_wifi_off": "105",
+   "recover_s": 5.08
+  }
+ },
+ "sensors": {
+  "accel_set_to_app_s": {
+   "(0.0, 9.81, 0.0)": 1.23,
+   "(1.5, -2.25, 9.0)": 4.96,
+   "(9.81, 0.0, 0.0)": 1.49
+  },
+  "listed": {
+   "Accelerometer": true,
+   "Gyroscope": true,
+   "Magnetic": true
+  }
+ },
+ "started": "2026-12-15T18:34:25",
+ "system_server_restarted_during_session": false,
+ "timeout_scale": 4.0
+}

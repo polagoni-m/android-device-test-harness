@@ -1,0 +1,17 @@
+# run: atd-api34-tcg
+# started: 2026-12-15T23:34:23Z
+# DTH_TIMEOUT_SCALE=4 DTH_SOAK_CYCLES=5 DTH_NET_CYCLES=3
+{
+  "ro.product.model": "Android SDK built for x86_64",
+  "ro.build.fingerprint": "Android/sdk_slim_x86_64/emulator64_x86_64:14/UE1A.230829.036.A1/11228894:userdebug/test-keys",
+  "ro.build.type": "userdebug",
+  "ro.build.version.sdk": "34",
+  "ro.build.version.release": "14",
+  "ro.hardware": "ranchu",
+  "ro.kernel.qemu": "1",
+  "ro.boot.qemu": "1",
+  "ro.product.cpu.abi": "x86_64",
+  "sys.boot_completed": "1",
+  "kernel": "Linux localhost 6.1.23-android14-4-00257-g7e35917775b8-ab9964412 #1 SMP PREEMPT Mon Apr 17 20:50:58 UTC 2023 x86_64 Toybox",
+  "uptime_s": 11526.15
+}

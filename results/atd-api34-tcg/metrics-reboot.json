@@ -1,0 +1,32 @@
+{
+ "boot": {
+  "boot_progress_ms": {
+   "boot_progress_ams_ready": 160254,
+   "boot_progress_enable_screen": 200505,
+   "boot_progress_pms_data_scan_start": 129608,
+   "boot_progress_pms_ready": 131121,
+   "boot_progress_pms_scan_end": 129686,
+   "boot_progress_pms_start": 120994,
+   "boot_progress_pms_system_scan_start": 123351,
+   "boot_progress_preload_end": 103102,
+   "boot_progress_preload_start": 91922,
+   "boot_progress_start": 67068,
+   "boot_progress_system_run": 110060,
+   "sf_stop_bootanim": 200957,
+   "wm_boot_animation_done": 200978
+  },
+  "to_adb_s": 77.41615126300167,
+  "to_boot_completed_s": 214.48497911000595,
+  "to_ready_s": 219.8088982440022
+ },
+ "finished": "2026-12-15T15:20:16",
+ "soak": {
+  "all_cycles_booted": true,
+  "boot_completed_max_s": 183.45,
+  "boot_completed_median_s": 179.49,
+  "boot_completed_min_s": 173.27,
+  "cycles": 3
+ },
+ "started": "2026-12-15T15:04:24",
+ "timeout_scale": 4.0
+}

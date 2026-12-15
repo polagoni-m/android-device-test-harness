@@ -1,0 +1,24 @@
+{
+ "nodeid": "tests/device/test_input.py::test_keyevents_reach_app",
+ "created": "20261215-145852",
+ "serial": "emulator-5554",
+ "files": {
+  "repro.sh": 833,
+  "commands.json": 11220,
+  "failure.txt": 2111,
+  "getprop.txt": 36049,
+  "logcat_all.txt": 980532,
+  "logcat_crash.txt": 7306,
+  "dumpsys_battery.txt": 329,
+  "dumpsys_connectivity.txt": 30062,
+  "dumpsys_activity.txt": 21851,
+  "dumpsys_sensorservice.txt": 9968,
+  "dumpsys_power.txt": 63086,
+  "window_focus.txt": 279,
+  "tombstones.txt": 8,
+  "uptime_and_kernel.txt": 317,
+  "dmesg_tail.txt": 33447
+ },
+ "errors": {},
+ "snapshot_commands": 13
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "started_at": 1797378113.664,
+  "argv": [
+   "shell",
+   "am force-stop dev.dth.probe"
+  ],
+  "returncode": 0,
+  "duration_s": 2.527,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378116.191,
+  "argv": [
+   "logcat",
+   "-b",
+   "main",
+   "-b",
+   "system",
+   "-b",
+   "crash",
+   "-b",
+   "events",
+   "-c"
+  ],
+  "returncode": 0,
+  "duration_s": 1.253,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378117.444,
+  "argv": [
+   "shell",
+   "input keyevent KEYCODE_WAKEUP"
+  ],
+  "returncode": 0,
+  "duration_s": 2.296,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378119.74,
+  "argv": [
+   "shell",
+   "wm dismiss-keyguard"
+  ],
+  "returncode": 0,
+  "duration_s": 1.845,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378121.585,
+  "argv": [
+   "shell",
+   "input keyevent KEYCODE_MENU"
+  ],
+  "returncode": 0,
+  "duration_s": 1.37,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378122.956,
+  "argv": [
+   "shell",
+   "am start -W -n dev.dth.probe/.MainActivity --es mode crash"
+  ],
+  "returncode": 0,
+  "duration_s": 12.262,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378136.463,
+  "argv": [
+   "logcat",
+   "-d",
+   "-v",
+   "threadtime",
+   "-b",
+   "crash"
+  ],
+  "returncode": 0,
+  "duration_s": 1.386,
+  "attempt": 1
+ },
+ {
+  "started_at": 1797378137.849,
+  "argv": [
+   "logcat",
+   "-d",
+   "-v",
+   "threadtime",
+   "-b",
+   "main",
+   "-b",
+   "system",
+   "-b",
+   "crash"
+  ],
+  "returncode": 0,
+  "duration_s": 1.463,
+  "attempt": 1
+ }
+]

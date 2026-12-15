@@ -1,0 +1,3 @@
+total 376
+-rw-rw---- 1 tombstoned system 376746 2026-12-15 18:29 tombstone_00
+-rw-rw---- 1 tombstoned system      0 2026-12-15 18:40 tombstone_00.pb

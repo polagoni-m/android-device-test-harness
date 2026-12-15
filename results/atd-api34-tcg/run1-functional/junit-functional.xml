@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="18" time="1166.983" timestamp="2026-12-15T14:44:24.136185-05:00" hostname="host"><testcase classname="tests.device.test_app_lifecycle" name="test_install_and_cold_launch" time="100.850" /><testcase classname="tests.device.test_app_lifecycle" name="test_java_crash_is_detected" time="30.065" /><testcase classname="tests.device.test_app_lifecycle" name="test_native_crash_detected" time="58.099" /><testcase classname="tests.device.test_app_lifecycle" name="test_reinstall_keeps_package_and_clears_crash" time="46.364" /><testcase classname="tests.device.test_battery" name="test_framework_override_does_not_touch_hal" time="14.068" /><testcase classname="tests.device.test_battery" name="test_emulated_battery_flows_through_hal" time="16.870" /><testcase classname="tests.device.test_input" name="test_tap_reaches_app_at_injected_coordinates" time="278.623"><failure message="dth.device.DeviceTimeout: timed out after 240s waiting for probe window to have input focus">device = &lt;dth.device.AndroidDevice object at 0x774972221be0&gt;
+launch = &lt;function launch.&lt;locals&gt;._launch at 0x77497220ae80&gt;
+metrics = {'started': '2026-12-15T14:44:24', 'timeout_scale': 4.0, 'app': {'install_s': 2.47, 'cold_launch_total_ms': 13639, 'la... crash'}, 'native': {'pid': 9547, 'signal': 'SIGSEGV', 'tombstone_file': None, 'tombstoned_notify_failed': True}}, ...}
+scale = 4.0
+
+    def test_tap_reaches_app_at_injected_coordinates(device, launch, metrics, scale):
+        launch("idle")
+        device.wait_for_log(r"DTH_PROBE.*STARTED", timeout=60 * scale)
+&gt;       _wait_probe_focused(device, 60 * scale)
+
+tests/device/test_input.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/device/test_input.py:29: in _wait_probe_focused
+    wait_until(focused, timeout, interval=1.0, what="probe window to have input focus")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+predicate = &lt;function _wait_probe_focused.&lt;locals&gt;.focused at 0x774972208ea0&gt;
+timeout = 240.0, interval = 1.0, what = 'probe window to have input focus'
+clock = &lt;built-in function monotonic&gt;, sleep = &lt;built-in function sleep&gt;
+
+    def wait_until(
+        predicate: Callable[[], bool],
+        timeout: float,
+        interval: float = 1.0,
+        what: str = "condition",
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -&gt; float:
+        """Poll `predicate` until true; return elapsed seconds or raise DeviceTimeout."""
+        start = clock()
+        while True:
+            try:
+                if predicate():
+                    return clock() - start
+            except (AdbError, AdbTimeout):
+                pass  # transport errors while polling are expected (e.g. mid-reboot)
+            if clock() - start &gt; timeout:
+&gt;               raise DeviceTimeout(f"timed out after {timeout:.0f}s waiting for {what}")
+E               dth.device.DeviceTimeout: timed out after 240s waiting for probe window to have input focus
+
+dth/device.py:50: DeviceTimeout</failure></testcase><testcase classname="tests.device.test_input" name="test_keyevents_reach_app" time="275.528"><failure message="dth.device.DeviceTimeout: timed out after 240s waiting for probe window to have input focus">device = &lt;dth.device.AndroidDevice object at 0x774972221be0&gt;
+launch = &lt;function launch.&lt;locals&gt;._launch at 0x77497224d1c0&gt;
+metrics = {'started': '2026-12-15T14:44:24', 'timeout_scale': 4.0, 'app': {'install_s': 2.47, 'cold_launch_total_ms': 13639, 'la... crash'}, 'native': {'pid': 9547, 'signal': 'SIGSEGV', 'tombstone_file': None, 'tombstoned_notify_failed': True}}, ...}
+scale = 4.0
+
+    def test_keyevents_reach_app(device, launch, metrics, scale):
+        launch("idle")
+        device.wait_for_log(r"DTH_PROBE.*STARTED", timeout=60 * scale)
+&gt;       _wait_probe_focused(device, 60 * scale)
+
+tests/device/test_input.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/device/test_input.py:29: in _wait_probe_focused
+    wait_until(focused, timeout, interval=1.0, what="probe window to have input focus")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+predicate = &lt;function _wait_probe_focused.&lt;locals&gt;.focused at 0x77497224cfe0&gt;
+timeout = 240.0, interval = 1.0, what = 'probe window to have input focus'
+clock = &lt;built-in function monotonic&gt;, sleep = &lt;built-in function sleep&gt;
+
+    def wait_until(
+        predicate: Callable[[], bool],
+        timeout: float,
+        interval: float = 1.0,
+        what: str = "condition",
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -&gt; float:
+        """Poll `predicate` until true; return elapsed seconds or raise DeviceTimeout."""
+        start = clock()
+        while True:
+            try:
+                if predicate():
+                    return clock() - start
+            except (AdbError, AdbTimeout):
+                pass  # transport errors while polling are expected (e.g. mid-reboot)
+            if clock() - start &gt; timeout:
+&gt;               raise DeviceTimeout(f"timed out after {timeout:.0f}s waiting for {what}")
+E               dth.device.DeviceTimeout: timed out after 240s waiting for probe window to have input focus
+
+dth/device.py:50: DeviceTimeout</failure></testcase><testcase classname="tests.device.test_kernel_probe" name="test_kernel_version_consistent" time="11.439" /><testcase classname="tests.device.test_kernel_probe" name="test_build_props" time="10.265" /><testcase classname="tests.device.test_kernel_probe" name="test_meminfo_two_kernel_interfaces_agree" time="4.923" /><testcase classname="tests.device.test_kernel_probe" name="test_selinux_enforcing" time="2.338" /><testcase classname="tests.device.test_kernel_probe" name="test_dmesg_readable_as_root" time="7.031" /><testcase classname="tests.device.test_kernel_probe" name="test_hal_services_registered" time="24.037" /><testcase classname="tests.device.test_network" name="test_airplane_mode_toggle_recovers" time="139.320" /><testcase classname="tests.device.test_network" name="test_wifi_toggle_reports_state" time="26.531" /><testcase classname="tests.device.test_sensors" name="test_accelerometer_values_reach_app" time="42.618" /><testcase classname="tests.device.test_sensors" name="test_sensorservice_lists_core_sensors" time="6.901" /></testsuite></testsuites>

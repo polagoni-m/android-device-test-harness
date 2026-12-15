@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- ~/ws/android-device-test-harness/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/ws/android-device-test-harness
+configfile: pyproject.toml
+collecting ... collected 21 items / 3 deselected / 18 selected
+
+tests/device/test_app_lifecycle.py::test_install_and_cold_launch PASSED  [  5%]
+tests/device/test_app_lifecycle.py::test_java_crash_is_detected PASSED   [ 11%]
+tests/device/test_app_lifecycle.py::test_native_crash_detected PASSED    [ 16%]
+tests/device/test_app_lifecycle.py::test_reinstall_keeps_package_and_clears_crash PASSED [ 22%]
+tests/device/test_battery.py::test_framework_override_does_not_touch_hal PASSED [ 27%]
+tests/device/test_battery.py::test_emulated_battery_flows_through_hal PASSED [ 33%]
+tests/device/test_input.py::test_tap_reaches_app_at_injected_coordinates PASSED [ 38%]
+tests/device/test_input.py::test_keyevents_reach_app PASSED              [ 44%]
+tests/device/test_kernel_probe.py::test_kernel_version_consistent PASSED [ 50%]
+tests/device/test_kernel_probe.py::test_build_props PASSED               [ 55%]
+tests/device/test_kernel_probe.py::test_meminfo_two_kernel_interfaces_agree PASSED [ 61%]
+tests/device/test_kernel_probe.py::test_selinux_enforcing PASSED         [ 66%]
+tests/device/test_kernel_probe.py::test_dmesg_readable_as_root PASSED    [ 72%]
+tests/device/test_kernel_probe.py::test_hal_services_registered PASSED   [ 77%]
+tests/device/test_network.py::test_airplane_mode_toggle_recovers PASSED  [ 83%]
+tests/device/test_network.py::test_wifi_toggle_reports_state PASSED      [ 88%]
+tests/device/test_sensors.py::test_accelerometer_values_reach_app PASSED [ 94%]
+tests/device/test_sensors.py::test_sensorservice_lists_core_sensors PASSED [100%]
+
+==================================== PASSES ====================================
+- generated xml file: ~/ws/android-device-test-harness/results/atd-api34-tcg/junit-functional.xml -
+=========================== short test summary info ============================
+PASSED tests/device/test_app_lifecycle.py::test_install_and_cold_launch
+PASSED tests/device/test_app_lifecycle.py::test_java_crash_is_detected
+PASSED tests/device/test_app_lifecycle.py::test_native_crash_detected
+PASSED tests/device/test_app_lifecycle.py::test_reinstall_keeps_package_and_clears_crash
+PASSED tests/device/test_battery.py::test_framework_override_does_not_touch_hal
+PASSED tests/device/test_battery.py::test_emulated_battery_flows_through_hal
+PASSED tests/device/test_input.py::test_tap_reaches_app_at_injected_coordinates
+PASSED tests/device/test_input.py::test_keyevents_reach_app
+PASSED tests/device/test_kernel_probe.py::test_kernel_version_consistent
+PASSED tests/device/test_kernel_probe.py::test_build_props
+PASSED tests/device/test_kernel_probe.py::test_meminfo_two_kernel_interfaces_agree
+PASSED tests/device/test_kernel_probe.py::test_selinux_enforcing
+PASSED tests/device/test_kernel_probe.py::test_dmesg_readable_as_root
+PASSED tests/device/test_kernel_probe.py::test_hal_services_registered
+PASSED tests/device/test_network.py::test_airplane_mode_toggle_recovers
+PASSED tests/device/test_network.py::test_wifi_toggle_reports_state
+PASSED tests/device/test_sensors.py::test_accelerometer_values_reach_app
+PASSED tests/device/test_sensors.py::test_sensorservice_lists_core_sensors
+================= 18 passed, 3 deselected in 366.84s (0:06:06) =================

@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{c012bc7 u0 com.android.fakesystemapp/com.android.fakesystemapp.launcher.EmptyHomeActivity}
+  mFocusedApp=ActivityRecord{74f0227 u0 com.android.fakesystemapp/.launcher.EmptyHomeActivity t5}

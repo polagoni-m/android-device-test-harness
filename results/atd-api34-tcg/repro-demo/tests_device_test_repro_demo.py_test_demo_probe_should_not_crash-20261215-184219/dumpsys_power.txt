@@ -1,0 +1,1406 @@
+POWER MANAGER (dumpsys power)
+
+Power Manager State:
+  Settings power_manager_constants:
+    no_cached_wake_locks=true
+  mDirty=0x0
+  mWakefulness=Awake
+  mWakefulnessChanging=false
+  mIsPowered=true
+  mPlugType=1
+  mBatteryLevel=100
+  mDreamsBatteryLevelDrain=0
+  mDockState=0
+  mStayOn=true
+  mProximityPositive=false
+  mBootCompleted=true
+  mSystemReady=true
+  mEnhancedDischargeTimeElapsed=0
+  mLastEnhancedDischargeTimeUpdatedElapsed=0
+  mEnhancedDischargePredictionIsPersonalized=false
+  mHalAutoSuspendModeEnabled=false
+  mHalInteractiveModeEnabled=true
+  mWakeLockSummary=0x1
+  mNotifyLongScheduled=+35s593ms
+  mNotifyLongDispatched=-36s969ms
+  mNotifyLongNextCheck=(none)
+  mRequestWaitForNegativeProximity=false
+  mInterceptedPowerKeyForProximity=false
+  mSandmanScheduled=false
+  mBatteryLevelLow=false
+  mLightDeviceIdleMode=false
+  mDeviceIdleMode=false
+  mDeviceIdleWhitelist=[2000, 10045, 10047, 10054, 10084, 10095]
+  mDeviceIdleTempWhitelist=[1000, 1002]
+  mLowPowerStandbyActive=false
+  mLastWakeTime=0 (11994939 ms ago)
+  mLastSleepTime=0 (11994939 ms ago)
+  mLastSleepReason=application
+  mLastGlobalWakeTimeRealtime=0 (11994939 ms ago)
+  mLastGlobalSleepTimeRealtime=0 (11994939 ms ago)
+  mLastInteractivePowerHintTime=11967653 (27286 ms ago)
+  mLastScreenBrightnessBoostTime=0 (11994939 ms ago)
+  mScreenBrightnessBoostInProgress=false
+  mHoldingWakeLockSuspendBlocker=true
+  mHoldingDisplaySuspendBlocker=true
+  mLastFlipTime=0
+  mIsFaceDown=false
+
+Settings and Configuration:
+  mDecoupleHalAutoSuspendModeFromDisplayConfig=false
+  mDecoupleHalInteractiveModeFromDisplayConfig=false
+  mWakeUpWhenPluggedOrUnpluggedConfig=false
+  mWakeUpWhenPluggedOrUnpluggedInTheaterModeConfig=false
+  mTheaterModeEnabled=false
+  mKeepDreamingWhenUnplugging=false
+  mSuspendWhenScreenOffDueToProximityConfig=false
+  mDreamsSupportedConfig=true
+  mDreamsEnabledByDefaultConfig=true
+  mDreamsActivatedOnSleepByDefaultConfig=false
+  mDreamsActivatedOnDockByDefaultConfig=true
+  mDreamsEnabledOnBatteryConfig=false
+  mDreamsBatteryLevelMinimumWhenPoweredConfig=-1
+  mDreamsBatteryLevelMinimumWhenNotPoweredConfig=15
+  mDreamsBatteryLevelDrainCutoffConfig=5
+  mDreamsEnabledSetting=true
+  mDreamsActivateOnSleepSetting=false
+  mDreamsActivateOnDockSetting=true
+  mDozeAfterScreenOff=false
+  mMinimumScreenOffTimeoutConfig=10000
+  mMaximumScreenDimDurationConfig=7000
+  mMaximumScreenDimRatioConfig=0.20000005
+  mAttentiveTimeoutConfig=-1
+  mAttentiveTimeoutSetting=-1
+  mAttentiveWarningDurationConfig=30000
+  mScreenOffTimeoutSetting=2147483647
+  mSleepTimeoutSetting=-1
+  mMaximumScreenOffTimeoutFromDeviceAdmin=9223372036854775807 (enforced=false)
+  mStayOnWhilePluggedInSetting=15
+  mScreenBrightnessOverrideFromWindowManager=NaN
+  mUserActivityTimeoutOverrideFromWindowManager=-1
+  mUserInactiveOverrideFromWindowManager=false
+  mDozeScreenStateOverrideFromDreamManager=0
+  mDrawWakeLockOverrideFromSidekick=false
+  mDozeScreenBrightnessOverrideFromDreamManager=-1
+  mScreenBrightnessMinimum=0.035433073
+  mScreenBrightnessMaximum=1.0
+  mScreenBrightnessDefault=0.39763778
+  mDoubleTapWakeEnabled=false
+  mForegroundProfile=0
+  mUserId=0
+
+Attentive timeout: -1 ms
+Sleep timeout: -1 ms
+Screen off timeout: 2147483647 ms
+Screen dim duration: 7000 ms
+
+UID states (changing=false changed=false):
+  UID 1000:   ACTIVE  count=0 state=0
+  UID 1001:   ACTIVE  count=1 state=0
+  UID 1002:   ACTIVE  count=0 state=0
+  UID 1068:   ACTIVE  count=0 state=0
+  UID 1073:   ACTIVE  count=0 state=0
+  UID 2000: INACTIVE  count=0 state=19
+  UID u0a44:   ACTIVE  count=0 state=19
+  UID u0a45: INACTIVE  count=0 state=19
+  UID u0a46: INACTIVE  count=0 state=19
+  UID u0a47: INACTIVE  count=0 state=19
+  UID u0a51: INACTIVE  count=0 state=19
+  UID u0a60: INACTIVE  count=0 state=19
+  UID u0a61: INACTIVE  count=0 state=19
+  UID u0a70: INACTIVE  count=0 state=19
+  UID u0a85:   ACTIVE  count=0 state=2
+  UID u0a88:   ACTIVE  count=0 state=5
+  UID u0a91:   ACTIVE  count=0 state=0
+  UID u0a95: INACTIVE  count=0 state=19
+  UID u0a102:   ACTIVE  count=0 state=6
+  UID u0a106: INACTIVE  count=0 state=19
+  UID u0a107: INACTIVE  count=0 state=19
+
+Looper state:
+  Looper (PowerManagerService, tid 48) {17e36d7}
+    Message 0: { when=+35s581ms what=4 target=android.os.Handler }
+    Message 1: { when=+24d20h30m49s350ms what=1 target=android.os.Handler }
+    (Total messages: 2, polling=true, quitting=false)
+
+Wake Locks: size=1
+  PARTIAL_WAKE_LOCK              '*telephony-radio*' ACQ=-2m37s398ms LONG (uid=1001 pid=1878 ws=WorkSource{1001 com.android.phone})
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-15 18:31:45.747)]
+  PowerManagerService.Display: ref count=1 [holding display: (12-15 15:18:15.279)]
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+
+Display Power: com.android.server.power.PowerManagerService$1@8bd0bc4
+
+Battery saving stats:
+  Battery Saver is currently: OFF
+    Times full enabled: 0
+    Times adaptive enabled: 0
+  
+  Drain stats:
+                     Battery saver OFF                          ON
+  NonDoze NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+             Intr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+  Deep    NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+             Intr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+  Light   NonIntr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+             Intr:      0m      0mAh(  0%)      0.0mAh/h          0m      0mAh(  0%)      0.0mAh/h
+
+Battery saver policy (*NOTE* they only apply when battery saver is ON):
+  Settings: battery_saver_constants
+    value: 
+  Settings: (overlay)
+    value: 
+  DeviceConfig: battery_saver
+    N/A
+  mAccessibilityEnabled=false
+  mAutomotiveProjectionActive=false
+  mPolicyLevel=0
+  
+  Policy 'default full'
+    advertise_is_enabled=true
+    disable_vibration=true
+    disable_animation=false
+    defer_full_backup=true
+    defer_keyvalue_backup=true
+    enable_firewall=true
+    enable_datasaver=false
+    disable_launch_boost=true
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=0.5
+    location_mode=3
+    force_all_apps_standby=true
+    force_background_check=true
+    disable_optional_sensors=true
+    disable_aod=true
+    soundtrigger_mode=1
+    enable_quick_doze=true
+    enable_night_mode=true
+  
+  Policy 'current full'
+    advertise_is_enabled=true
+    disable_vibration=true
+    disable_animation=false
+    defer_full_backup=true
+    defer_keyvalue_backup=true
+    enable_firewall=true
+    enable_datasaver=false
+    disable_launch_boost=true
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=0.5
+    location_mode=3
+    force_all_apps_standby=true
+    force_background_check=true
+    disable_optional_sensors=true
+    disable_aod=true
+    soundtrigger_mode=1
+    enable_quick_doze=true
+    enable_night_mode=true
+  
+  Policy 'default adaptive'
+    advertise_is_enabled=false
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=false
+    defer_keyvalue_backup=false
+    enable_firewall=false
+    enable_datasaver=false
+    disable_launch_boost=false
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=1.0
+    location_mode=0
+    force_all_apps_standby=false
+    force_background_check=false
+    disable_optional_sensors=false
+    disable_aod=false
+    soundtrigger_mode=0
+    enable_quick_doze=false
+    enable_night_mode=false
+  
+  Policy 'current adaptive'
+    advertise_is_enabled=false
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=false
+    defer_keyvalue_backup=false
+    enable_firewall=false
+    enable_datasaver=false
+    disable_launch_boost=false
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=1.0
+    location_mode=0
+    force_all_apps_standby=false
+    force_background_check=false
+    disable_optional_sensors=false
+    disable_aod=false
+    soundtrigger_mode=0
+    enable_quick_doze=false
+    enable_night_mode=false
+  
+  Policy 'effective'
+    advertise_is_enabled=false
+    disable_vibration=false
+    disable_animation=false
+    defer_full_backup=false
+    defer_keyvalue_backup=false
+    enable_firewall=false
+    enable_datasaver=false
+    disable_launch_boost=false
+    enable_brightness_adjustment=false
+    adjust_brightness_factor=1.0
+    location_mode=0
+    force_all_apps_standby=false
+    force_background_check=false
+    disable_optional_sensors=false
+    disable_aod=false
+    soundtrigger_mode=0
+    enable_quick_doze=false
+    enable_night_mode=false
+
+Battery saver state machine:
+  Enabled=false
+    full=false
+    adaptive=false
+  mState=1
+  mLastChangedIntReason=0
+  mLastChangedStrReason=null
+  mBootCompleted=true
+  mSettingsLoaded=true
+  mBatteryStatusSet=true
+  mIsPowered=true
+  mBatteryLevel=100
+  mIsBatteryLevelLow=false
+  mSettingAutomaticBatterySaver=0
+  mSettingBatterySaverEnabled=false
+  mSettingBatterySaverEnabledSticky=false
+  mSettingBatterySaverStickyAutoDisableEnabled=true
+  mSettingBatterySaverStickyAutoDisableThreshold=90
+  mSettingBatterySaverTriggerThreshold=0
+  mBatterySaverStickyBehaviourDisabled=false
+  mDynamicPowerSavingsDefaultDisableThreshold=80
+  mDynamicPowerSavingsDisableThreshold=80
+  mDynamicPowerSavingsEnableBatterySaver=false
+  mLastAdaptiveBatterySaverChangedExternallyElapsed=0
+AttentionDetector:
+ mIsSettingEnabled=false
+ mMaxExtensionMillis=900000
+ mPreDimCheckDurationMillis=2000
+ mEffectivePostDimTimeout=0
+ mLastUserActivityTime(excludingAttention)=11967653
+ mAttentionServiceSupported=false
+ mRequested=false
+
+Profile power states: size=0
+Display Group User Activity:
+  displayGroupId=0
+  userActivitySummary=0x1
+  lastUserActivityTime=11967653 (27368 ms ago)
+  lastUserActivityTimeNoChangeLights=0 (11995021 ms ago)
+  mWakeLockSummary=0x1
+
+Wireless Charger Detector State:
+  mGravitySensor={Sensor name="Gravity Sensor", vendor="AOSP", version=3, type=9, maxRange=19.6133, resolution=2.480159E-4, power=12.7, minDelay=10000}
+  mPoweredWirelessly=false
+  mAtRest=false
+  mRestX=0.0, mRestY=0.0, mRestZ=0.0
+  mDetectionInProgress=false
+  mDetectionStartTime=0 (never)
+  mMustUpdateRestPosition=false
+  mTotalSamples=0
+  mMovingSamples=0
+  mFirstSampleX=0.0, mFirstSampleY=0.0, mFirstSampleZ=0.0
+  mLastSampleX=0.0, mLastSampleY=0.0, mLastSampleZ=0.0
+Wake Lock Log
+  12-15 15:18:52.166 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:52.298 - 1000 - REL NetworkStats
+  12-15 15:18:52.469 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:52.603 - 1000 - REL NetworkStats
+  12-15 15:18:55.183 - 1000 - ACQ GnssVisibilityControl (partial)
+  12-15 15:18:55.667 - 1000 - REL GnssVisibilityControl
+  12-15 15:18:56.150 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:56.422 - 1000 - REL NetworkStats
+  12-15 15:18:57.051 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:57.083 - 1000 - ACQ WiredAccessoryManager (partial)
+  12-15 15:18:57.762 - 1000 - REL NetworkStats
+  12-15 15:18:57.874 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:58.381 - 1000 - REL NetworkStats
+  12-15 15:18:58.947 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:59.174 - 1000 - REL NetworkStats
+  12-15 15:18:59.207 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:59.353 - 1000 - REL NetworkStats
+  12-15 15:18:59.428 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:18:59.542 - 1000 - REL NetworkStats
+  12-15 15:19:00.165 - 1000 - ACQ *alarm* (partial)
+  12-15 15:19:06.899 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 15:19:06.928 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 15:19:07.404 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 15:19:11.535 - 1000 - REL WiredAccessoryManager
+  12-15 15:19:11.919 - 1000 - REL *alarm*
+  12-15 15:19:13.966 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:19:14.487 - 1000 - REL NetworkStats
+  12-15 15:19:18.559 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:19.033 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 15:19:19.183 - 1001 - REL *telephony-radio*
+  12-15 15:19:19.238 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:19.636 - 1001 - REL *telephony-radio*
+  12-15 15:19:19.698 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:19.823 - 1001 - REL *telephony-radio*
+  12-15 15:19:20.054 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:20.130 - 1001 - REL *telephony-radio*
+  12-15 15:19:20.130 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:20.374 - 1001 - REL *telephony-radio*
+  12-15 15:19:20.457 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:20.474 - 1001 - REL *telephony-radio*
+  12-15 15:19:20.812 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:20.823 - 1001 - REL *telephony-radio*
+  12-15 15:19:20.823 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:20.970 - 1001 - REL *telephony-radio*
+  12-15 15:19:20.970 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:20.983 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.018 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.095 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.110 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.153 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.154 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.170 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.228 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.230 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.230 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.451 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.460 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.463 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.610 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:21.638 - 1001 - REL *telephony-radio*
+  12-15 15:19:21.645 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:22.190 - 1001 - REL *telephony-radio*
+  12-15 15:19:22.191 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:19:22.275 - 1001 - REL *telephony-radio*
+  12-15 15:19:26.003 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 15:20:00.262 - 1000 - ACQ *alarm* (partial)
+  12-15 15:20:12.670 - 1001 - ACQ GsmInboundSmsHandler (partial)
+  12-15 15:20:13.050 - 1001 - ACQ CdmaInboundSmsHandler (partial)
+  12-15 15:20:14.230 - 1073 - ACQ GsmCellBroadcastHandler (partial)
+  12-15 15:20:14.634 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:20:17.741 - 1000 - REL NetworkStats
+  12-15 15:20:18.778 - 1073 - ACQ CellBroadcastHandler (partial)
+  12-15 15:20:19.317 - 1073 - ACQ CdmaServiceCategoryProgramHandler (partial)
+  12-15 15:20:22.481 - 1000 - ACQ SyncLoopWakeLock (partial)
+  12-15 15:20:22.513 - 1000 - REL SyncLoopWakeLock
+  12-15 15:20:22.524 - 1073 - REL CdmaServiceCategoryProgramHandler
+  12-15 15:20:22.719 - 1073 - REL CellBroadcastHandler
+  12-15 15:20:22.783 - 1073 - REL GsmCellBroadcastHandler
+  12-15 15:20:23.805 - 1000 - REL *alarm*
+  12-15 15:20:29.699 - 1000 - ACQ *launch* (partial)
+  12-15 15:20:34.607 - 1000 - REL *launch*
+  12-15 15:20:35.314 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:20:35.623 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:20:35.771 - 1001 - REL *telephony-radio*
+  12-15 15:20:35.771 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:20:36.187 - 1000 - REL NetworkStats
+  12-15 15:20:37.113 - 1000 - ACQ *alarm* (partial)
+  12-15 15:20:37.126 - 1000 - REL *alarm*
+  12-15 15:20:40.690 - 1000 - ACQ *alarm* (partial)
+  12-15 15:20:40.831 - 1000 - REL *alarm*
+  12-15 15:20:42.978 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:20:43.443 - 1000 - REL NetworkStats
+  12-15 15:20:45.315 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:20:46.115 - 1000 - REL NetworkStats
+  12-15 15:20:46.329 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 15:20:47.799 - 1000 - ACQ time_detector (partial)
+  12-15 15:20:47.955 - 1000 - REL NetworkTimeUpdateService
+  12-15 15:20:58.086 - 1000 - REL time_detector
+  12-15 15:21:00.076 - 1000 - ACQ *alarm* (partial)
+  12-15 15:21:00.415 - 1000 - REL *alarm*
+  12-15 15:21:02.067 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 15:21:03.164 - 1002 - REL bluetooth_timer
+  12-15 15:21:03.807 - 1000 - ACQ NtpTimeHelper (partial)
+  12-15 15:21:03.855 - 1000 - ACQ *location*:GnssLocationProvider (partial)
+  12-15 15:21:03.967 - 1000 - REL NtpTimeHelper
+  12-15 15:21:04.314 - 1000 - ACQ *location*:PsdsDownload (partial)
+  12-15 15:21:04.322 - 1000 - REL *location*:GnssLocationProvider
+  12-15 15:21:04.414 - 1000 - REL *location*:PsdsDownload
+  12-15 15:21:04.570 - 1000 - ACQ *job*/c.a.d/a.w.i.b.s.SystemJobService#2 (partial)
+  12-15 15:21:04.612 - 1000 - ACQ *job*/c.a.d/a.w.i.b.s.SystemJobService#2 (partial)
+  12-15 15:21:04.997 - 1000 - REL *job*/c.a.d/a.w.i.b.s.SystemJobService#2
+  12-15 15:21:06.697 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 15:21:06.720 - 1002 - REL bluetooth_timer
+  12-15 15:21:07.663 - 1000 - REL *job*/c.a.d/a.w.i.b.s.SystemJobService#2
+  12-15 15:21:09.810 - 10045 - ACQ CalendarReceiver_Provider (partial)
+  12-15 15:21:10.467 - 1000 - ACQ ActivityManager-Sleep (partial)
+  12-15 15:21:10.475 - 1000 - REL ActivityManager-Sleep
+  12-15 15:21:12.007 - 10045 - REL CalendarReceiver_Provider
+  12-15 15:21:12.370 - 1001 - REL *telephony-radio*
+  12-15 15:21:12.442 - 1001 - REL CdmaInboundSmsHandler
+  12-15 15:21:12.459 - 1001 - REL RILJ_ACK_WL
+  12-15 15:21:12.506 - 1001 - REL GsmInboundSmsHandler
+  12-15 15:21:14.698 - 1000 - ACQ *job*/c.a.r/a.w.i.b.s.SystemJobService#4 (partial)
+  12-15 15:21:14.702 - 1000 - ACQ *job*/c.a.r/a.w.i.b.s.SystemJobService#4 (partial)
+  12-15 15:21:15.357 - 1000 - REL *job*/c.a.r/a.w.i.b.s.SystemJobService#4
+  12-15 15:21:17.579 - 1000 - ACQ *alarm* (partial)
+  12-15 15:21:18.963 - 1000 - ACQ *job*/c.a.p.c/.CalendarProviderJobService#32759989 (partial)
+  12-15 15:21:19.023 - 1000 - ACQ *job*/c.a.p.c/.CalendarProviderJobService#32759989 (partial)
+  12-15 15:21:19.165 - 1000 - REL *job*/c.a.p.c/.CalendarProviderJobService#32759989
+  12-15 15:21:19.370 - 1000 - REL *alarm*
+  12-15 15:21:19.474 - 1000 - REL *job*/c.a.r/a.w.i.b.s.SystemJobService#4
+  12-15 15:21:20.579 - 1000 - REL *job*/c.a.p.c/.CalendarProviderJobService#32759989
+  12-15 15:21:22.093 - 1000 - ACQ *job*/c.a.s/a.w.i.b.s.SystemJobService#3 (partial)
+  12-15 15:21:22.111 - 1000 - ACQ *job*/c.a.s/a.w.i.b.s.SystemJobService#3 (partial)
+  12-15 15:21:22.205 - 1000 - REL *job*/c.a.s/a.w.i.b.s.SystemJobService#3
+  12-15 15:21:23.209 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:23.223 - 1001 - REL *telephony-radio*
+  12-15 15:21:23.223 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:23.424 - 1001 - REL *telephony-radio*
+  12-15 15:21:23.462 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:23.498 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 15:21:23.499 - 1001 - REL *telephony-radio*
+  12-15 15:21:23.634 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:23.649 - 1001 - REL *telephony-radio*
+  12-15 15:21:23.656 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:23.748 - 1001 - REL *telephony-radio*
+  12-15 15:21:23.776 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:23.804 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.011 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.023 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.023 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.135 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.146 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.153 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.412 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.451 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.451 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.560 - 1000 - ACQ *job*/c.a.p.m.m/c.a.p.m.MediaService#-300 (partial)
+  12-15 15:21:24.580 - 1000 - ACQ *job*/c.a.p.m.m/c.a.p.m.MediaService#-300 (partial)
+  12-15 15:21:24.623 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.633 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.653 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.662 - 1000 - REL *job*/c.a.p.m.m/c.a.p.m.MediaService#-300
+  12-15 15:21:24.803 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.834 - 1001 - REL *telephony-radio*
+  12-15 15:21:24.835 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:24.843 - 1000 - REL *job*/c.a.s/a.w.i.b.s.SystemJobService#3
+  12-15 15:21:25.097 - 1001 - REL *telephony-radio*
+  12-15 15:21:25.098 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:25.152 - 1001 - REL *telephony-radio*
+  12-15 15:21:25.191 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:25.204 - 1001 - REL *telephony-radio*
+  12-15 15:21:25.239 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:25.528 - 1001 - REL *telephony-radio*
+  12-15 15:21:25.688 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:25.805 - 1001 - REL *telephony-radio*
+  12-15 15:21:27.078 - 1001 - ACQ GsmInboundSmsHandler (partial)
+  12-15 15:21:27.283 - 1073 - ACQ GsmCellBroadcastHandler (partial)
+  12-15 15:21:27.307 - 1001 - ACQ CdmaInboundSmsHandler (partial)
+  12-15 15:21:27.399 - 1073 - ACQ CellBroadcastHandler (partial)
+  12-15 15:21:27.411 - 1073 - ACQ CdmaServiceCategoryProgramHandler (partial)
+  12-15 15:21:28.187 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:28.194 - 1001 - REL *telephony-radio*
+  12-15 15:21:28.194 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:21:28.540 - 1000 - REL *job*/c.a.p.m.m/c.a.p.m.MediaService#-300
+  12-15 15:21:29.774 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 15:21:30.080 - 1002 - REL bluetooth_timer
+  12-15 15:21:30.470 - 1073 - REL CdmaServiceCategoryProgramHandler
+  12-15 15:21:30.484 - 1073 - REL CellBroadcastHandler
+  12-15 15:21:30.498 - 1073 - REL GsmCellBroadcastHandler
+  12-15 15:21:31.601 - 1001 - REL RILJ_ACK_WL
+  12-15 15:21:33.330 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 15:21:41.179 - 1001 - REL GsmInboundSmsHandler
+  12-15 15:21:41.209 - 1001 - REL CdmaInboundSmsHandler
+  12-15 15:21:42.206 - 1001 - ACQ NitzSignalInputFilterPredicateFactory (partial)
+  12-15 15:21:42.210 - 1001 - REL NitzSignalInputFilterPredicateFactory
+  12-15 15:21:42.702 - 1000 - ACQ time_detector (partial)
+  12-15 15:21:42.703 - 1000 - REL time_detector
+  12-15 15:21:44.722 - 1001 - REL RILJ_ACK_WL
+  12-15 15:21:46.126 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:21:46.337 - 1000 - REL NetworkStats
+  12-15 15:21:46.612 - 1000 - ACQ ConnectivityService (partial)
+  12-15 15:21:50.525 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 15:21:54.254 - 1001 - ACQ NitzSignalInputFilterPredicateFactory (partial)
+  12-15 15:21:54.266 - 1001 - REL NitzSignalInputFilterPredicateFactory
+  12-15 15:21:55.499 - 1001 - REL RILJ_ACK_WL
+  12-15 15:21:55.574 - 1000 - ACQ *alarm* (partial)
+  12-15 15:21:55.641 - 1000 - REL *alarm*
+  12-15 15:21:56.434 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:21:56.610 - 1000 - REL NetworkStats
+  12-15 15:21:56.746 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:21:57.027 - 1000 - REL NetworkStats
+  12-15 15:21:57.258 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:21:57.553 - 1000 - REL NetworkStats
+  12-15 15:21:57.678 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 15:21:57.703 - 1000 - ACQ time_detector (partial)
+  12-15 15:21:57.711 - 1000 - REL time_detector
+  12-15 15:21:57.784 - 1000 - REL NetworkTimeUpdateService
+  12-15 15:21:58.581 - 1000 - REL ConnectivityService
+  12-15 15:21:59.266 - 1000 - ACQ *alarm* (partial)
+  12-15 15:21:59.299 - 1000 - REL *alarm*
+  12-15 15:22:00.042 - 1000 - ACQ *alarm* (partial)
+  12-15 15:22:00.044 - 1000 - REL *alarm*
+  12-15 15:22:04.549 - 1000 - ACQ GnssVisibilityControl (partial)
+  12-15 15:22:04.904 - 1000 - REL GnssVisibilityControl
+  12-15 15:22:15.867 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:16.046 - 1000 - REL NetworkStats
+  12-15 15:22:16.463 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:16.653 - 1000 - REL NetworkStats
+  12-15 15:22:17.374 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:17.557 - 1000 - REL NetworkStats
+  12-15 15:22:17.894 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:18.215 - 1000 - REL NetworkStats
+  12-15 15:22:18.604 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:18.920 - 1000 - REL NetworkStats
+  12-15 15:22:19.312 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:19.507 - 1000 - REL NetworkStats
+  12-15 15:22:19.731 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:22:19.970 - 1000 - REL NetworkStats
+  12-15 15:22:20.756 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 15:22:20.990 - 1002 - REL bluetooth_timer
+  12-15 15:22:31.826 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 15:22:31.933 - 1002 - REL bluetooth_timer
+  12-15 15:22:38.287 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 15:22:38.367 - 1002 - REL bluetooth_timer
+  12-15 15:23:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:23:00.014 - 1000 - REL *alarm*
+  12-15 15:23:39.446 - 1001 - REL *telephony-radio*
+  12-15 15:24:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 15:24:00.018 - 1000 - REL *alarm*
+  12-15 15:25:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:25:00.010 - 1000 - REL *alarm*
+  12-15 15:26:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:26:00.013 - 1000 - REL *alarm*
+  12-15 15:26:04.473 - 1000 - ACQ *location*:PsdsDownload (partial)
+  12-15 15:26:04.483 - 1000 - REL *location*:PsdsDownload
+  12-15 15:27:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:27:00.011 - 1000 - REL *alarm*
+  12-15 15:28:00.016 - 1000 - ACQ *alarm* (partial)
+  12-15 15:28:00.019 - 1000 - REL *alarm*
+  12-15 15:29:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:29:00.010 - 1000 - REL *alarm*
+  12-15 15:30:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:30:00.011 - 1000 - REL *alarm*
+  12-15 15:30:05.079 - 1000 - ACQ *alarm* (partial)
+  12-15 15:30:05.087 - 1000 - REL *alarm*
+  12-15 15:31:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 15:31:00.012 - 1000 - REL *alarm*
+  12-15 15:32:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:32:00.011 - 1000 - REL *alarm*
+  12-15 15:33:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:33:00.009 - 1000 - REL *alarm*
+  12-15 15:34:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:34:00.015 - 1000 - REL *alarm*
+  12-15 15:35:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:35:00.013 - 1000 - REL *alarm*
+  12-15 15:36:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:36:00.014 - 1000 - REL *alarm*
+  12-15 15:36:04.502 - 1000 - ACQ *location*:PsdsDownload (partial)
+  12-15 15:36:04.570 - 1000 - REL *location*:PsdsDownload
+  12-15 15:37:00.017 - 1000 - ACQ *alarm* (partial)
+  12-15 15:37:00.022 - 1000 - REL *alarm*
+  12-15 15:38:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:38:00.010 - 1000 - REL *alarm*
+  12-15 15:39:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:39:00.013 - 1000 - REL *alarm*
+  12-15 15:40:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:40:00.012 - 1000 - REL *alarm*
+  12-15 15:41:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:41:00.011 - 1000 - REL *alarm*
+  12-15 15:42:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:42:00.013 - 1000 - REL *alarm*
+  12-15 15:43:00.005 - 1000 - ACQ *alarm* (partial)
+  12-15 15:43:00.009 - 1000 - REL *alarm*
+  12-15 15:44:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:44:00.011 - 1000 - REL *alarm*
+  12-15 15:45:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:45:00.015 - 1000 - REL *alarm*
+  12-15 15:46:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 15:46:00.013 - 1000 - REL *alarm*
+  12-15 15:46:31.887 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:46:31.934 - 1001 - REL *telephony-radio*
+  12-15 15:46:31.934 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:46:31.943 - 1001 - REL *telephony-radio*
+  12-15 15:47:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:47:00.012 - 1000 - REL *alarm*
+  12-15 15:48:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 15:48:00.010 - 1000 - REL *alarm*
+  12-15 15:49:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 15:49:00.013 - 1000 - REL *alarm*
+  12-15 15:50:00.015 - 1000 - ACQ *alarm* (partial)
+  12-15 15:50:00.020 - 1000 - REL *alarm*
+  12-15 15:50:34.178 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:50:34.183 - 1001 - REL *telephony-radio*
+  12-15 15:50:34.183 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:50:34.205 - 1001 - REL *telephony-radio*
+  12-15 15:50:34.205 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 15:50:34.207 - 1001 - REL *telephony-radio*
+  12-15 15:51:00.017 - 1000 - ACQ *alarm* (partial)
+  12-15 15:51:00.022 - 1000 - REL *alarm*
+  12-15 15:52:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:52:00.012 - 1000 - REL *alarm*
+  12-15 15:53:00.005 - 1000 - ACQ *alarm* (partial)
+  12-15 15:53:00.007 - 1000 - REL *alarm*
+  12-15 15:53:37.275 - 1000 - ACQ *alarm* (partial)
+  12-15 15:53:37.300 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:53:37.323 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 15:53:37.340 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 15:53:37.375 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 15:53:37.419 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 15:53:37.501 - 1000 - REL NetworkStats
+  12-15 15:53:37.537 - 1000 - REL *alarm*
+  12-15 15:53:37.710 - 1000 - ACQ NetworkStats (partial)
+  12-15 15:53:37.754 - 1000 - REL NetworkStats
+  12-15 15:54:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 15:54:00.010 - 1000 - REL *alarm*
+  12-15 15:55:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 15:55:00.010 - 1000 - REL *alarm*
+  12-15 15:56:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 15:56:00.015 - 1000 - REL *alarm*
+  12-15 15:56:04.599 - 1000 - ACQ *location*:PsdsDownload (partial)
+  12-15 15:56:04.609 - 1000 - REL *location*:PsdsDownload
+  12-15 15:57:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 15:57:00.011 - 1000 - REL *alarm*
+  12-15 15:58:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 15:58:00.013 - 1000 - REL *alarm*
+  12-15 15:59:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 15:59:00.014 - 1000 - REL *alarm*
+  12-15 16:00:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:00:00.013 - 1000 - REL *alarm*
+  12-15 16:01:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:01:00.009 - 1000 - REL *alarm*
+  12-15 16:02:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:02:00.010 - 1000 - REL *alarm*
+  12-15 16:03:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 16:03:00.009 - 1000 - REL *alarm*
+  12-15 16:04:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:04:00.012 - 1000 - REL *alarm*
+  12-15 16:05:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:05:00.011 - 1000 - REL *alarm*
+  12-15 16:06:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:06:00.010 - 1000 - REL *alarm*
+  12-15 16:07:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:07:00.009 - 1000 - REL *alarm*
+  12-15 16:08:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:08:00.013 - 1000 - REL *alarm*
+  12-15 16:09:00.014 - 1000 - ACQ *alarm* (partial)
+  12-15 16:09:00.019 - 1000 - REL *alarm*
+  12-15 16:10:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:10:00.014 - 1000 - REL *alarm*
+  12-15 16:11:00.014 - 1000 - ACQ *alarm* (partial)
+  12-15 16:11:00.019 - 1000 - REL *alarm*
+  12-15 16:12:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 16:12:00.019 - 1000 - REL *alarm*
+  12-15 16:13:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 16:13:00.015 - 1000 - REL *alarm*
+  12-15 16:14:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 16:14:00.011 - 1000 - REL *alarm*
+  12-15 16:15:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 16:15:00.010 - 1000 - REL *alarm*
+  12-15 16:16:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:16:00.012 - 1000 - REL *alarm*
+  12-15 16:16:31.920 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:16:31.932 - 1001 - REL *telephony-radio*
+  12-15 16:16:31.938 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:16:31.970 - 1001 - REL *telephony-radio*
+  12-15 16:16:31.970 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:16:31.989 - 1001 - REL *telephony-radio*
+  12-15 16:17:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:17:00.013 - 1000 - REL *alarm*
+  12-15 16:18:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:18:00.013 - 1000 - REL *alarm*
+  12-15 16:19:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:19:00.015 - 1000 - REL *alarm*
+  12-15 16:20:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:20:00.011 - 1000 - REL *alarm*
+  12-15 16:20:34.851 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:20:34.863 - 1001 - REL *telephony-radio*
+  12-15 16:20:34.863 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:20:34.875 - 1001 - REL *telephony-radio*
+  12-15 16:20:34.875 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:20:34.889 - 1001 - REL *telephony-radio*
+  12-15 16:21:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:21:00.019 - 1000 - REL *alarm*
+  12-15 16:22:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:22:00.011 - 1000 - REL *alarm*
+  12-15 16:23:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:23:00.013 - 1000 - REL *alarm*
+  12-15 16:24:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:24:00.011 - 1000 - REL *alarm*
+  12-15 16:25:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:25:00.010 - 1000 - REL *alarm*
+  12-15 16:26:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:26:00.011 - 1000 - REL *alarm*
+  12-15 16:27:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:27:00.011 - 1000 - REL *alarm*
+  12-15 16:28:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:28:00.014 - 1000 - REL *alarm*
+  12-15 16:29:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:29:00.012 - 1000 - REL *alarm*
+  12-15 16:30:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:30:00.018 - 1000 - REL *alarm*
+  12-15 16:31:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:31:00.017 - 1000 - REL *alarm*
+  12-15 16:32:00.014 - 1000 - ACQ *alarm* (partial)
+  12-15 16:32:00.018 - 1000 - REL *alarm*
+  12-15 16:33:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:33:00.011 - 1000 - REL *alarm*
+  12-15 16:34:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 16:34:00.013 - 1000 - REL *alarm*
+  12-15 16:35:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:35:00.012 - 1000 - REL *alarm*
+  12-15 16:36:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:36:00.011 - 1000 - REL *alarm*
+  12-15 16:36:04.626 - 1000 - ACQ *location*:PsdsDownload (partial)
+  12-15 16:36:04.635 - 1000 - REL *location*:PsdsDownload
+  12-15 16:37:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:37:00.011 - 1000 - REL *alarm*
+  12-15 16:38:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:38:00.011 - 1000 - REL *alarm*
+  12-15 16:39:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:39:00.010 - 1000 - REL *alarm*
+  12-15 16:40:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 16:40:00.010 - 1000 - REL *alarm*
+  12-15 16:41:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:41:00.010 - 1000 - REL *alarm*
+  12-15 16:41:29.889 - 1000 - ACQ *alarm* (partial)
+  12-15 16:41:29.894 - 1000 - ACQ NetworkStats (partial)
+  12-15 16:41:29.950 - 1000 - REL NetworkStats
+  12-15 16:41:29.975 - 1000 - REL *alarm*
+  12-15 16:41:30.101 - 1000 - ACQ NetworkStats (partial)
+  12-15 16:41:30.151 - 1000 - REL NetworkStats
+  12-15 16:42:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:42:00.012 - 1000 - REL *alarm*
+  12-15 16:43:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:43:00.018 - 1000 - REL *alarm*
+  12-15 16:44:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:44:00.011 - 1000 - REL *alarm*
+  12-15 16:45:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:45:00.011 - 1000 - REL *alarm*
+  12-15 16:46:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:46:00.012 - 1000 - REL *alarm*
+  12-15 16:46:31.914 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:46:31.921 - 1001 - REL *telephony-radio*
+  12-15 16:46:31.921 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:46:31.946 - 1001 - REL *telephony-radio*
+  12-15 16:46:31.947 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:46:31.953 - 1001 - REL *telephony-radio*
+  12-15 16:47:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:47:00.017 - 1000 - REL *alarm*
+  12-15 16:48:00.018 - 1000 - ACQ *alarm* (partial)
+  12-15 16:48:00.026 - 1000 - REL *alarm*
+  12-15 16:49:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:49:00.013 - 1000 - REL *alarm*
+  12-15 16:50:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:50:00.011 - 1000 - REL *alarm*
+  12-15 16:50:35.260 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:50:35.265 - 1001 - REL *telephony-radio*
+  12-15 16:50:35.265 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:50:35.277 - 1001 - REL *telephony-radio*
+  12-15 16:50:35.278 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 16:50:35.281 - 1001 - REL *telephony-radio*
+  12-15 16:51:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 16:51:00.009 - 1000 - REL *alarm*
+  12-15 16:52:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:52:00.013 - 1000 - REL *alarm*
+  12-15 16:53:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:53:00.014 - 1000 - REL *alarm*
+  12-15 16:54:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 16:54:00.013 - 1000 - REL *alarm*
+  12-15 16:55:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 16:55:00.015 - 1000 - REL *alarm*
+  12-15 16:56:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 16:56:00.013 - 1000 - REL *alarm*
+  12-15 16:57:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 16:57:00.009 - 1000 - REL *alarm*
+  12-15 16:58:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 16:58:00.015 - 1000 - REL *alarm*
+  12-15 16:59:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 16:59:00.013 - 1000 - REL *alarm*
+  12-15 17:00:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:00:00.010 - 1000 - REL *alarm*
+  12-15 17:01:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 17:01:00.015 - 1000 - REL *alarm*
+  12-15 17:02:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:02:00.016 - 1000 - REL *alarm*
+  12-15 17:03:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 17:03:00.018 - 1000 - REL *alarm*
+  12-15 17:04:00.034 - 1000 - ACQ *alarm* (partial)
+  12-15 17:04:00.039 - 1000 - REL *alarm*
+  12-15 17:05:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:05:00.013 - 1000 - REL *alarm*
+  12-15 17:06:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:06:00.011 - 1000 - REL *alarm*
+  12-15 17:07:00.005 - 1000 - ACQ *alarm* (partial)
+  12-15 17:07:00.010 - 1000 - REL *alarm*
+  12-15 17:08:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:08:00.014 - 1000 - REL *alarm*
+  12-15 17:09:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:09:00.018 - 1000 - REL *alarm*
+  12-15 17:10:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:10:00.011 - 1000 - REL *alarm*
+  12-15 17:11:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:11:00.016 - 1000 - REL *alarm*
+  12-15 17:11:29.892 - 1000 - ACQ *alarm* (partial)
+  12-15 17:11:29.901 - 1000 - ACQ NetworkStats (partial)
+  12-15 17:11:30.019 - 1000 - REL NetworkStats
+  12-15 17:11:30.047 - 1000 - REL *alarm*
+  12-15 17:11:30.193 - 1000 - ACQ NetworkStats (partial)
+  12-15 17:11:30.238 - 1000 - REL NetworkStats
+  12-15 17:12:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:12:00.016 - 1000 - REL *alarm*
+  12-15 17:13:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:13:00.009 - 1000 - REL *alarm*
+  12-15 17:14:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:14:00.013 - 1000 - REL *alarm*
+  12-15 17:15:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:15:00.009 - 1000 - REL *alarm*
+  12-15 17:16:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:16:00.011 - 1000 - REL *alarm*
+  12-15 17:16:31.939 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:16:31.946 - 1001 - REL *telephony-radio*
+  12-15 17:16:31.946 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:16:31.968 - 1001 - REL *telephony-radio*
+  12-15 17:16:31.974 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:16:31.979 - 1001 - REL *telephony-radio*
+  12-15 17:17:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:17:00.017 - 1000 - REL *alarm*
+  12-15 17:18:00.026 - 1000 - ACQ *alarm* (partial)
+  12-15 17:18:00.031 - 1000 - REL *alarm*
+  12-15 17:19:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 17:19:00.010 - 1000 - REL *alarm*
+  12-15 17:20:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:20:00.013 - 1000 - REL *alarm*
+  12-15 17:20:35.708 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:20:35.713 - 1001 - REL *telephony-radio*
+  12-15 17:20:35.713 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:20:35.721 - 1001 - REL *telephony-radio*
+  12-15 17:20:35.721 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:20:35.729 - 1001 - REL *telephony-radio*
+  12-15 17:21:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 17:21:00.014 - 1000 - REL *alarm*
+  12-15 17:22:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 17:22:00.010 - 1000 - REL *alarm*
+  12-15 17:23:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 17:23:00.010 - 1000 - REL *alarm*
+  12-15 17:24:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 17:24:00.014 - 1000 - REL *alarm*
+  12-15 17:25:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:25:00.015 - 1000 - REL *alarm*
+  12-15 17:26:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:26:00.015 - 1000 - REL *alarm*
+  12-15 17:27:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:27:00.012 - 1000 - REL *alarm*
+  12-15 17:28:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:28:00.011 - 1000 - REL *alarm*
+  12-15 17:29:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:29:00.011 - 1000 - REL *alarm*
+  12-15 17:30:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:30:00.015 - 1000 - REL *alarm*
+  12-15 17:31:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:31:00.013 - 1000 - REL *alarm*
+  12-15 17:32:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 17:32:00.016 - 1000 - REL *alarm*
+  12-15 17:33:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:33:00.014 - 1000 - REL *alarm*
+  12-15 17:34:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:34:00.015 - 1000 - REL *alarm*
+  12-15 17:35:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:35:00.015 - 1000 - REL *alarm*
+  12-15 17:36:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 17:36:00.016 - 1000 - REL *alarm*
+  12-15 17:37:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:37:00.010 - 1000 - REL *alarm*
+  12-15 17:38:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 17:38:00.011 - 1000 - REL *alarm*
+  12-15 17:39:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 17:39:00.008 - 1000 - REL *alarm*
+  12-15 17:40:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 17:40:00.014 - 1000 - REL *alarm*
+  12-15 17:41:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 17:41:00.010 - 1000 - REL *alarm*
+  12-15 17:41:29.889 - 1000 - ACQ *alarm* (partial)
+  12-15 17:41:29.894 - 1000 - ACQ NetworkStats (partial)
+  12-15 17:41:29.995 - 1000 - REL NetworkStats
+  12-15 17:41:30.019 - 1000 - REL *alarm*
+  12-15 17:42:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:42:00.013 - 1000 - REL *alarm*
+  12-15 17:43:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 17:43:00.013 - 1000 - REL *alarm*
+  12-15 17:44:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:44:00.013 - 1000 - REL *alarm*
+  12-15 17:45:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:45:00.015 - 1000 - REL *alarm*
+  12-15 17:46:00.012 - 1000 - ACQ *alarm* (partial)
+  12-15 17:46:00.014 - 1000 - REL *alarm*
+  12-15 17:46:31.952 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:46:31.959 - 1001 - REL *telephony-radio*
+  12-15 17:46:31.959 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:46:31.975 - 1001 - REL *telephony-radio*
+  12-15 17:46:31.976 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:46:31.983 - 1001 - REL *telephony-radio*
+  12-15 17:47:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 17:47:00.013 - 1000 - REL *alarm*
+  12-15 17:48:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 17:48:00.023 - 1000 - REL *alarm*
+  12-15 17:49:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 17:49:00.019 - 1000 - REL *alarm*
+  12-15 17:50:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 17:50:00.020 - 1000 - REL *alarm*
+  12-15 17:50:36.255 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:50:36.263 - 1001 - REL *telephony-radio*
+  12-15 17:50:36.263 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:50:36.276 - 1001 - REL *telephony-radio*
+  12-15 17:50:36.278 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 17:50:36.279 - 1001 - REL *telephony-radio*
+  12-15 17:51:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 17:51:00.014 - 1000 - REL *alarm*
+  12-15 17:52:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:52:00.016 - 1000 - REL *alarm*
+  12-15 17:53:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:53:00.011 - 1000 - REL *alarm*
+  12-15 17:54:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:54:00.012 - 1000 - REL *alarm*
+  12-15 17:55:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 17:55:00.009 - 1000 - REL *alarm*
+  12-15 17:56:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:56:00.012 - 1000 - REL *alarm*
+  12-15 17:56:04.685 - 1000 - ACQ *location*:PsdsDownload (partial)
+  12-15 17:56:04.699 - 1000 - REL *location*:PsdsDownload
+  12-15 17:57:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:57:00.013 - 1000 - REL *alarm*
+  12-15 17:58:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:58:00.009 - 1000 - REL *alarm*
+  12-15 17:59:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 17:59:00.010 - 1000 - REL *alarm*
+  12-15 18:00:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:00:00.011 - 1000 - REL *alarm*
+  12-15 18:01:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:01:00.014 - 1000 - REL *alarm*
+  12-15 18:02:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:02:00.011 - 1000 - REL *alarm*
+  12-15 18:03:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:03:00.013 - 1000 - REL *alarm*
+  12-15 18:04:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 18:04:00.017 - 1000 - REL *alarm*
+  12-15 18:05:00.018 - 1000 - ACQ *alarm* (partial)
+  12-15 18:05:00.021 - 1000 - REL *alarm*
+  12-15 18:06:00.011 - 1000 - ACQ *alarm* (partial)
+  12-15 18:06:00.017 - 1000 - REL *alarm*
+  12-15 18:07:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:07:00.011 - 1000 - REL *alarm*
+  12-15 18:08:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:08:00.011 - 1000 - REL *alarm*
+  12-15 18:09:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 18:09:00.013 - 1000 - REL *alarm*
+  12-15 18:10:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:10:00.011 - 1000 - REL *alarm*
+  12-15 18:11:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:11:00.010 - 1000 - REL *alarm*
+  12-15 18:11:29.886 - 1000 - ACQ *alarm* (partial)
+  12-15 18:11:29.892 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:11:29.971 - 1000 - REL NetworkStats
+  12-15 18:11:30.001 - 1000 - REL *alarm*
+  12-15 18:12:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 18:12:00.013 - 1000 - REL *alarm*
+  12-15 18:13:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:13:00.012 - 1000 - REL *alarm*
+  12-15 18:14:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 18:14:00.013 - 1000 - REL *alarm*
+  12-15 18:15:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 18:15:00.017 - 1000 - REL *alarm*
+  12-15 18:16:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:16:00.010 - 1000 - REL *alarm*
+  12-15 18:16:31.955 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:16:31.961 - 1001 - REL *telephony-radio*
+  12-15 18:16:31.962 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:16:31.977 - 1001 - REL *telephony-radio*
+  12-15 18:16:31.977 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:16:31.980 - 1001 - REL *telephony-radio*
+  12-15 18:17:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:17:00.011 - 1000 - REL *alarm*
+  12-15 18:18:00.013 - 1000 - ACQ *alarm* (partial)
+  12-15 18:18:00.018 - 1000 - REL *alarm*
+  12-15 18:18:50.811 - 1000 - ACQ *alarm* (partial)
+  12-15 18:18:50.828 - 1000 - REL *alarm*
+  12-15 18:18:50.843 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 18:18:50.847 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 18:18:50.899 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 18:18:51.050 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 18:19:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:19:00.011 - 1000 - REL *alarm*
+  12-15 18:20:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:20:00.011 - 1000 - REL *alarm*
+  12-15 18:20:36.707 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:20:36.715 - 1001 - REL *telephony-radio*
+  12-15 18:20:36.715 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:20:36.741 - 1001 - REL *telephony-radio*
+  12-15 18:20:36.741 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:20:36.743 - 1001 - REL *telephony-radio*
+  12-15 18:21:00.014 - 1000 - ACQ *alarm* (partial)
+  12-15 18:21:00.019 - 1000 - REL *alarm*
+  12-15 18:22:00.006 - 1000 - ACQ *alarm* (partial)
+  12-15 18:22:00.010 - 1000 - REL *alarm*
+  12-15 18:23:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:23:00.014 - 1000 - REL *alarm*
+  12-15 18:24:00.007 - 1000 - ACQ *alarm* (partial)
+  12-15 18:24:00.013 - 1000 - REL *alarm*
+  12-15 18:25:00.008 - 1000 - ACQ *alarm* (partial)
+  12-15 18:25:00.012 - 1000 - REL *alarm*
+  12-15 18:26:00.009 - 1000 - ACQ *alarm* (partial)
+  12-15 18:26:00.018 - 1000 - REL *alarm*
+  12-15 18:27:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 18:27:00.015 - 1000 - REL *alarm*
+  12-15 18:27:48.390 - 1000 - ACQ *launch* (partial)
+  12-15 18:27:48.949 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 18:27:48.950 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 18:27:49.019 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 18:27:50.115 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 18:27:53.225 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 18:27:53.227 - 1000 - ACQ *job*/a/c.a.s.n.NotificationHistoryJobService#237039804 (partial)
+  12-15 18:27:53.276 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 18:27:53.430 - 1000 - REL *job*/a/c.a.s.n.NotificationHistoryJobService#237039804
+  12-15 18:27:58.393 - 1000 - REL *launch*
+  12-15 18:28:00.010 - 1000 - ACQ *alarm* (partial)
+  12-15 18:28:00.011 - 1000 - REL *alarm*
+  12-15 18:29:00.201 - 1000 - ACQ *alarm* (partial)
+  12-15 18:29:00.998 - 1000 - REL *alarm*
+  12-15 18:29:06.815 - 1000 - ACQ *launch* (partial)
+  12-15 18:29:10.406 - 1000 - REL *launch*
+  12-15 18:29:17.113 - 1000 - ACQ *launch* (partial)
+  12-15 18:29:21.871 - 1000 - REL *launch*
+  12-15 18:29:26.206 - 1000 - ACQ *launch* (partial)
+  12-15 18:29:29.526 - 1000 - REL *launch*
+  12-15 18:29:37.525 - 1000 - ACQ *launch* (partial)
+  12-15 18:29:38.310 - 1000 - REL *launch*
+  12-15 18:29:49.498 - 1000 - ACQ *launch* (partial)
+  12-15 18:29:54.029 - 1000 - REL *launch*
+  12-15 18:29:57.371 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:57.494 - 1001 - REL *telephony-radio*
+  12-15 18:29:57.495 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:57.560 - 1001 - REL *telephony-radio*
+  12-15 18:29:57.581 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:57.583 - 1001 - REL *telephony-radio*
+  12-15 18:29:59.059 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:59.075 - 1001 - REL *telephony-radio*
+  12-15 18:29:59.076 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:59.129 - 1001 - REL *telephony-radio*
+  12-15 18:29:59.130 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:59.161 - 1001 - REL *telephony-radio*
+  12-15 18:29:59.211 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:59.226 - 1001 - REL *telephony-radio*
+  12-15 18:29:59.226 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:59.297 - 1001 - REL *telephony-radio*
+  12-15 18:29:59.305 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:29:59.325 - 1001 - REL *telephony-radio*
+  12-15 18:30:00.061 - 1000 - ACQ *alarm* (partial)
+  12-15 18:30:00.073 - 1000 - REL *alarm*
+  12-15 18:30:00.830 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:00.878 - 1001 - REL *telephony-radio*
+  12-15 18:30:00.879 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:01.018 - 1001 - REL *telephony-radio*
+  12-15 18:30:01.031 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:01.122 - 1001 - REL *telephony-radio*
+  12-15 18:30:01.298 - 1000 - ACQ *vibrator* (partial)
+  12-15 18:30:02.155 - 1000 - REL *vibrator*
+  12-15 18:30:03.566 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:03.587 - 1001 - REL *telephony-radio*
+  12-15 18:30:03.588 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:03.618 - 1001 - REL *telephony-radio*
+  12-15 18:30:03.618 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:03.623 - 1001 - REL *telephony-radio*
+  12-15 18:30:04.982 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:04.994 - 1001 - REL *telephony-radio*
+  12-15 18:30:04.994 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:05.023 - 1001 - REL *telephony-radio*
+  12-15 18:30:05.024 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:05.036 - 1001 - REL *telephony-radio*
+  12-15 18:30:07.303 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:07.329 - 1001 - REL *telephony-radio*
+  12-15 18:30:07.333 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:07.340 - 1001 - REL *telephony-radio*
+  12-15 18:30:07.351 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:07.373 - 1001 - REL *telephony-radio*
+  12-15 18:30:08.171 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:08.182 - 1001 - REL *telephony-radio*
+  12-15 18:30:08.182 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:08.271 - 1001 - REL *telephony-radio*
+  12-15 18:30:08.280 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:08.324 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.137 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:09.158 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.158 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:09.239 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.240 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:09.270 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.832 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:09.851 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.851 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:09.877 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.877 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:09.879 - 1001 - REL *telephony-radio*
+  12-15 18:30:09.949 - 1000 - ACQ *vibrator* (partial)
+  12-15 18:30:09.975 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:10.026 - 1001 - REL *telephony-radio*
+  12-15 18:30:10.026 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:10.059 - 1001 - REL *telephony-radio*
+  12-15 18:30:10.070 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:10.083 - 1001 - REL *telephony-radio*
+  12-15 18:30:10.667 - 1000 - REL *vibrator*
+  12-15 18:30:10.798 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:10.810 - 1001 - REL *telephony-radio*
+  12-15 18:30:10.810 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:10.846 - 1001 - REL *telephony-radio*
+  12-15 18:30:10.847 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:30:10.854 - 1001 - REL *telephony-radio*
+  12-15 18:30:14.821 - 1000 - ACQ *launch* (partial)
+  12-15 18:30:17.958 - 1000 - REL *launch*
+  12-15 18:30:42.107 - 1000 - ACQ *launch* (partial)
+  12-15 18:30:52.207 - 1000 - REL *launch*
+  12-15 18:31:00.087 - 1000 - ACQ *alarm* (partial)
+  12-15 18:31:00.125 - 1000 - REL *alarm*
+  12-15 18:31:45.860 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:45.878 - 1001 - REL *telephony-radio*
+  12-15 18:31:45.878 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:46.409 - 1001 - REL *telephony-radio*
+  12-15 18:31:46.409 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:46.465 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:31:46.822 - 1001 - REL *telephony-radio*
+  12-15 18:31:48.461 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:31:48.545 - 1001 - REL RILJ_ACK_WL
+  12-15 18:31:48.800 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:48.826 - 1001 - REL *telephony-radio*
+  12-15 18:31:48.827 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:48.874 - 1000 - REL NetworkStats
+  12-15 18:31:48.935 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:31:49.149 - 1001 - REL *telephony-radio*
+  12-15 18:31:49.150 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:49.313 - 1001 - REL *telephony-radio*
+  12-15 18:31:49.583 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:49.689 - 1001 - REL *telephony-radio*
+  12-15 18:31:49.690 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:49.781 - 1001 - REL *telephony-radio*
+  12-15 18:31:49.781 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:49.784 - 1001 - REL *telephony-radio*
+  12-15 18:31:49.958 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:50.082 - 1001 - REL *telephony-radio*
+  12-15 18:31:50.082 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:50.229 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:31:50.245 - 1001 - REL *telephony-radio*
+  12-15 18:31:50.246 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:50.310 - 1001 - REL *telephony-radio*
+  12-15 18:31:50.353 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:50.354 - 1001 - REL *telephony-radio*
+  12-15 18:31:50.354 - 1001 - ACQ *telephony-radio* (partial)
+  12-15 18:31:50.663 - 1000 - REL NetworkStats
+  12-15 18:31:51.390 - 1000 - ACQ ConnectivityService (partial)
+  12-15 18:31:52.029 - 1001 - REL RILJ_ACK_WL
+  12-15 18:32:00.064 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:32:01.310 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:32:02.191 - 1000 - ACQ *alarm* (partial)
+  12-15 18:32:02.791 - 1000 - REL NetworkStats
+  12-15 18:32:03.650 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:32:04.757 - 1000 - REL NetworkStats
+  12-15 18:32:07.522 - 1000 - REL *alarm*
+  12-15 18:32:11.978 - 1001 - ACQ NitzSignalInputFilterPredicateFactory (partial)
+  12-15 18:32:12.007 - 1001 - REL NitzSignalInputFilterPredicateFactory
+  12-15 18:32:12.745 - 1000 - ACQ time_detector (partial)
+  12-15 18:38:07.003 - 1000 - REL time_detector
+  12-15 18:38:10.469 - 1001 - REL RILJ_ACK_WL
+  12-15 18:38:12.077 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:12.538 - 1000 - REL NetworkStats
+  12-15 18:38:13.941 - 1000 - ACQ *alarm* (partial)
+  12-15 18:38:14.356 - 1000 - REL *alarm*
+  12-15 18:38:14.909 - 1000 - ACQ *alarm* (partial)
+  12-15 18:38:16.025 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:16.097 - 1000 - ACQ *job*/c.a.p.c/.CalendarProviderJobService#32759989 (partial)
+  12-15 18:38:16.144 - 1000 - ACQ *job*/c.a.p.c/.CalendarProviderJobService#32759989 (partial)
+  12-15 18:38:16.320 - 1000 - REL *job*/c.a.p.c/.CalendarProviderJobService#32759989
+  12-15 18:38:16.376 - 1000 - REL NetworkStats
+  12-15 18:38:16.766 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:17.135 - 1000 - REL NetworkStats
+  12-15 18:38:17.136 - 1000 - REL *job*/c.a.p.c/.CalendarProviderJobService#32759989
+  12-15 18:38:17.344 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 18:38:17.468 - 1000 - REL NetworkTimeUpdateService
+  12-15 18:38:17.861 - 1000 - REL *alarm*
+  12-15 18:38:17.884 - 1000 - ACQ time_detector (partial)
+  12-15 18:38:17.885 - 1000 - REL time_detector
+  12-15 18:38:19.228 - 1000 - REL ConnectivityService
+  12-15 18:38:19.825 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:38:27.459 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:27.837 - 1000 - REL NetworkStats
+  12-15 18:38:28.300 - 1000 - ACQ ConnectivityService (partial)
+  12-15 18:38:28.554 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:29.211 - 1000 - REL NetworkStats
+  12-15 18:38:31.129 - 1001 - ACQ NitzSignalInputFilterPredicateFactory (partial)
+  12-15 18:38:31.144 - 1001 - REL NitzSignalInputFilterPredicateFactory
+  12-15 18:38:31.251 - 1001 - REL RILJ_ACK_WL
+  12-15 18:38:32.086 - 1000 - ACQ *alarm* (partial)
+  12-15 18:38:32.505 - 1000 - REL *alarm*
+  12-15 18:38:32.525 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:38:39.365 - 1001 - REL RILJ_ACK_WL
+  12-15 18:38:40.509 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:40.652 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:38:40.945 - 1000 - REL NetworkStats
+  12-15 18:38:46.976 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:47.185 - 1001 - ACQ NitzSignalInputFilterPredicateFactory (partial)
+  12-15 18:38:47.248 - 1001 - REL NitzSignalInputFilterPredicateFactory
+  12-15 18:38:47.378 - 1000 - ACQ time_detector (partial)
+  12-15 18:38:47.388 - 1000 - REL time_detector
+  12-15 18:38:47.481 - 1000 - REL NetworkStats
+  12-15 18:38:49.043 - 1001 - REL RILJ_ACK_WL
+  12-15 18:38:49.134 - 1000 - ACQ *alarm* (partial)
+  12-15 18:38:49.224 - 1000 - REL *alarm*
+  12-15 18:38:50.250 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:50.777 - 1000 - REL NetworkStats
+  12-15 18:38:51.338 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:51.754 - 1000 - REL NetworkStats
+  12-15 18:38:52.225 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 18:38:52.296 - 1000 - ACQ time_detector (partial)
+  12-15 18:38:52.339 - 1000 - REL NetworkTimeUpdateService
+  12-15 18:38:52.344 - 1000 - REL time_detector
+  12-15 18:38:52.944 - 1000 - ACQ *alarm* (partial)
+  12-15 18:38:53.053 - 1000 - REL *alarm*
+  12-15 18:38:53.428 - 1000 - REL ConnectivityService
+  12-15 18:38:57.665 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:38:57.889 - 1000 - REL NetworkStats
+  12-15 18:38:58.543 - 1000 - ACQ ConnectivityService (partial)
+  12-15 18:38:59.637 - 1000 - ACQ *alarm* (partial)
+  12-15 18:38:59.925 - 1000 - REL *alarm*
+  12-15 18:39:00.133 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:00.136 - 1000 - REL *alarm*
+  12-15 18:39:00.866 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:01.158 - 1000 - REL NetworkStats
+  12-15 18:39:02.054 - 1001 - ACQ RILJ_ACK_WL (partial)
+  12-15 18:39:08.038 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:08.216 - 1000 - REL NetworkStats
+  12-15 18:39:08.670 - 1001 - ACQ NitzSignalInputFilterPredicateFactory (partial)
+  12-15 18:39:08.685 - 1001 - REL NitzSignalInputFilterPredicateFactory
+  12-15 18:39:08.745 - 1000 - ACQ time_detector (partial)
+  12-15 18:39:11.093 - 1000 - REL time_detector
+  12-15 18:39:12.802 - 1001 - REL RILJ_ACK_WL
+  12-15 18:39:16.303 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:16.510 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:16.609 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:39:16.898 - 1002 - REL bluetooth_timer
+  12-15 18:39:17.061 - 1000 - REL NetworkStats
+  12-15 18:39:17.203 - 1000 - ACQ *job*/c.a.p.c/.CalendarProviderJobService#32759989 (partial)
+  12-15 18:39:17.347 - 1000 - ACQ *job*/c.a.p.c/.CalendarProviderJobService#32759989 (partial)
+  12-15 18:39:17.592 - 1000 - REL *job*/c.a.p.c/.CalendarProviderJobService#32759989
+  12-15 18:39:17.888 - 1000 - REL *alarm*
+  12-15 18:39:18.207 - 1000 - REL *job*/c.a.p.c/.CalendarProviderJobService#32759989
+  12-15 18:39:18.953 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:19.430 - 1000 - REL *alarm*
+  12-15 18:39:21.769 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:22.128 - 1000 - REL NetworkStats
+  12-15 18:39:22.521 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:22.712 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:22.765 - 1000 - REL *alarm*
+  12-15 18:39:23.108 - 1000 - REL NetworkStats
+  12-15 18:39:23.845 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 18:39:24.050 - 1000 - ACQ time_detector (partial)
+  12-15 18:39:24.065 - 1000 - REL time_detector
+  12-15 18:39:24.164 - 1000 - REL NetworkTimeUpdateService
+  12-15 18:39:24.228 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:24.769 - 1000 - REL NetworkStats
+  12-15 18:39:26.139 - 1000 - REL ConnectivityService
+  12-15 18:39:29.135 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:39:29.349 - 1002 - REL bluetooth_timer
+  12-15 18:39:33.369 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:33.853 - 1000 - REL NetworkStats
+  12-15 18:39:34.943 - 1000 - ACQ GnssVisibilityControl (partial)
+  12-15 18:39:34.981 - 1000 - REL GnssVisibilityControl
+  12-15 18:39:35.445 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:35.884 - 1000 - REL NetworkStats
+  12-15 18:39:37.879 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:38.414 - 1000 - REL NetworkStats
+  12-15 18:39:38.675 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:38.924 - 1000 - REL NetworkStats
+  12-15 18:39:39.525 - 1000 - ACQ ConnectivityService (partial)
+  12-15 18:39:40.037 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:40.539 - 1000 - REL NetworkStats
+  12-15 18:39:40.673 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:40.924 - 1000 - REL NetworkStats
+  12-15 18:39:41.111 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 18:39:41.131 - 1000 - ACQ time_detector (partial)
+  12-15 18:39:41.132 - 1000 - REL time_detector
+  12-15 18:39:41.197 - 1000 - REL NetworkTimeUpdateService
+  12-15 18:39:41.832 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:42.092 - 1000 - REL ConnectivityService
+  12-15 18:39:42.387 - 1000 - REL NetworkStats
+  12-15 18:39:48.390 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:48.616 - 1000 - REL NetworkStats
+  12-15 18:39:48.703 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:49.211 - 1000 - REL *alarm*
+  12-15 18:39:49.836 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:50.726 - 1000 - REL *alarm*
+  12-15 18:39:51.268 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:51.688 - 1000 - REL NetworkStats
+  12-15 18:39:53.612 - 1000 - ACQ *alarm* (partial)
+  12-15 18:39:53.660 - 1000 - REL *alarm*
+  12-15 18:39:54.477 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:39:54.985 - 1002 - REL bluetooth_timer
+  12-15 18:39:55.148 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:39:55.368 - 1000 - REL NetworkStats
+  12-15 18:39:55.442 - 1000 - ACQ NetworkTimeUpdateService (partial)
+  12-15 18:39:55.458 - 1000 - ACQ time_detector (partial)
+  12-15 18:39:55.544 - 1000 - REL time_detector
+  12-15 18:39:55.573 - 1000 - REL NetworkTimeUpdateService
+  12-15 18:40:00.409 - 1000 - ACQ *alarm* (partial)
+  12-15 18:40:01.376 - 1000 - REL *alarm*
+  12-15 18:40:06.048 - 1000 - ACQ *launch* (partial)
+  12-15 18:40:16.147 - 1000 - REL *launch*
+  12-15 18:40:21.517 - 1000 - ACQ SCREEN_FROZEN (partial)
+  12-15 18:40:24.856 - 1000 - ACQ *alarm* (partial)
+  12-15 18:40:25.185 - 1000 - REL SCREEN_FROZEN
+  12-15 18:40:25.797 - 1000 - REL *alarm*
+  12-15 18:40:27.645 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:40:27.994 - 1002 - REL bluetooth_timer
+  12-15 18:40:42.066 - 1000 - ACQ *job*/c.a.p.m.m/c.a.p.m.MediaService#-300 (partial)
+  12-15 18:40:42.100 - 1000 - ACQ *job*/c.a.p.m.m/c.a.p.m.MediaService#-300 (partial)
+  12-15 18:40:42.500 - 1000 - REL *job*/c.a.p.m.m/c.a.p.m.MediaService#-300
+  12-15 18:40:43.387 - 1000 - REL *job*/c.a.p.m.m/c.a.p.m.MediaService#-300
+  12-15 18:40:46.249 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:40:47.093 - 1000 - REL NetworkStats
+  12-15 18:40:49.189 - 1000 - ACQ NetworkStats (partial)
+  12-15 18:40:49.381 - 1000 - REL NetworkStats
+  12-15 18:41:00.022 - 1000 - ACQ *alarm* (partial)
+  12-15 18:41:00.025 - 1000 - REL *alarm*
+  12-15 18:41:03.141 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:41:03.449 - 1002 - REL bluetooth_timer
+  12-15 18:41:17.900 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:41:18.100 - 1002 - REL bluetooth_timer
+  12-15 18:41:29.592 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:41:29.824 - 1002 - REL bluetooth_timer
+  12-15 18:41:58.817 - 1000 - ACQ *launch* (partial)
+  12-15 18:42:00.053 - 1000 - ACQ *alarm* (partial)
+  12-15 18:42:00.083 - 1000 - REL *alarm*
+  12-15 18:42:03.549 - 1002 - ACQ bluetooth_timer (partial)
+  12-15 18:42:03.919 - 1002 - REL bluetooth_timer
+  12-15 18:42:08.848 - 1000 - REL *launch*
+  -
+  Events: 1061, Time-Resets: 470
+  Buffer, Bytes used: 6883
+FaceDownDetector:
+  mFaceDown=false
+  mActive=true
+  mLastFlipTime=0
+  mSensorMaxLatencyMicros=2000000
+  mUserInteractionBackoffMillis=60000
+  mPreviousResultTime=0
+  mPreviousResultType=1
+  mMillisSaved=0
+  mZAccelerationThreshold=-9.5
+  mAccelerationThreshold=0.2
+  mTimeThreshold=PT1S
+AmbientDisplaySuppressionController:
+ ambientDisplaySuppressed=false
+ mSuppressionTokens={}
+
+Low Power Standby Controller:
+  mIsActive=false
+  mIsEnabled=false
+  mSupportedConfig=false
+  mEnabledByDefaultConfig=false
+  mStandbyTimeoutConfig=0
+  mEnableCustomPolicy=false
+  Allowed UIDs=[]
+  
+  UID allowed reasons:

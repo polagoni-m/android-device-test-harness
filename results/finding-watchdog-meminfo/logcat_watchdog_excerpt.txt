@@ -1,0 +1,85 @@
+12-15 09:06:13.572   349   349 I Zygote  : System server process 547 has been created
+12-15 09:06:31.399   547   547 D SystemServerTiming: StartWatchdog
+12-15 09:06:31.523   547   547 V SystemServerTiming: StartWatchdog took to complete: 123ms
+12-15 09:06:37.118   547   547 I PackageWatchdog: Syncing state, reason: added new observer
+12-15 09:06:37.118   547   547 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-15 09:06:37.119   547   547 I PackageWatchdog: Cancelling state sync, nothing to sync
+12-15 09:06:37.125   547   577 I PackageWatchdog: Saving observer state to file
+12-15 09:06:38.878   547   547 I Watchdog: Pausing HandlerChecker: main thread for reason: packagemanagermain. Pause count: 1
+12-15 09:06:58.585   547   547 I Watchdog: Resuming HandlerChecker: main thread for reason: packagemanagermain. Pause count: 0
+12-15 09:06:59.055   547   547 I Watchdog: Pausing HandlerChecker: main thread for reason: moveab. Pause count: 1
+12-15 09:06:59.120   547   547 I Watchdog: Resuming HandlerChecker: main thread for reason: moveab. Pause count: 0
+12-15 09:06:59.953   547   547 D SystemServerTiming: InitWatchdog
+12-15 09:06:59.955   547   547 V SystemServerTiming: InitWatchdog took to complete: 2ms
+12-15 09:07:05.949   547   547 I PackageWatchdog: Syncing state, reason: added new observer
+12-15 09:07:05.950   547   547 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-15 09:07:05.959   547   547 I PackageWatchdog: Cancelling state sync, nothing to sync
+12-15 09:07:05.966   547   577 I PackageWatchdog: Saving observer state to file
+12-15 09:07:15.208   547   547 I Watchdog: Pausing HandlerChecker: main thread for reason: dexopt. Pause count: 1
+12-15 09:07:15.245   547   547 I Watchdog: Resuming HandlerChecker: main thread for reason: dexopt. Pause count: 0
+12-15 09:08:01.617   547   572 I Watchdog: WAITED_HALF
+12-15 09:08:05.718   547   547 I PackageWatchdog: Syncing state, reason: health check state enabled
+12-15 09:08:05.719   547   547 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-15 09:08:05.719   547   547 I PackageWatchdog: Cancelling state sync, nothing to sync
+12-15 09:08:05.742   547   577 I PackageWatchdog: Saving observer state to file
+12-15 09:08:37.486   547   579 I Watchdog: Interesting Java process com.android.phone started. Pid 1010
+12-15 09:08:38.385   547   547 D SystemServerTiming: UpdateWatchdogTimeout
+12-15 09:08:38.409   547   547 I Watchdog: Watchdog timeout updated to 60000 millis
+12-15 09:08:38.409   547   547 V SystemServerTiming: UpdateWatchdogTimeout took to complete: 24ms
+12-15 09:08:53.634   547   547 I PackageWatchdog: Syncing health check requests for packages: {}
+12-15 09:08:53.799   547   547 W Looper  : Slow dispatch took 166ms main h=android.os.Handler c=com.android.server.PackageWatchdog$$ExternalSyntheticLambda2@b7ccdbc m=0
+12-15 09:09:33.322   547   579 I Watchdog: Interesting Java process com.android.providers.media.module started. Pid 1410
+12-15 09:10:11.133   547  1623 I Watchdog: Interesting Java process com.android.phone died. Pid 1010
+12-15 09:10:13.014   547   579 I Watchdog: Interesting Java process com.android.phone started. Pid 1675
+12-15 09:10:21.699   547  1515 I Watchdog: Interesting Java process com.android.providers.media.module died. Pid 1410
+12-15 09:10:31.210   547   579 I Watchdog: Interesting Java process com.android.providers.media.module started. Pid 1909
+12-15 09:10:44.014   547   547 I PackageWatchdog: Syncing health check requests for packages: {}
+12-15 09:10:44.384   547  1376 D PackageWatchdog: Received supported packages [PackageConfig{com.android.networkstack, 86400000}]
+12-15 09:12:03.345   547   680 D WifiClientModeImpl[191227:wlan0]: Start Connecting Watchdog 1
+12-15 09:12:35.200   547  1526 I Watchdog: Interesting Java process com.android.phone died. Pid 1675
+12-15 09:12:36.347   547   579 I Watchdog: Interesting Java process com.android.phone started. Pid 2523
+12-15 09:14:43.205   547   572 I Watchdog: WAITED_HALF
+12-15 09:16:20.864   547  1671 I Watchdog: Interesting Java process com.android.phone died. Pid 2523
+12-15 09:16:21.446   547   579 I Watchdog: Interesting Java process com.android.phone started. Pid 3118
+12-15 09:16:31.846   547   572 W Watchdog: *** WATCHDOG KILLING SYSTEM PROCESS: Blocked in handler on  on ActivityManager (ActivityManager) for 99s
+12-15 09:16:31.902   547   572 W Watchdog: ActivityManager annotated stack trace:
+12-15 09:16:31.911   547   572 W Watchdog:     at com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(BroadcastQueueModernImpl.java:293)
+12-15 09:16:31.921   547   572 W Watchdog:     - waiting to lock <0x0cae349b> (a com.android.server.am.ActivityManagerService)
+12-15 09:16:31.922   547   572 W Watchdog:     at com.android.server.am.BroadcastQueueModernImpl.$r8$lambda$EZvetGiyPFSQ7Dv6AGCYMZgLrJo(BroadcastQueueModernImpl.java:0)
+12-15 09:16:31.923   547   572 W Watchdog:     at com.android.server.am.BroadcastQueueModernImpl$$ExternalSyntheticLambda7.handleMessage(R8$$SyntheticClass:0)
+12-15 09:16:31.923   547   572 W Watchdog:     at android.os.Handler.dispatchMessage(Handler.java:102)
+12-15 09:16:31.933   547   572 W Watchdog:     at android.os.Looper.loopOnce(Looper.java:205)
+12-15 09:16:32.052   547   572 W Watchdog:     at android.os.Looper.loop(Looper.java:294)
+12-15 09:16:32.056   547   572 W Watchdog:     at android.os.HandlerThread.run(HandlerThread.java:67)
+12-15 09:16:32.057   547   572 W Watchdog:     at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-15 09:16:32.057   547   572 W Watchdog: *** GOODBYE!
+12-15 09:16:32.445  1909  2324 W MediaProvider: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:32.467  1909  2324 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.167  2112  2112 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.585  3084  3084 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.647   763  1240 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.761   763   834 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.865  3118  3118 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.902  1093  3143 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:33.920  1093  2173 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:34.116   878  2436 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:16:34.141   878   932 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-15 09:17:08.497  3196  3196 I Zygote  : System server process 3281 has been created
+12-15 09:17:11.576  3281  3281 D SystemServerTiming: StartWatchdog
+12-15 09:17:11.635  3281  3281 V SystemServerTiming: StartWatchdog took to complete: 58ms
+12-15 09:17:14.607  3281  3281 I PackageWatchdog: Syncing state, reason: added new observer
+12-15 09:17:14.612  3281  3281 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-15 09:17:14.613  3281  3281 I PackageWatchdog: Cancelling state sync, nothing to sync
+12-15 09:17:14.618  3281  3321 I PackageWatchdog: Saving observer state to file
+12-15 09:17:15.191  3281  3281 I Watchdog: Pausing HandlerChecker: main thread for reason: packagemanagermain. Pause count: 1
+12-15 09:17:22.513  3281  3281 I Watchdog: Resuming HandlerChecker: main thread for reason: packagemanagermain. Pause count: 0
+12-15 09:17:22.726  3281  3281 I Watchdog: Pausing HandlerChecker: main thread for reason: moveab. Pause count: 1
+12-15 09:17:22.739  3281  3281 I Watchdog: Resuming HandlerChecker: main thread for reason: moveab. Pause count: 0
+12-15 09:17:23.145  3281  3281 D SystemServerTiming: InitWatchdog
+12-15 09:17:23.147  3281  3281 V SystemServerTiming: InitWatchdog took to complete: 1ms
+12-15 09:17:25.223  3281  3281 I PackageWatchdog: Syncing state, reason: added new observer
+12-15 09:17:25.225  3281  3281 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-15 09:17:25.225  3281  3281 I PackageWatchdog: Cancelling state sync, nothing to sync
+12-15 09:17:25.228  3281  3321 I PackageWatchdog: Saving observer state to file
+12-15 09:17:32.226  3281  3281 I Watchdog: Pausing HandlerChecker: main thread for reason: dexopt. Pause count: 1
+12-15 09:17:32.242  3281  3281 I Watchdog: Resuming HandlerChecker: main thread for reason: dexopt. Pause count: 0

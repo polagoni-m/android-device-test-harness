@@ -1,0 +1,24 @@
+{
+ "nodeid": "tests/device/test_repro_demo.py::test_demo_probe_should_not_crash",
+ "created": "20261215-184219",
+ "serial": "emulator-5554",
+ "files": {
+  "repro.sh": 810,
+  "commands.json": 1439,
+  "failure.txt": 1437,
+  "getprop.txt": 36041,
+  "logcat_all.txt": 210678,
+  "logcat_crash.txt": 1267,
+  "dumpsys_battery.txt": 329,
+  "dumpsys_connectivity.txt": 29206,
+  "dumpsys_activity.txt": 16065,
+  "dumpsys_sensorservice.txt": 10018,
+  "dumpsys_power.txt": 68330,
+  "window_focus.txt": 212,
+  "tombstones.txt": 149,
+  "uptime_and_kernel.txt": 319,
+  "dmesg_tail.txt": 30803
+ },
+ "errors": {},
+ "snapshot_commands": 13
+}
