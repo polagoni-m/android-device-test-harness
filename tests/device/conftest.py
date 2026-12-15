@@ -63,11 +63,15 @@ def device(request, scale) -> AndroidDevice:
     dev = AndroidDevice(AdbRunner(serial=serial, default_timeout=30))
     dev.wait_for_boot(timeout=600 * scale)
     dev.has_root = dev.try_root(timeout=60 * scale)
-    dev.prepare_for_testing()
+    old_settings = dev.prepare_for_testing()
     dev.wake_and_unlock()
     dev.session_system_server_pid = dev.system_server_pid()
     request.session._dth_device = dev
-    return dev
+    yield dev
+    try:  # leave the device's settings as we found them
+        dev.restore_settings(old_settings)
+    except Exception as e:  # device gone (e.g. mid-reboot); report, don't fail the session
+        print(f"dth: could not restore device settings: {e}")
 
 
 @pytest.fixture(scope="session")

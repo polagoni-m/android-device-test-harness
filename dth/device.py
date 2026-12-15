@@ -159,11 +159,14 @@ class AndroidDevice:
         def new_boot_visible() -> bool:
             return self.state() == "device" and self.boot_id() != old
 
-        wait_until(new_boot_visible, timeout, interval=1.0, what="device back after reboot", sleep=self.sleep)
+        def left() -> float:  # one budget for the whole reboot, not one per phase
+            return max(0.0, timeout - (time.monotonic() - t0))
+
+        wait_until(new_boot_visible, left(), interval=1.0, what="device back after reboot", sleep=self.sleep)
         t_adb = time.monotonic() - t0
-        wait_until(self.boot_completed, timeout, interval=1.0, what="sys.boot_completed", sleep=self.sleep)
+        wait_until(self.boot_completed, left(), interval=1.0, what="sys.boot_completed", sleep=self.sleep)
         t_bc = time.monotonic() - t0
-        wait_until(self.services_ready, timeout, interval=1.0, what="pm/am ready", sleep=self.sleep)
+        wait_until(self.services_ready, left(), interval=1.0, what="pm/am ready", sleep=self.sleep)
         t_ready = time.monotonic() - t0
         events = self.adb.run("logcat", "-b", "events", "-d", timeout=30, check=False).stdout
         return BootTiming(t_adb, t_bc, t_ready, parsers.parse_boot_progress(events))
@@ -188,6 +191,17 @@ class AndroidDevice:
             self.shell(f"settings put {ns} {key} {value}")
         self.shell("svc power stayon true", check=False)
         return old
+
+    def restore_settings(self, old: dict) -> None:
+        """Undo :meth:`prepare_for_testing` (keys that were unset are deleted again)."""
+        for ns, key, _ in self.TEST_SETTINGS:
+            if key not in old:
+                continue
+            if old[key] in ("", "null"):
+                self.shell(f"settings delete {ns} {key}", check=False)
+            else:
+                self.shell(f"settings put {ns} {key} {shlex.quote(old[key])}", check=False)
+        self.shell("svc power stayon false", check=False)
 
     # -- packages / activities ----------------------------------------------
     def install(self, apk: str, timeout: float = 120.0) -> None:

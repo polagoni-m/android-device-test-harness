@@ -16,6 +16,7 @@ A bundle is a directory with
 from __future__ import annotations
 
 import json
+import os
 import re
 import shlex
 import time
@@ -44,6 +45,17 @@ def collapse(records: Iterable[CommandRecord]) -> list[tuple[CommandRecord, int]
     return out
 
 
+def _sh_arg(arg: str) -> str:
+    """Quote one argument; a path under the home directory becomes "$HOME"/...
+    so it still expands after the artifact scrubber has removed the home path
+    (a quoted '~/...' would not)."""
+    home = os.path.expanduser("~")
+    if home not in ("", "/") and (arg == home or arg.startswith(home + "/")):
+        rest = arg[len(home) + 1 :]
+        return '"$HOME"' + ("/" + shlex.quote(rest) if rest else "")
+    return shlex.quote(arg)
+
+
 def render_script(records: Iterable[CommandRecord], nodeid: str) -> str:
     lines = [
         "#!/usr/bin/env bash",
@@ -54,7 +66,7 @@ def render_script(records: Iterable[CommandRecord], nodeid: str) -> str:
         "",
     ]
     for rec, n in collapse(records):
-        cmd = 'adb -s "$SERIAL" ' + shlex.join(rec.argv)
+        cmd = 'adb -s "$SERIAL" ' + " ".join(_sh_arg(a) for a in rec.argv)
         status = "timeout" if rec.returncode is None else f"rc={rec.returncode}"
         if rec.argv[:1] == ["logcat"] and rec.returncode is None and rec.duration_s == 0.0:
             cmd += " &  # streaming capture"
