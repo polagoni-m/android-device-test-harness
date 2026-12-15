@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# APK build output, including the locally generated debug keystore
+app/build/
+*.keystore
+*.jks
+*.apk
+*.idsig
+
+# scratch run output; curated runs are committed under results/<run-name>/
+results/latest/
+results/**/bugreport*.zip

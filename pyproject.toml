@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dth"
+version = "0.1.0"
+description = "Black-box test harness that drives an Android device (Android Emulator) over ADB"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+dth = "dth.cli:main"
+
+[tool.setuptools]
+packages = ["dth"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+markers = [
+    "device: needs an attached adb device / emulator",
+    "reboot: reboots the device",
+    "soak: long-running reboot loop",
+    "root: needs `adb root` (userdebug/eng image)",
+    "emulator_only: uses the emulator console (`adb emu`)",
+    "demo: intentionally failing test used to exercise the repro tool",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["UP037", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]
