@@ -1,0 +1,184 @@
+# android-device-test-harness
+
+A small embedded-style test harness that drives an Android device programmatically
+over ADB and runs **black-box** tests against it: it only uses what a host can see
+through `adb` (shell, `am`, `pm`, `dumpsys`, `cmd`, `svc`, `settings`, `input`,
+logcat, tombstones, `/proc`, sysfs) plus, on the emulator, the emulator console
+(`adb emu ...`) to inject sensor and battery state below the framework.
+
+All results in this repository were recorded on the **Android Emulator (AVD)**
+using stock SDK system images (no custom AOSP build), on a host **without KVM**,
+so the emulator ran with software CPU emulation (QEMU TCG). Timings below are
+therefore much slower than an accelerated emulator and are only meaningful
+relative to each other. See [Limits](#limits).
+
+## Recorded results
+
+Environment (`results/atd-api34-tcg/device_info.txt`, `metrics-functional.json`):
+Android Emulator 37.3.10, AVD `pixel_5`, image `system-images;android-34;aosp_atd;x86_64`
+(Android 14, `userdebug`, `ro.hardware=ranchu`, kernel `6.1.23-android14-4`),
+`-accel off` (software CPU emulation), `DTH_TIMEOUT_SCALE=4`.
+
+| what | result | source |
+|---|---|---|
+| unit tests (FakeAdb, no device) | 42 passed | `scripts/run_unit_tests.sh` (also CI) |
+| functional black-box suite | **18 passed**, 0 failed, 366.8 s | `results/atd-api34-tcg/pytest-functional.log`, `junit-functional.xml` |
+| boot-to-ready + reboot soak | **2 passed**, 925.6 s | `results/atd-api34-tcg/pytest-reboot.log`, `junit-reboot.xml` |
+| `adb reboot` -> adb back / `sys.boot_completed` / PM+AM ready | 77.4 s / 214.5 s / 219.8 s | `metrics-reboot.json` (`boot`) |
+| kernel start -> `boot_progress_start` -> `enable_screen` | 67.1 s -> 200.5 s (events log, ms since kernel start) | `metrics-reboot.json` (`boot.boot_progress_ms`) |
+| reboot soak, 3 cycles: `boot_completed` | 173.3 / 179.5 / 183.5 s, 0 system_server crashes | `soak.csv`, `metrics-reboot.json` (`soak`) |
+| probe cold launch (`am start -W` TotalTime) | 3641 ms | `metrics-functional.json` (`app`) |
+| airplane mode off -> default network back, 3 cycles | 19.3 / 22.2 / 31.8 s (median 22.2 s) | `metrics-functional.json` (`network.airplane`) |
+| Wi-Fi off -> default network moves to netId 105; Wi-Fi on -> back | 5.1 s | `metrics-functional.json` (`network.wifi`) |
+| `adb emu power capacity N` -> sysfs + BatteryService both = N | 1.0-1.4 s (N = 37, 5, 100) | `metrics-functional.json` (`battery.hal_propagation_s`) |
+| `dumpsys battery set level 15` | framework shows 15, sysfs stays 100 | `metrics-functional.json` (`battery.framework_override`) |
+| `adb emu sensor set acceleration` -> value seen in app (+-0.05) | 1.2 / 1.5 / 5.0 s for 3 vectors | `metrics-functional.json` (`sensors`) |
+| `kill -SEGV` on the app | debuggerd report + zygote reap; `tombstone_00` written | `metrics-functional.json` (`crash.native`) |
+| taps / key events verified in the app | 3 / 3 | `metrics-functional.json` (`input`) |
+| system_server restarted during functional session | no | `metrics-functional.json` |
+
+### Failures the harness caught (and how they were isolated)
+
+1. **First functional run: 16 passed, 2 failed** (`results/atd-api34-tcg/run1-functional/`).
+   Both input tests timed out. Their repro bundles (`run1-functional/repro/*/window_focus.txt`)
+   show input focus held by `Application Not Responding: com.android.fakesystemapp`
+   (the ATD image's stand-in home app, which had ANR'd during the slow boot), so
+   injected taps and keys never reached the probe. Fixes: the harness sets
+   `hide_error_dialogs`, waits until the probe owns focus, and closes a foreign ANR
+   dialog if one has it; `focused_window()` also had to skip the `mCurrentFocus=null`
+   line `dumpsys window` prints for another display section. The second run passed 18/18.
+   Same run: crash_dump logged `failed to notify tombstoned of completion` and no
+   tombstone file appeared (`run1-functional/metrics-functional.json`,
+   `tombstoned_notify_failed: true`); the native-crash test therefore asserts
+   debuggerd's logcat report and zygote's reap, and only reports the tombstone file.
+2. **system_server watchdog restart from `dumpsys meminfo`** on the stock
+   `android-34;default` image (`results/finding-watchdog-meminfo/ANALYSIS.txt`):
+   a subsequent `adb install` failed with `Can't find service: package`; logcat,
+   the events log and the dropbox watchdog trace showed the ActivityManager handler
+   blocked for 99 s behind `dumpApplicationMemoryUsage`. The harness stopped using
+   `dumpsys meminfo` and bounds every dump with `dumpsys -t`. That image was then
+   replaced by the lighter `aosp_atd` image, which booted and ran reliably under TCG.
+
+### Repro bundle example
+
+`results/atd-api34-tcg/repro-demo/` is the output of the intentionally failing
+`test_repro_demo.py` (`DTH_DEMO=1`): `repro.sh` with the exact command sequence,
+`logcat_crash.txt` with the `FATAL EXCEPTION`, dumpsys snapshots, window focus,
+`dmesg_tail.txt` and `manifest.json`.
+
+## Layout
+
+```
+dth/                 Python package (no runtime dependencies)
+  adb.py             AdbRunner: every adb call bounded by a timeout; retries only
+                     transport failures; records each command for replay
+  device.py          AndroidDevice: shell/getprop/dumpsys, install/launch, logcat,
+                     input injection, reboot + boot timing, battery, airplane/Wi-Fi,
+                     emulator console (sensor, power)
+  parsers.py         pure parsers: getprop, dumpsys battery/connectivity, am start -W,
+                     Java/native/ANR crashes in logcat, tombstone headers, boot_progress
+  repro.py           repro bundles (replayable repro.sh + device snapshot)
+  fake.py            FakeAdb: scripted adb for unit tests / CI
+  scrub.py           strips host paths / user / hostname from artifacts
+  cli.py             python -m dth {info,bundle,repro,boot-time}
+app/                 probe app (Java, no AndroidX), built without Gradle
+scripts/             setup_sdk.sh, start_emulator.sh, stop_emulator.sh,
+                     build_probe_apk.sh, run_unit_tests.sh, run_device_tests.sh
+tests/unit/          FakeAdb-driven unit tests (run in CI)
+tests/device/        black-box tests against an attached emulator (run locally)
+results/             recorded outputs of local emulator runs
+```
+
+## Black-box tests
+
+| file | what it checks | layer(s) exercised |
+|---|---|---|
+| `test_app_lifecycle.py` | install, cold launch (`am start -W`), pid in app log = `pidof`; Java crash found in logcat crash buffer + dropbox and process gone; `kill -SEGV` (as root) is reported by debuggerd (`DEBUG` tag: pid, SIGSEGV) and reaped by zygote; the tombstone file is recorded when tombstoned persists it | app, ActivityManager, debuggerd/tombstoned |
+| `test_input.py` | `input tap` at 3 points arrives in the app within 2 px; `input keyevent` codes arrive in order | InputManager -> app |
+| `test_network.py` | airplane mode on -> no default network; off -> default network returns (N cycles, timed); Wi-Fi off/on | ConnectivityService, Wi-Fi |
+| `test_battery.py` | `dumpsys battery set` changes the framework value but **not** sysfs; `adb emu power capacity` changes sysfs **and** BatteryService (timed); AC plug/unplug | framework vs. kernel power_supply / health HAL |
+| `test_sensors.py` | `adb emu sensor set acceleration x:y:z` values arrive in the app's `SensorEventListener` (+-0.05), and sensorservice lists the app's connection | emulator -> sensors HAL -> sensorservice -> app |
+| `test_kernel_probe.py` | `/proc/version` vs `uname -r`; ro.* props are read-only; `/proc/meminfo` MemTotal vs `free` (sysinfo(2)) within 1 %; SELinux enforcing; dmesg (root); health + sensors HALs registered with servicemanager / hwservicemanager | kernel, init/property service, servicemanager |
+| `test_boot.py` | reboot -> adb back -> `sys.boot_completed` -> PM/AM answering, with `boot_progress_*` stages in order; reboot-loop soak (N cycles, no system_server crash) | whole stack |
+
+`test_repro_demo.py` is an intentionally failing test (only with `DTH_DEMO=1`) used to
+show what a repro bundle looks like.
+
+## Repro bundles
+
+When a device test fails, a pytest hook writes `results/<run>/repro/<test>-<time>/`:
+
+* `repro.sh` - the exact adb command sequence that test issued, replayable with
+  `SERIAL=emulator-5554 ./repro.sh` (polling loops are collapsed to one line with a count),
+* `commands.json` - same sequence with return codes and durations,
+* `failure.txt`, `getprop.txt`, `logcat_all.txt`, `logcat_crash.txt`,
+  `dumpsys_{battery,connectivity,activity,sensorservice,power}.txt`, `window_focus.txt`,
+  `tombstones.txt`, `uptime_and_kernel.txt`, `dmesg_tail.txt` (root only),
+* `bugreport.zip` with `DTH_BUGREPORT=1` (not committed; large).
+
+Re-run one test and bundle it even if it passes:
+
+```
+python -m dth repro tests/device/test_battery.py::test_framework_override_does_not_touch_hal
+python -m dth bundle --name stuck-ui      # snapshot the device right now
+```
+
+## Running it
+
+```
+DTH_IMAGE="system-images;android-34;aosp_atd;x86_64" DTH_AVD=dth_atd34 \
+  scripts/setup_sdk.sh               # cmdline-tools, emulator, platform-tools, image, AVD
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
+scripts/build_probe_apk.sh           # app/build/dth-probe.apk (debug key generated locally)
+DTH_AVD=dth_atd34 scripts/start_emulator.sh   # headless; waits for boot_completed
+scripts/run_unit_tests.sh            # ruff + FakeAdb unit tests (what CI runs)
+scripts/run_device_tests.sh my-run   # black-box suite -> results/my-run/
+scripts/stop_emulator.sh
+```
+
+Knobs: `DTH_SERIAL`, `DTH_TIMEOUT_SCALE` (stretch every timeout on slow hosts),
+`DTH_SOAK_CYCLES`, `DTH_NET_CYCLES`, `DTH_BOOT_BUDGET_S`, `DTH_REPRO_ALWAYS`, `DTH_BUGREPORT`.
+
+### No KVM?
+
+`start_emulator.sh` needs read/write access to `/dev/kvm`. Without it,
+`DTH_ALLOW_TCG=1` starts the emulator with software CPU emulation
+(`-accel off`, `ANDROID_I_WANT_MY_TCG=yes`). That works but is far slower; run the
+suite with `DTH_TIMEOUT_SCALE` raised accordingly (the recorded runs used 4). Under
+WSL, start the emulator from a process that outlives your shell (the recorded runs
+used a `systemd-run --user` unit), otherwise it is killed when the session ends.
+
+`AndroidDevice.prepare_for_testing()` (called by the test fixtures) turns off the
+package verifier for adb installs, animations and error dialogs, and keeps the
+screen on: on a slow emulator the verifier otherwise times out
+(`INSTALL_FAILED_VERIFICATION_FAILURE`).
+
+## CI
+
+`.github/workflows/ci.yml` (`ubuntu-24.04`): ruff lint + format check, the FakeAdb unit
+tests, a collect-only pass over the device suite, `bash -n` on the scripts, and a
+separate job that builds the probe APK with the runner's preinstalled SDK. The
+emulator suite is **not** run in CI; it is run locally and its outputs are committed
+under `results/`.
+
+## Limits
+
+* **Android Emulator (AVD) only.** Nothing here was run on a physical device. The
+  "HAL" checks exercise the emulator's goldfish/ranchu HALs, fed by the emulator
+  console; they show the data path, not sensor or battery behaviour of any product.
+* **No KVM.** `/dev/kvm` exists in this WSL2 environment but the user is not in the
+  `kvm` group (changing that needs root), so the emulator ran under software CPU
+  emulation. Boot and recovery times are tens of times slower than with KVM and
+  should not be compared with published emulator numbers. `DTH_TIMEOUT_SCALE=4`
+  stretched all budgets.
+* **Stock images, slim build.** `aosp_atd` is Google's prebuilt "automated test
+  device" image (no launcher, a fake home app). No AOSP source build was done.
+* **Small samples.** Network recovery and the soak are 3 cycles each, from one
+  session; they demonstrate the measurement, not a distribution.
+* **Root-dependent checks** (`dmesg`, tombstone listing, `kill -SEGV` of an app)
+  rely on `adb root`, which works on `userdebug` images only.
+* **CI does not boot an emulator.** It runs lint, the FakeAdb unit tests and the APK
+  build; the device suite was run locally and its outputs are committed.
+* The `results/finding-watchdog-meminfo` evidence comes from the stock
+  `android-34;default` image under the same software emulation; it was not
+  reproduced on the `aosp_atd` image.
