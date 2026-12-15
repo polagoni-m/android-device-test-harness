@@ -113,6 +113,22 @@ def test_prepare_for_testing_disables_adb_verifier():
     assert "shell settings put global verifier_verify_adb_installs 0" in fake.commands()
 
 
+def test_dismiss_error_dialog_stops_owner_and_presses_back():
+    dev, fake = make_device()
+    fake.on(
+        r"dumpsys window",
+        (
+            0,
+            "  mCurrentFocus=null\n  mCurrentFocus=Window{d72 u0 Application Not Responding: com.x.home}\n",
+            "",
+        ),
+    )
+    fake.on(r"am force-stop|input keyevent", (0, "", ""))
+    assert dev.dismiss_error_dialog()
+    assert "shell am force-stop com.x.home" in fake.commands()
+    assert fake.commands()[-1] == "shell input keyevent KEYCODE_BACK"
+
+
 def test_screen_size_prefers_override():
     dev, fake = make_device()
     fake.on(r"wm size", (0, "Physical size: 1080x2340\nOverride size: 720x1560\n", ""))

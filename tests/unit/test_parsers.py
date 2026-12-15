@@ -151,6 +151,15 @@ def test_sensor_and_probe_events():
     assert parsers.parse_probe_events(log, "KEY") == [{"code": 46}]
 
 
+def test_focus_skips_null_display_sections():
+    out = (
+        "  mCurrentFocus=null\n"
+        "  mCurrentFocus=Window{d72ead9 u0 Application Not Responding: com.android.fakesystemapp}\n"
+    )
+    assert parsers.parse_focus(out).endswith("com.android.fakesystemapp}")
+    assert parsers.parse_focus("  mCurrentFocus=null\n") == ""
+
+
 def test_meminfo_and_sysfs():
     assert parsers.parse_meminfo_kb("MemTotal:        2014152 kB\nMemFree:  1 kB\n") == {
         "MemTotal": 2014152,

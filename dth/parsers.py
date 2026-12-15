@@ -164,6 +164,14 @@ def parse_probe_events(text: str, kind: str) -> list[dict]:
     return out
 
 
+def parse_focus(dumpsys_window: str) -> str:
+    for m in re.finditer(r"mCurrentFocus=(.*)", dumpsys_window):
+        val = m.group(1).strip()
+        if val and val != "null":
+            return val
+    return ""
+
+
 def parse_sysfs_int(text: str) -> int | None:
     s = text.strip()
     return int(s) if re.fullmatch(r"-?\d+", s) else None

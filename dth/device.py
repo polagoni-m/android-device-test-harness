@@ -294,9 +294,10 @@ class AndroidDevice:
         self.shell("input keyevent KEYCODE_MENU", check=False)
 
     def focused_window(self) -> str:
+        """Window that owns input focus. `dumpsys window` prints mCurrentFocus once per
+        display section; the first one can be `null`, so take the first non-null."""
         out = self.shell("dumpsys window | grep -E 'mCurrentFocus='", check=False)
-        m = re.search(r"mCurrentFocus=(.*)", out)
-        return m.group(1).strip() if m else ""
+        return parsers.parse_focus(out)
 
     def dismiss_error_dialog(self) -> bool:
         """If an 'Application Not Responding' / crash dialog has focus, close it."""
