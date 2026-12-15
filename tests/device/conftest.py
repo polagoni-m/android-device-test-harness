@@ -56,14 +56,17 @@ def scale() -> float:
 
 
 @pytest.fixture(scope="session")
-def device(scale) -> AndroidDevice:
+def device(request, scale) -> AndroidDevice:
     serial = _pick_serial()
     if not serial:
         pytest.skip("no adb device / emulator attached")
     dev = AndroidDevice(AdbRunner(serial=serial, default_timeout=30))
     dev.wait_for_boot(timeout=600 * scale)
     dev.has_root = dev.try_root(timeout=60 * scale)
+    dev.prepare_for_testing()
     dev.wake_and_unlock()
+    dev.session_system_server_pid = dev.system_server_pid()
+    request.session._dth_device = dev
     return dev
 
 
@@ -81,6 +84,20 @@ def metrics():
     RESULTS.mkdir(parents=True, exist_ok=True)
     data["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     (RESULTS / "metrics.json").write_text(json.dumps(data, indent=1, sort_keys=True))
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _framework_restart_watch(request, metrics):
+    """Record whether system_server restarted during a functional session (pid change)."""
+    yield
+    dev = request.session.__dict__.get("_dth_device")
+    rebooting = any(i.get_closest_marker("reboot") for i in request.session.items)
+    if dev is not None and not rebooting and getattr(dev, "session_system_server_pid", None) is not None:
+        try:
+            now = dev.system_server_pid()
+        except Exception:
+            now = None
+        metrics["system_server_restarted_during_session"] = now != dev.session_system_server_pid
 
 
 @pytest.fixture(scope="session")

@@ -22,14 +22,16 @@ def test_render_script_is_bash_and_quoted():
         [
             rec("shell", "am start -n a/.B"),
             rec("shell", "sleep 9", rc=None),
-            rec("logcat", "-v", "threadtime"),
+            CommandRecord(0.0, ["logcat", "-v", "threadtime"], None, 0.0, 1),
+            rec("logcat", "-c"),
         ],
         "t::x",
     )
     assert s.startswith("#!/usr/bin/env bash")
     assert "adb -s \"$SERIAL\" shell 'am start -n a/.B'  # rc=0" in s
     assert "# timeout" in s
-    assert "&  # streaming capture" in s
+    assert "logcat -v threadtime &  # streaming capture" in s
+    assert "logcat -c  # rc=0" in s
 
 
 def test_create_bundle_writes_snapshot_and_tolerates_errors(tmp_path):
@@ -37,7 +39,7 @@ def test_create_bundle_writes_snapshot_and_tolerates_errors(tmp_path):
     fake.on(r"^shell getprop$", (0, "[ro.hardware]: [ranchu]\n", ""))
     fake.on(r"^logcat -d", (0, "12-15 I x: y\n", ""))
     fake.on(r"^shell dumpsys", (0, "dump\n", ""))
-    fake.on(r"^shell dumpsys sensorservice", (1, "", "Can't find service: sensorservice"))
+    fake.on(r"^shell dumpsys -t \d+ sensorservice", (1, "", "Can't find service: sensorservice"))
     fake.on(r"^shell ls -l /data/tombstones", (0, "", ""))
     fake.on(r"^shell cat /proc/uptime", (0, "12.0 3.0\nLinux version 6.1\n", ""))
     fake.on(r"^shell id -u", (0, "2000\n", ""))

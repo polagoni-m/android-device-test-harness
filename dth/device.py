@@ -88,7 +88,10 @@ class AndroidDevice:
         return r.stdout.strip() if r.ok else "unknown"
 
     def dumpsys(self, service: str, *args: str, timeout: float = 30.0) -> str:
-        return self.adb.run("shell", "dumpsys", service, *args, timeout=timeout).stdout
+        # `-t` raises dumpsys' own per-service limit (10 s by default), which slow
+        # hosts exceed; the adb-side timeout stays a little longer than that.
+        t = int(timeout * self.adb.timeout_scale)
+        return self.adb.run("shell", "dumpsys", "-t", str(t), service, *args, timeout=timeout + 15).stdout
 
     def settings_get(self, namespace: str, key: str) -> str:
         return self.shell(f"settings get {namespace} {key}").strip()
@@ -127,7 +130,11 @@ class AndroidDevice:
     def services_ready(self) -> bool:
         pm = self.adb.run("shell", "pm path android", timeout=10, retries=0, check=False)
         am = self.adb.run("shell", "service check activity", timeout=10, retries=0, check=False)
-        return pm.ok and "package:" in pm.stdout and "found" in am.stdout and "not found" not in am.stdout
+        return pm.ok and "package:" in pm.stdout and ": found" in am.stdout
+
+    def system_server_pid(self) -> int | None:
+        """Changes when the framework soft-restarts (e.g. after a Watchdog kill)."""
+        return self.pidof("system_server")
 
     def wait_for_boot(self, timeout: float | None = None) -> float:
         timeout = timeout if timeout is not None else 300 * timeout_scale()
@@ -160,6 +167,27 @@ class AndroidDevice:
         t_ready = time.monotonic() - t0
         events = self.adb.run("logcat", "-b", "events", "-d", timeout=30, check=False).stdout
         return BootTiming(t_adb, t_bc, t_ready, parsers.parse_boot_progress(events))
+
+    # -- test-device setup --------------------------------------------------
+    TEST_SETTINGS = (
+        # skip the package verifier for adb installs (it times out on slow hosts)
+        ("global", "verifier_verify_adb_installs", "0"),
+        # no animations: less CPU, deterministic UI timing
+        ("global", "window_animation_scale", "0"),
+        ("global", "transition_animation_scale", "0"),
+        ("global", "animator_duration_scale", "0"),
+        # never let an ANR / crash dialog of some other app steal input focus
+        ("global", "hide_error_dialogs", "1"),
+    )
+
+    def prepare_for_testing(self) -> dict:
+        """Apply standard test-device settings; return the previous values."""
+        old = {}
+        for ns, key, value in self.TEST_SETTINGS:
+            old[key] = self.settings_get(ns, key)
+            self.shell(f"settings put {ns} {key} {value}")
+        self.shell("svc power stayon true", check=False)
+        return old
 
     # -- packages / activities ----------------------------------------------
     def install(self, apk: str, timeout: float = 120.0) -> None:
@@ -265,6 +293,21 @@ class AndroidDevice:
         self.shell("wm dismiss-keyguard", check=False)
         self.shell("input keyevent KEYCODE_MENU", check=False)
 
+    def focused_window(self) -> str:
+        out = self.shell("dumpsys window | grep -E 'mCurrentFocus='", check=False)
+        m = re.search(r"mCurrentFocus=(.*)", out)
+        return m.group(1).strip() if m else ""
+
+    def dismiss_error_dialog(self) -> bool:
+        """If an 'Application Not Responding' / crash dialog has focus, close it."""
+        focus = self.focused_window()
+        m = re.search(r"(?:Application Not Responding|Application Error): (\S+?)\}", focus)
+        if not m:
+            return False
+        self.force_stop(m.group(1))
+        self.keyevent("KEYCODE_BACK")
+        return True
+
     def tap(self, x: int, y: int) -> None:
         self.shell(f"input tap {int(x)} {int(y)}")
 
@@ -314,6 +357,10 @@ class AndroidDevice:
 
     def data(self, enable: bool) -> None:
         self.shell(f"svc data {'enable' if enable else 'disable'}")
+
+    def wifi_connect(self, ssid: str, security: str = "open") -> None:
+        """Save + join a network (the emulator's virtual AP is "AndroidWifi", open)."""
+        self.shell(f"cmd wifi connect-network {shlex.quote(ssid)} {security}")
 
     def default_network(self) -> str | None:
         return parsers.parse_default_network(self.dumpsys("connectivity"))

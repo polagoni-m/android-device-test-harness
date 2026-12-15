@@ -104,6 +104,15 @@ def test_tombstones_filters_pb_and_handles_no_root():
     assert dev.tombstones() == []
 
 
+def test_prepare_for_testing_disables_adb_verifier():
+    dev, fake = make_device()
+    fake.on(r"settings get", (0, "1\n", ""))
+    fake.on(r"settings put|svc power", (0, "", ""))
+    old = dev.prepare_for_testing()
+    assert old["verifier_verify_adb_installs"] == "1"
+    assert "shell settings put global verifier_verify_adb_installs 0" in fake.commands()
+
+
 def test_screen_size_prefers_override():
     dev, fake = make_device()
     fake.on(r"wm size", (0, "Physical size: 1080x2340\nOverride size: 720x1560\n", ""))

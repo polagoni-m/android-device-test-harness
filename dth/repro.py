@@ -26,7 +26,7 @@ from .adb import AdbError, CommandRecord
 from .device import AndroidDevice
 from .scrub import scrub_text
 
-SNAPSHOT_DUMPSYS = ("battery", "connectivity", "activity activities", "sensorservice", "power", "meminfo -s")
+SNAPSHOT_DUMPSYS = ("battery", "connectivity", "activity activities", "sensorservice", "power")
 
 
 def safe_name(nodeid: str) -> str:
@@ -56,7 +56,7 @@ def render_script(records: Iterable[CommandRecord], nodeid: str) -> str:
     for rec, n in collapse(records):
         cmd = 'adb -s "$SERIAL" ' + shlex.join(rec.argv)
         status = "timeout" if rec.returncode is None else f"rc={rec.returncode}"
-        if rec.argv[:1] == ["logcat"] and "-d" not in rec.argv:
+        if rec.argv[:1] == ["logcat"] and rec.returncode is None and rec.duration_s == 0.0:
             cmd += " &  # streaming capture"
             status = "background"
         note = f"  # {status}, {rec.duration_s:.2f}s"
@@ -107,6 +107,10 @@ def create_bundle(
     for svc in SNAPSHOT_DUMPSYS:
         parts = svc.split()
         grab(f"dumpsys_{parts[0]}.txt", lambda parts=parts: device.dumpsys(*parts))
+    grab(
+        "window_focus.txt",
+        lambda: device.shell("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'", check=False),
+    )
     grab("tombstones.txt", lambda: device.shell("ls -l /data/tombstones", check=False))
     grab("uptime_and_kernel.txt", lambda: device.shell("cat /proc/uptime /proc/version"))
     if device.is_root():

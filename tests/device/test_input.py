@@ -17,9 +17,22 @@ def _wait_events(device, kind, n, timeout):
     return got
 
 
+def _wait_probe_focused(device, timeout):
+    """Input goes to the focused window; make sure that is the probe, not a system dialog."""
+
+    def focused() -> bool:
+        if "dev.dth.probe" in device.focused_window():
+            return True
+        device.dismiss_error_dialog()
+        return False
+
+    wait_until(focused, timeout, interval=1.0, what="probe window to have input focus")
+
+
 def test_tap_reaches_app_at_injected_coordinates(device, launch, metrics, scale):
     launch("idle")
     device.wait_for_log(r"DTH_PROBE.*STARTED", timeout=60 * scale)
+    _wait_probe_focused(device, 60 * scale)
     w, h = device.screen_size()
     points = [(w // 2, h // 2), (w // 4, h // 3), (3 * w // 4, 2 * h // 3)]
     for x, y in points:
@@ -35,6 +48,7 @@ def test_tap_reaches_app_at_injected_coordinates(device, launch, metrics, scale)
 def test_keyevents_reach_app(device, launch, metrics, scale):
     launch("idle")
     device.wait_for_log(r"DTH_PROBE.*STARTED", timeout=60 * scale)
+    _wait_probe_focused(device, 60 * scale)
     codes = [29, 30, 31]  # KEYCODE_A, B, C
     for c in codes:
         device.keyevent(c)

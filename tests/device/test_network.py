@@ -5,7 +5,7 @@ import statistics
 
 import pytest
 
-from dth.device import wait_until
+from dth.device import DeviceTimeout, wait_until
 
 CYCLES = int(os.environ.get("DTH_NET_CYCLES", "3"))
 
@@ -15,7 +15,14 @@ def online(device, scale):
     """Precondition: a default network exists; always leave airplane mode off and Wi-Fi on."""
     device.airplane_mode(False)
     device.wifi(True)
-    wait_until(lambda: device.default_network() is not None, 120 * scale, what="default network")
+    try:
+        wait_until(lambda: device.default_network() is not None, 30 * scale, what="default network")
+    except DeviceTimeout:
+        if not device.is_emulator():
+            raise
+        # A fresh AVD may not have joined the emulator's virtual AP yet; save + join it once.
+        device.wifi_connect("AndroidWifi")
+        wait_until(lambda: device.default_network() is not None, 120 * scale, what="default network")
     yield
     device.airplane_mode(False)
     device.wifi(True)

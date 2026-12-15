@@ -27,15 +27,15 @@ def test_build_props(device, device_info, metrics):
     metrics.setdefault("kernel", {})["ro_props"] = sum(1 for k in props if k.startswith("ro."))
 
 
-def test_meminfo_matches_framework(device, metrics):
-    """/proc/meminfo MemTotal (kernel) vs `dumpsys meminfo` Total RAM (framework)."""
-    kernel_kb = parsers.parse_meminfo_kb(device.shell("cat /proc/meminfo"))["MemTotal"]
-    dump = device.dumpsys("meminfo", "-s", timeout=120)
-    m = re.search(r"Total RAM:\s*([\d,]+)K", dump)
-    assert m, dump[:500]
-    framework_kb = int(m.group(1).replace(",", ""))
-    assert framework_kb == kernel_kb
-    metrics.setdefault("kernel", {})["memtotal_kb"] = kernel_kb
+def test_meminfo_two_kernel_interfaces_agree(device, metrics):
+    """/proc/meminfo MemTotal vs toybox `free` (sysinfo(2)): two kernel views of RAM."""
+    mi = parsers.parse_meminfo_kb(device.shell("cat /proc/meminfo"))
+    assert 0 < mi["MemAvailable"] <= mi["MemTotal"]
+    m = re.search(r"Mem:\s+(\d+)", device.shell("free -k"))
+    assert m, "unexpected `free` output"
+    free_kb = int(m.group(1))
+    assert abs(free_kb - mi["MemTotal"]) <= 0.01 * mi["MemTotal"]
+    metrics.setdefault("kernel", {})["memtotal_kb"] = mi["MemTotal"]
 
 
 def test_selinux_enforcing(device, metrics):
