@@ -64,8 +64,13 @@ class Crash:
 
 
 _LOGCAT_MSG_RE = re.compile(
-    r"^\d\d-\d\d\s+[\d:.]+\s+\d+\s+\d+\s+[VDIWEF]\s+(?P<tag>[^:]*?)\s*:\s?(?P<msg>.*)$"
+    r"^\d\d-\d\d\s+[\d:.]+\s+(?P<pid>\d+)\s+\d+\s+[VDIWEF]\s+(?P<tag>[^:]*?)\s*:\s?(?P<msg>.*)$"
 )
+_DEBUG_HEADER = "*** *** ***"
+# How far past a debuggerd header to look for its pid / signal lines. Other
+# processes' lines interleave with the report, so count only the report's own lines.
+_NATIVE_REPORT_LINES = 40
+_NATIVE_SCAN_LIMIT = 2000
 
 
 def _msg(line: str) -> tuple[str, str]:
@@ -73,6 +78,28 @@ def _msg(line: str) -> tuple[str, str]:
     if m:
         return m["tag"].strip(), m["msg"]
     return "", line
+
+
+def _writer_pid(line: str) -> str | None:
+    m = _LOGCAT_MSG_RE.match(line)
+    return m["pid"] if m else None
+
+
+def _native_report(lines: list[str], start: int) -> list[str]:
+    """Lines of the debuggerd report whose header is lines[start], skipping lines
+    other processes logged in between; stops at the next report header."""
+    writer = _writer_pid(lines[start])
+    report = [lines[start]]
+    for nxt in lines[start + 1 : start + 1 + _NATIVE_SCAN_LIMIT]:
+        tag, m2 = _msg(nxt)
+        if tag != "DEBUG" or (writer is not None and _writer_pid(nxt) != writer):
+            continue
+        if m2.startswith(_DEBUG_HEADER):
+            break
+        report.append(nxt)
+        if len(report) > _NATIVE_REPORT_LINES:
+            break
+    return report
 
 
 def find_crashes(logcat_text: str) -> list[Crash]:
@@ -95,9 +122,10 @@ def find_crashes(logcat_text: str) -> list[Crash]:
                     c.summary = m2.strip()
             c.lines = lines[i : i + 12]
             crashes.append(c)
-        elif tag == "DEBUG" and msg.startswith("*** *** ***"):
+        elif tag == "DEBUG" and msg.startswith(_DEBUG_HEADER):
             c = Crash(kind="native", process="?")
-            for nxt in lines[i + 1 : i + 12]:
+            report = _native_report(lines, i)
+            for nxt in report[1:]:
                 _, m2 = _msg(nxt)
                 pm = re.search(r"pid: (?P<pid>\d+), tid: \d+, name: .*>>> (?P<p>.+?) <<<", m2)
                 if pm:
@@ -106,7 +134,7 @@ def find_crashes(logcat_text: str) -> list[Crash]:
                 if sm and not c.signal:
                     c.signal = sm["s"]
                     c.summary = m2.strip()
-            c.lines = lines[i : i + 12]
+            c.lines = report[:12]
             crashes.append(c)
         elif tag == "ActivityManager" and msg.startswith("ANR in "):
             proc = msg[len("ANR in ") :].split(" ")[0]

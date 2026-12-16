@@ -167,3 +167,53 @@ def test_meminfo_and_sysfs():
     }
     assert parsers.parse_sysfs_int("37\n") == 37
     assert parsers.parse_sysfs_int("cat: no such file") is None
+
+
+def test_native_crash_with_interleaved_lines():
+    """Other processes log between debuggerd's lines; the pid line can be far below the header."""
+    dbg = "12-15 18:55:25.000  2683  2683 F DEBUG   : "
+    other = "12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x\n"
+    text = (
+        dbg
+        + "*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\n"
+        + other * 4
+        + dbg
+        + "Build fingerprint: 'x'\n"
+        + dbg
+        + "Revision: '0'\n"
+        + dbg
+        + "ABI: 'x86_64'\n"
+        + other * 3
+        + dbg
+        + "Timestamp: 2026-12-15\n"
+        + dbg
+        + "Process uptime: 17s\n"
+        + dbg
+        + "Cmdline: dev.dth.probe\n"
+        + dbg
+        + "pid: 2606, tid: 2606, name: dev.dth.probe  >>> dev.dth.probe <<<\n"
+        + dbg
+        + "uid: 10108\n"
+        + dbg
+        + "signal 11 (SIGSEGV), code 0 (SI_USER from pid 2667, uid 0), fault addr --------\n"
+    )
+    (c,) = parsers.find_crashes(text)
+    assert (c.kind, c.pid, c.process, c.signal) == ("native", 2606, "dev.dth.probe", "SIGSEGV")
+
+
+def test_native_crash_does_not_borrow_next_report():
+    dbg = "12-15 10:00:00.000  2683  2683 F DEBUG   : "
+    text = (
+        dbg
+        + "*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\n"
+        + dbg
+        + "ABI: 'x86_64'\n"
+        + dbg
+        + "*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\n"
+        + dbg
+        + "pid: 7, tid: 7, name: b  >>> b <<<\n"
+        + dbg
+        + "signal 6 (SIGABRT), code -1\n"
+    )
+    first, second = parsers.find_crashes(text)
+    assert first.pid is None and second.pid == 7 and second.signal == "SIGABRT"
