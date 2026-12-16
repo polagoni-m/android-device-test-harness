@@ -8,22 +8,23 @@ logcat, tombstones, `/proc`, sysfs) plus, on the emulator, the emulator console
 
 All results in this repository were recorded on the **Android Emulator (AVD)**
 using stock SDK system images (no custom AOSP build), on a host **without KVM**,
-so the emulator ran with software CPU emulation (QEMU TCG). Timings below are
+so the emulator ran **without hardware acceleration**, using software CPU emulation
+(QEMU TCG, `-accel off`). Timings below are
 therefore much slower than an accelerated emulator and are only meaningful
 relative to each other. See [Limits](#limits).
 
 ## Recorded results
 
 Environment (`results/atd-api34-tcg/device_info.txt`, `metrics-functional.json`):
-Android Emulator 37.3.10, AVD `pixel_5`, image `system-images;android-34;aosp_atd;x86_64`
+Android Emulator 37.3.10, AVD `dth_atd34` (`pixel_5` device profile), image `system-images;android-34;aosp_atd;x86_64`
 (Android 14, `userdebug`, `ro.hardware=ranchu`, kernel `6.1.23-android14-4`),
 `-accel off` (software CPU emulation), `DTH_TIMEOUT_SCALE=4`.
 
 | what | result | source |
 |---|---|---|
-| unit tests (FakeAdb, no device) | 42 passed | `scripts/run_unit_tests.sh` (also CI) |
+| unit tests (FakeAdb, no device) | 50 passed | `scripts/run_unit_tests.sh` (also CI) |
 | functional black-box suite | **18 passed**, 0 failed, 366.8 s | `results/atd-api34-tcg/pytest-functional.log`, `junit-functional.xml` |
-| boot-to-ready + reboot soak | **2 passed**, 925.6 s | `results/atd-api34-tcg/pytest-reboot.log`, `junit-reboot.xml` |
+| boot-to-ready + reboot soak (separate, earlier session on the same AVD) | **2 passed**, 925.6 s | `results/atd-api34-tcg/pytest-reboot.log`, `junit-reboot.xml` |
 | `adb reboot` -> adb back / `sys.boot_completed` / PM+AM ready | 77.4 s / 214.5 s / 219.8 s | `metrics-reboot.json` (`boot`) |
 | kernel start -> `boot_progress_start` -> `enable_screen` | 67.1 s -> 200.5 s (events log, ms since kernel start) | `metrics-reboot.json` (`boot.boot_progress_ms`) |
 | reboot soak, 3 cycles: `boot_completed` | 173.3 / 179.5 / 183.5 s, 0 system_server crashes | `soak.csv`, `metrics-reboot.json` (`soak`) |
@@ -36,6 +37,7 @@ Android Emulator 37.3.10, AVD `pixel_5`, image `system-images;android-34;aosp_at
 | `kill -SEGV` on the app | debuggerd report + zygote reap; `tombstone_00` written | `metrics-functional.json` (`crash.native`) |
 | taps / key events verified in the app | 3 / 3 | `metrics-functional.json` (`input`) |
 | system_server restarted during functional session | no | `metrics-functional.json` |
+| re-run on a freshly booted emulator, after the fixes below | **18 passed**, 0 failed, 629.7 s; cold launch 8013 ms; airplane recovery median 15.3 s; Wi-Fi back 8.7 s; battery 6.1-8.3 s; accelerometer 1.0-4.0 s; tombstone not written (tombstoned notify failed) | `results/atd-api34-tcg-verify/` |
 
 ### Failures the harness caught (and how they were isolated)
 
@@ -51,7 +53,17 @@ Android Emulator 37.3.10, AVD `pixel_5`, image `system-images;android-34;aosp_at
    tombstone file appeared (`run1-functional/metrics-functional.json`,
    `tombstoned_notify_failed: true`); the native-crash test therefore asserts
    debuggerd's logcat report and zygote's reap, and only reports the tombstone file.
-2. **system_server watchdog restart from `dumpsys meminfo`** on the stock
+2. **Re-run on a freshly booted emulator: 16 passed, 2 failed, then 17/1, then 18/18**
+   (not committed except the final run, `results/atd-api34-tcg-verify/`). Causes:
+   `com.android.phone` ANR'd shortly after boot and the cold-launch test counted
+   every process's crashes (now only the probe's); debuggerd's `pid:` line sat 14
+   lines below its header because other processes logged in between, past the
+   parser's fixed 11-line window (the parser now follows the report's own lines);
+   and the first launch after install exceeded the `am start -W` wait
+   (`Status: timeout`), so the probe fixture now does one unmeasured warm-up launch.
+   Timings vary several-fold between sessions under software emulation (battery
+   propagation 1.0-1.4 s vs 6.1-8.3 s); compare only within one run.
+3. **system_server watchdog restart from `dumpsys meminfo`** on the stock
    `android-34;default` image (`results/finding-watchdog-meminfo/ANALYSIS.txt`):
    a subsequent `adb install` failed with `Can't find service: package`; logcat,
    the events log and the dropbox watchdog trace showed the ActivityManager handler
@@ -70,8 +82,10 @@ Android Emulator 37.3.10, AVD `pixel_5`, image `system-images;android-34;aosp_at
 
 ```
 dth/                 Python package (no runtime dependencies)
-  adb.py             AdbRunner: every adb call bounded by a timeout; retries only
-                     transport failures; records each command for replay
+  adb.py             AdbRunner: every adb call bounded by a timeout; retries transport
+                     failures and timeouts, but never re-sends a side-effecting command
+                     (input, am start, install, reboot) that may already have run;
+                     records each command for replay
   device.py          AndroidDevice: shell/getprop/dumpsys, install/launch, logcat,
                      input injection, reboot + boot timing, battery, airplane/Wi-Fi,
                      emulator console (sensor, power)
@@ -151,7 +165,9 @@ used a `systemd-run --user` unit), otherwise it is killed when the session ends.
 `AndroidDevice.prepare_for_testing()` (called by the test fixtures) turns off the
 package verifier for adb installs, animations and error dialogs, and keeps the
 screen on: on a slow emulator the verifier otherwise times out
-(`INSTALL_FAILED_VERIFICATION_FAILURE`).
+(`INSTALL_FAILED_VERIFICATION_FAILURE`). The session fixture puts the previous
+values back when the session ends; per-test fixtures reset battery overrides and
+airplane mode / Wi-Fi even when the test fails.
 
 ## CI
 
@@ -179,6 +195,13 @@ under `results/`.
   rely on `adb root`, which works on `userdebug` images only.
 * **CI does not boot an emulator.** It runs lint, the FakeAdb unit tests and the APK
   build; the device suite was run locally and its outputs are committed.
+* **Reboots are not always reliable under software emulation.** In the
+  re-run session (emulator restarted after its process had been killed), 2 of 3
+  `adb reboot`s never reached `sys.boot_completed`: zygote restarted every ~5 s,
+  `sys.boot.reason` was `reboot,boringssl-self-check-failed`, and odrefresh had
+  failed to compile `services.jar` in time. The harness reported a timeout and
+  wrote a repro bundle; the one reboot that completed took 138.6 s to
+  `boot_completed`. The recorded 2/2 reboot result is from the original session.
 * The `results/finding-watchdog-meminfo` evidence comes from the stock
   `android-34;default` image under the same software emulation; it was not
   reproduced on the `aosp_atd` image.
