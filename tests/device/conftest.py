@@ -139,6 +139,12 @@ def probe(device, probe_apk, metrics, scale):
     device.install(probe_apk, timeout=300)
     metrics.setdefault("app", {})["install_s"] = round(time.monotonic() - t0, 2)
     assert device.is_installed(PROBE_PKG)
+    # One unmeasured launch first: the first start after an install also pays for
+    # one-time package setup, which under software emulation can exceed the
+    # `am start -W` wait (Status: timeout). Measured launches are still cold
+    # process starts (force-stop before each).
+    device.start_activity(PROBE_ACTIVITY, {"mode": "idle"}, wait=True, timeout=120)
+    device.force_stop(PROBE_PKG)
     yield PROBE_PKG
     device.uninstall(PROBE_PKG)
 
