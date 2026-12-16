@@ -20,7 +20,9 @@ def test_install_and_cold_launch(device, launch, metrics, scale):
     assert m and int(m.group(1)) == pid, "pid in app log must match pidof"
     metrics.setdefault("app", {})["cold_launch_total_ms"] = r.get("TotalTime")
     metrics["app"]["launch_state"] = r.get("LaunchState")
-    assert device.crashes() == []
+    # Only the probe's own crashes count: right after a cold boot under software
+    # emulation, system apps (e.g. com.android.phone) can ANR on their own.
+    assert [c for c in device.crashes() if c.process == PKG] == []
 
 
 def test_java_crash_is_detected(device, launch, metrics, scale):
