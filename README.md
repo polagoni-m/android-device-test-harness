@@ -22,7 +22,7 @@ Android Emulator 37.3.10, AVD `dth_atd34` (`pixel_5` device profile), image `sys
 
 | what | result | source |
 |---|---|---|
-| unit tests (FakeAdb, no device) | 50 passed | `scripts/run_unit_tests.sh` (also CI) |
+| unit tests (FakeAdb, no device) | 52 passed | `scripts/run_unit_tests.sh` (also CI) |
 | functional black-box suite | **18 passed**, 0 failed, 366.8 s | `results/atd-api34-tcg/pytest-functional.log`, `junit-functional.xml` |
 | boot-to-ready + reboot soak (separate, earlier session on the same AVD) | **2 passed**, 925.6 s | `results/atd-api34-tcg/pytest-reboot.log`, `junit-reboot.xml` |
 | `adb reboot` -> adb back / `sys.boot_completed` / PM+AM ready | 77.4 s / 214.5 s / 219.8 s | `metrics-reboot.json` (`boot`) |
