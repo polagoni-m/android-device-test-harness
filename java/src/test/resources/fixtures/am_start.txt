@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.dth.probe/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: dev.dth.probe/.MainActivity
+TotalTime: 412
+WaitTime: 420
+Complete

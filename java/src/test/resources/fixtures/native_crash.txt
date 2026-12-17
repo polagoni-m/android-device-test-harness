@@ -1,0 +1,6 @@
+12-15 10:01:00.000  5000  5000 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-15 10:01:00.000  5000  5000 F DEBUG   : Build fingerprint: 'generic/sdk/emu64x:14/UE1A/1:userdebug/test-keys'
+12-15 10:01:00.000  5000  5000 F DEBUG   : Revision: '0'
+12-15 10:01:00.000  5000  5000 F DEBUG   : ABI: 'x86_64'
+12-15 10:01:00.000  5000  5000 F DEBUG   : pid: 4400, tid: 4400, name: dev.dth.probe  >>> dev.dth.probe <<<
+12-15 10:01:00.000  5000  5000 F DEBUG   : signal 11 (SIGSEGV), code 0 (SI_USER from pid 4500, uid 0), fault addr --------

@@ -1,0 +1,5 @@
+12-15 10:00:00.120  4321  4321 I DTH_PROBE: STARTED mode=crash pid=4321
+12-15 10:00:00.123  4321  4321 E AndroidRuntime: FATAL EXCEPTION: main
+12-15 10:00:00.123  4321  4321 E AndroidRuntime: Process: dev.dth.probe, PID: 4321
+12-15 10:00:00.123  4321  4321 E AndroidRuntime: java.lang.IllegalStateException: DTH_PROBE intentional crash
+12-15 10:00:00.123  4321  4321 E AndroidRuntime: 	at dev.dth.probe.MainActivity$Crasher.run(MainActivity.java:60)

@@ -1,0 +1,17 @@
+12-15 18:55:25.000  2683  2683 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000  2683  2683 F DEBUG   : Build fingerprint: 'x'
+12-15 18:55:25.000  2683  2683 F DEBUG   : Revision: '0'
+12-15 18:55:25.000  2683  2683 F DEBUG   : ABI: 'x86_64'
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000   551   574 I DropBoxManagerService: add tag=x
+12-15 18:55:25.000  2683  2683 F DEBUG   : Timestamp: 2026-12-15
+12-15 18:55:25.000  2683  2683 F DEBUG   : Process uptime: 17s
+12-15 18:55:25.000  2683  2683 F DEBUG   : Cmdline: dev.dth.probe
+12-15 18:55:25.000  2683  2683 F DEBUG   : pid: 2606, tid: 2606, name: dev.dth.probe  >>> dev.dth.probe <<<
+12-15 18:55:25.000  2683  2683 F DEBUG   : uid: 10108
+12-15 18:55:25.000  2683  2683 F DEBUG   : signal 11 (SIGSEGV), code 0 (SI_USER from pid 2667, uid 0), fault addr --------

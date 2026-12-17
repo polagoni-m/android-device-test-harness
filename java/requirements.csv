@@ -1,0 +1,29 @@
+# Requirements for the harness (DTH-LOG/PRS/ADB/ART/TRC) and for the probe app as the
+# device under test (DTH-APP). method: unit = JUnit test without a device (./gradlew test),
+# e2e = Appium + UiAutomator2 test on the Android Emulator (./gradlew e2eTest).
+# Tests link to these IDs with @Requirement; ./gradlew traceMatrix builds the matrix.
+id,title,method
+DTH-LOG-001,"Detect Java crashes (FATAL EXCEPTION) in logcat and report process, pid and exception",unit
+DTH-LOG-002,"Detect native crashes from debuggerd reports and report pid, process and signal, even when other processes' lines interleave",unit
+DTH-LOG-003,Detect ANRs in logcat and report the process,unit
+DTH-LOG-004,Report no crash for logs that contain none,unit
+DTH-PRS-001,"Parse getprop, /proc/meminfo and sysfs integer output",unit
+DTH-PRS-002,"Parse dumpsys battery into typed fields, including the UPDATES STOPPED override flag",unit
+DTH-PRS-003,"Parse am start -W (status, launch state, TotalTime, WaitTime) and report errors",unit
+DTH-PRS-004,Report the window that holds input focus and skip null focus of other display sections,unit
+DTH-PRS-005,Order boot_progress events by time since kernel start,unit
+DTH-PRS-006,Report the default network (or none) from dumpsys connectivity,unit
+DTH-PRS-007,Parse the probe app's TOUCH / KEY / SENSOR log lines,unit
+DTH-ADB-001,Bound every adb command by a timeout that scales with DTH_TIMEOUT_SCALE,unit
+DTH-ADB-002,"Retry transport failures and timeouts of idempotent commands, never a command that ran and failed",unit
+DTH-ADB-003,Never retry a side-effecting adb command after a timeout or mid-command drop,unit
+DTH-ADB-004,Record every adb attempt (arguments and outcome) in a replayable form,unit
+DTH-ART-001,"Remove host identifiers (home path, user, host name) from written artifacts",unit
+DTH-ART-002,"On an e2e test failure, save screenshot, logcat, UI hierarchy and the failure, even if one capture fails",unit
+DTH-TRC-001,"Build the requirements trace matrix from executed tests: PASS, FAIL, NOT RUN, NOT COVERED",unit
+DTH-APP-001,The probe app installs and its main activity shows the DTH probe screen,e2e
+DTH-APP-002,A tap reaches the app at the tapped screen coordinates (within 2 px),e2e
+DTH-APP-003,Key events reach the app in the order they were sent,e2e
+DTH-APP-004,"In crash mode the app's crash is visible in logcat (process, pid, exception) and the app leaves the foreground",e2e
+DTH-APP-005,An accelerometer value set through the emulator reaches the app's sensor listener (within 0.05),e2e
+DTH-APP-006,A battery level set through the emulator is reported by the device's battery service,e2e

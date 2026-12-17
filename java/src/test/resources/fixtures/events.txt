@@ -1,0 +1,6 @@
+12-15 09:59:01.000   400   400 I boot_progress_start: 5120
+12-15 09:59:03.000   600   600 I boot_progress_system_run: 7001
+12-15 09:59:04.000   600   600 I boot_progress_pms_start: 7300
+12-15 09:59:09.000   600   600 I boot_progress_ams_ready: 12950
+12-15 09:59:12.000   600   650 I boot_progress_enable_screen: 15880
+12-15 09:59:12.100   300   300 I sf_stop_bootanim: 16010

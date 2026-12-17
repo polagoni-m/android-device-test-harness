@@ -1,0 +1,1 @@
+12-15 10:02:00.000  600  700 E ActivityManager: ANR in dev.dth.probe (dev.dth.probe/.MainActivity)

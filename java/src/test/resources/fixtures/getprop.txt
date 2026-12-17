@@ -1,0 +1,5 @@
+[ro.build.version.sdk]: [34]
+[ro.hardware]: [ranchu]
+[ro.empty]: []
+[persist.sys.timezone]: [America/New_York]
+garbage line
