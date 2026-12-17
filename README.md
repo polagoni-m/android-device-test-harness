@@ -22,7 +22,7 @@ Android Emulator 37.3.10, AVD `dth_atd34` (`pixel_5` device profile), image `sys
 
 | what | result | source |
 |---|---|---|
-| unit tests (FakeAdb, no device) | 52 passed | `scripts/run_unit_tests.sh` (also CI) |
+| unit tests (FakeAdb, no device) | 56 passed | `scripts/run_unit_tests.sh` (also CI) |
 | functional black-box suite | **18 passed**, 0 failed, 366.8 s | `results/atd-api34-tcg/pytest-functional.log`, `junit-functional.xml` |
 | boot-to-ready + reboot soak (separate, earlier session on the same AVD) | **2 passed**, 925.6 s | `results/atd-api34-tcg/pytest-reboot.log`, `junit-reboot.xml` |
 | `adb reboot` -> adb back / `sys.boot_completed` / PM+AM ready | 77.4 s / 214.5 s / 219.8 s | `metrics-reboot.json` (`boot`) |
@@ -229,13 +229,16 @@ What ran (`results/java-atd-api34-tcg/`, same AVD and image as above, `-accel of
 Notes on that run:
 
 * **adb error wording.** A unit test showed that the ported transport-error marker
-  `device not found` does not match current adb's `device 'emulator-5554' not found`. The
-  Java client now matches both. `dth/adb.py` still has only the old marker.
+  `device not found` does not match current adb's `device 'emulator-5554' not found`, so
+  that error was not retried. Both the Java client and `dth/adb.py` now also match
+  `device '<serial>' not found` (the old wording is still matched), with unit tests for
+  both wordings on each side.
 * **Black screenshots.** On this headless emulator under software emulation, screenshots
   (Appium's, and `adb exec-out screencap`) come back black. The page source captured with
   the same failure does show the probe's TextView.
-* **What CI runs.** CI runs only the Java unit tests (`java-unit` job). The e2e suite is
-  not run in CI.
+* **What CI runs.** For the Java layer, CI runs only the unit tests and the trace matrix
+  (`java-unit` job). The Appium e2e suite is not run in CI; its results above are from a
+  local emulator run.
 
 ## CI
 

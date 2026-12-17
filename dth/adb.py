@@ -46,6 +46,10 @@ TRANSIENT_MARKERS = NOT_STARTED_MARKERS + (
     "protocol fault",
     "connection reset",
 )
+# Current adb names the serial: "adb: device 'emulator-5554' not found", which the
+# fixed marker "device not found" (older adb wording) does not match. Like the fixed
+# markers, it means the command never reached the device.
+_DEVICE_NOT_FOUND = re.compile(r"device '[^']*' not found")
 
 # adb verbs / shell commands with side effects that must not run twice. A timed-out
 # `input tap` may already have been delivered; retrying it would inject a second tap.
@@ -127,6 +131,8 @@ def subprocess_executor(argv: Sequence[str], timeout: float, stdin: str | None) 
 
 def is_transient(text: str, idempotent: bool = True) -> bool:
     low = text.lower()
+    if _DEVICE_NOT_FOUND.search(low):
+        return True
     markers = TRANSIENT_MARKERS if idempotent else NOT_STARTED_MARKERS
     return any(m in low for m in markers)
 

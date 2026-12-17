@@ -117,8 +117,10 @@ Per-test e2e times (s):
    ported from Python contains `device not found`. Current adb prints
    `adb: device 'emulator-5554' not found`, which that marker does not match. As a result,
    a command sent while the emulator was momentarily missing was not retried. The Java
-   client now also matches `device '<serial>' not found`. The Python `dth/adb.py` has the
-   same gap and is unchanged on this branch.
+   client now also matches `device '<serial>' not found`. The same fix was then made in
+   the Python `dth/adb.py` (`is_transient`), with a parameterized Python unit test over
+   the current and the old wording; the old `device not found` marker is kept for older
+   adb versions.
 2. **Screenshots are black on this setup.** The demo's `screenshot.png` is a black
    1080x2340 image, and a direct `adb exec-out screencap -p` taken right after was black
    too. The headless emulator under software emulation does not give back a rendered

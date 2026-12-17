@@ -130,6 +130,29 @@ def test_is_transient():
     assert is_transient("error: device offline", idempotent=False)
 
 
+@pytest.mark.parametrize(
+    "msg",
+    [
+        "adb: device 'emulator-5554' not found",  # current adb names the serial
+        "error: device 'emulator-5554' not found",
+        "error: device not found",  # older adb wording
+    ],
+)
+def test_device_not_found_means_never_started(msg):
+    assert is_transient(msg)
+    assert is_transient(msg, idempotent=False)
+    # A side-effecting command that hit it is retried: it never reached the device.
+    fake = FakeAdb().on(r"^shell input tap", (1, "", msg), (0, "", ""))
+    r = runner(fake)
+    assert r.run("shell", "input tap 1 2").ok
+    assert len(fake.calls) == 2
+
+
+def test_app_level_not_found_is_not_transient():
+    assert not is_transient("Error: Activity class {dev.dth.probe/.Nope} does not exist.")
+    assert not is_transient("cmd: Can't find service: foo")
+
+
 def test_real_subprocess_timeout_is_enforced():
     # The default executor must actually kill a hung process.
     with pytest.raises(subprocess.TimeoutExpired):
