@@ -54,3 +54,29 @@ jobs:
         with:
           name: dth-probe-apk
           path: app/build/dth-probe.apk
+
+  java-unit:
+    # JUnit 5 unit tests of the Java layer (parsers, bounded adb client, trace matrix).
+    # The Appium e2e tests are tagged "e2e" and excluded here: they need an emulator.
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit tests + trace matrix (no device; also compiles the e2e suite)
+        run: ./gradlew --no-daemon test traceMatrix
+      - name: Run script parses
+        run: bash -n scripts/run_e2e.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: java-unit-junit
+          path: |
+            java/build/test-results/test/*.xml
+            java/build/trace/
