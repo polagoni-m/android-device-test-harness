@@ -1,0 +1,301 @@
+# last 300 lines of logcat.txt (10232 lines in full, collected since the Appium session started)
+12-17 00:46:41.796   541  1153 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10109; state: ENABLED
+12-17 00:46:41.796   541  1153 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=dev.dth.probe/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-17 00:46:41.861   541   561 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10109; state: DISABLED
+12-17 00:46:41.867   541   561 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10109; state: DISABLED
+12-17 00:46:41.883   541   561 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10109; state: DISABLED
+12-17 00:46:41.884   541   561 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10109; state: ENABLED
+12-17 00:46:41.885   541   561 W ActivityManager: Slow operation: 85ms so far, now at startProcess: done starting proc!
+12-17 00:46:41.891   541   569 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10109; state: ENABLED
+12-17 00:46:41.966   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:41.966   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:41.966   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:41.966   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:42.031   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-17 00:46:42.119   541   609 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10109; state: ENABLED
+12-17 00:46:42.132   352   352 D Zygote  : Forked child process 2965
+12-17 00:46:42.141   541   569 W ActivityManager: Slow operation: 291ms so far, now at startProcess: returned from zygote!
+12-17 00:46:42.164   541   569 W ActivityManager: Slow operation: 313ms so far, now at startProcess: done updating battery stats
+12-17 00:46:42.164   541   569 W ActivityManager: Slow operation: 314ms so far, now at startProcess: building log message
+12-17 00:46:42.165   541   569 I ActivityManager: Start proc 2965:dev.dth.probe/u0a109 for next-top-activity {dev.dth.probe/dev.dth.probe.MainActivity}
+12-17 00:46:42.165   541   569 W ActivityManager: Slow operation: 315ms so far, now at startProcess: starting to update pids map
+12-17 00:46:42.173   541   569 W ActivityManager: Slow operation: 323ms so far, now at startProcess: done updating pids map
+12-17 00:46:42.299  2965  2965 I dev.dth.probe: Late-enabling -Xcheck:jni
+12-17 00:46:42.402  2965  2965 I dev.dth.probe: Using CollectorTypeCC GC.
+12-17 00:46:42.432  2965  2965 W dev.dth.probe: Unexpected CPU variant for x86: x86_64.
+12-17 00:46:42.432  2965  2965 W dev.dth.probe: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-17 00:46:42.522   430   458 I adbd    : jdwp connection from 2965
+12-17 00:46:42.643   541  2309 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10109; state: DISABLED
+12-17 00:46:42.645   541  2309 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10109; state: DISABLED
+12-17 00:46:42.877  2965  2965 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10109; state: ENABLED
+12-17 00:46:42.888  2965  2965 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10109; state: ENABLED
+12-17 00:46:42.937   541   817 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10109; state: ENABLED
+12-17 00:46:42.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:42.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:42.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:42.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:42.988  2965  2965 W ziparchive: Unable to open '/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.dm': No such file or directory
+12-17 00:46:42.988  2965  2965 W ziparchive: Unable to open '/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.dm': No such file or directory
+12-17 00:46:43.016  2965  2965 D nativeloader: Configuring clns-6 for other apk /data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.dth.probe
+12-17 00:46:43.121  2965  2965 V GraphicsEnvironment: Currently set values for:
+12-17 00:46:43.121  2965  2965 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-17 00:46:43.124  2965  2965 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-17 00:46:43.132  2965  2965 V GraphicsEnvironment: ANGLE GameManagerService for dev.dth.probe: false
+12-17 00:46:43.133  2965  2965 V GraphicsEnvironment: dev.dth.probe is not listed in per-application setting
+12-17 00:46:43.134  2965  2965 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-17 00:46:43.187   541   817 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10109. pid: 2965
+12-17 00:46:43.327  2965  2986 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-17 00:46:43.353  2965  2986 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-17 00:46:43.420  2965  2986 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-17 00:46:43.499  2965  2965 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10109; state: ENABLED
+12-17 00:46:43.894  2965  2965 I DTH_PROBE: STARTED mode=idle pid=2965
+12-17 00:46:43.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:43.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:43.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:43.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:43.984  2965  2965 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10109; state: DISABLED
+12-17 00:46:44.001  2965  2965 W OpenGLRenderer: Unknown dataspace 0
+12-17 00:46:44.159   541   817 D CoreBackPreview: Window{28427b1 u0 dev.dth.probe/dev.dth.probe.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d073404, mPriority=0, mIsAnimationCallback=false}
+12-17 00:46:44.551  2965  2984 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-17 00:46:44.646     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-17 00:46:44.651   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-17 00:46:44.654  2965  2984 I Gralloc4: mapper 4.x is not supported
+12-17 00:46:44.973   541   558 W ziparchive: Unable to open '/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.dm': No such file or directory
+12-17 00:46:44.975   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:44.976   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:44.976   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:44.976   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:333
+12-17 00:46:45.039   541   558 I ActivityTaskManager: Displayed dev.dth.probe/.MainActivity for user 0: +3s397ms
+12-17 00:46:45.132   541  1102 W system_server: Long monitor contention with owner android.anim (562) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=3 in void com.android.server.wm.TaskPersister.onPreProcessItem(boolean) for 267ms
+12-17 00:46:45.279   541   737 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10109; state: ENABLED
+12-17 00:46:45.305   541   737 I ImeTracker: dev.dth.probe:6659345: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-17 00:46:45.316   541   737 I ImeTracker: dev.dth.probe:6659345: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-17 00:46:45.384   541  1102 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-17 00:46:45.463   541   541 W AccessibilityManagerService:  wait for adding window timeout: 16
+12-17 00:46:45.464   541   541 W Looper  : Slow dispatch took 480ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=com.android.server.accessibility.AccessibilityManagerService$SendWindowStateChangedEventRunnable@e9a7988 m=0
+12-17 00:46:45.464   541   541 W Looper  : Slow delivery took 487ms main h=com.android.server.power.Notifier$NotifierHandler c=null m=7
+12-17 00:46:45.617   541   541 W Looper  : Drained
+12-17 00:46:45.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:45.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:45.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:45.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:46.143   541  1740 I ActivityManager: Force stopping dev.dth.probe appid=10109 user=0: from pid 2992
+12-17 00:46:46.176   541  1740 I ActivityManager: Killing 2965:dev.dth.probe/u0a109 (adj 0): stop dev.dth.probe due to from pid 2992
+12-17 00:46:46.186   541   559 D DisplayManagerService: Drop pending events for gone uid 10109
+12-17 00:46:46.229   541  1740 W ActivityTaskManager: Force removing ActivityRecord{c8355e6 u0 dev.dth.probe/.MainActivity t18 f}}: app died, no saved state
+12-17 00:46:46.233   541  1740 W InputManager-JNI: Input channel object 'Letterbox_left_ActivityRecord{c8355e6 u0 dev.dth.probe/.MainActivity t18} (client)' was disposed without first being removed with the input manager!
+12-17 00:46:46.281   541  1740 W InputManager-JNI: Input channel object 'Letterbox_top_ActivityRecord{c8355e6 u0 dev.dth.probe/.MainActivity t18} (client)' was disposed without first being removed with the input manager!
+12-17 00:46:46.296   541  1740 W InputManager-JNI: Input channel object 'Letterbox_right_ActivityRecord{c8355e6 u0 dev.dth.probe/.MainActivity t18} (client)' was disposed without first being removed with the input manager!
+12-17 00:46:46.296   541  1740 W InputManager-JNI: Input channel object 'Letterbox_bottom_ActivityRecord{c8355e6 u0 dev.dth.probe/.MainActivity t18} (client)' was disposed without first being removed with the input manager!
+12-17 00:46:46.320   541  1740 E IPCThreadState: Binder transaction failure: 64847/29189/-3
+12-17 00:46:46.330     0     0 I binder_alloc: 2965: binder_alloc_buf, no vma
+12-17 00:46:46.331     0     0 I binder  : cannot allocate buffer: vma cleared, target dead or dying
+12-17 00:46:46.331     0     0 I binder  : 541:1740 transaction async to 2965:0 failed 64847/29189/-3, size 64-0 line 3406
+12-17 00:46:46.344   541  1740 W WindowManager: Exception thrown during dispatchAppVisibility Window{28427b1 u0 dev.dth.probe/dev.dth.probe.MainActivity}
+12-17 00:46:46.344   541  1740 W WindowManager: android.os.DeadObjectException
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.onAnimationFinished(ActivityRecord.java:7752)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5620)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5584)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.onRemovedFromDisplay(ActivityRecord.java:4305)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.DisplayContent.removeAppToken(DisplayContent.java:1519)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.removeFromHistory(ActivityRecord.java:3964)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityRecord.handleAppDied(ActivityRecord.java:4234)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.WindowProcessController.handleAppDied(WindowProcessController.java:1422)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.wm.ActivityTaskManagerService$LocalService.handleAppDied(ActivityTaskManagerService.java:6332)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.handleAppDiedLocked(ActivityManagerService.java:3349)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ProcessList.removeProcessLocked(ProcessList.java:3056)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ProcessList.killPackageProcessesLSP(ProcessList.java:2991)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackageLocked(ActivityManagerService.java:4354)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackageLocked(ActivityManagerService.java:4308)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackageLocked(ActivityManagerService.java:4125)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackage(ActivityManagerService.java:3849)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.forceStopPackage(ActivityManagerService.java:3796)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:639)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:233)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.ShellCommand.exec(ShellCommand.java:38)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:9697)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.Binder.shellCommand(Binder.java:1068)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.Binder.onTransact(Binder.java:888)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5267)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-17 00:46:46.344   541  1740 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-17 00:46:46.345   541  1740 I Process : Sending signal. PID: 2965 SIG: 9
+12-17 00:46:46.369   352   352 I Zygote  : Process 2965 exited due to signal 9 (Killed)
+12-17 00:46:46.400   541  1740 W InputManager-JNI: Input channel object '28427b1 dev.dth.probe/dev.dth.probe.MainActivity (client)' was disposed without first being removed with the input manager!
+12-17 00:46:46.475   541   561 W system_server: Long monitor contention with owner binder:541_13 (1740) at void com.android.server.wm.ActivityTaskManagerService$LocalService.handleAppDied(com.android.server.wm.WindowProcessController, boolean, java.lang.Runnable)(ActivityTaskManagerService.java:6352) waiters=0 in java.util.HashMap com.android.server.wm.AccessibilityWindowsPopulator.getWindowsTransformMatrix(java.util.List) for 198ms
+12-17 00:46:46.477   541   561 V WindowManager: Unknown focus tokens, dropping reportFocusChanged
+12-17 00:46:46.480   541  2309 W system_server: Long monitor contention with owner binder:541_13 (1740) at void com.android.server.wm.ActivityTaskManagerService$LocalService.handleAppDied(com.android.server.wm.WindowProcessController, boolean, java.lang.Runnable)(ActivityTaskManagerService.java:6352) waiters=2 in void com.android.server.wm.WindowState$DeathRecipient.binderDied() for 150ms
+12-17 00:46:46.488   541  2309 W WindowManager: Failed looking up window session=Session{bbd55ca 2965:u0a10109} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowState$DeathRecipient.binderDied:2922 android.os.IBinder$DeathRecipient.binderDied:319 
+12-17 00:46:46.488   541  2309 I WindowManager: WIN DEATH: null
+12-17 00:46:46.489   541  1625 W system_server: Long monitor contention with owner binder:541_13 (1740) at void com.android.server.wm.ActivityTaskManagerService$LocalService.handleAppDied(com.android.server.wm.WindowProcessController, boolean, java.lang.Runnable)(ActivityTaskManagerService.java:6352) waiters=4 in void com.android.server.wm.Session.binderDied() for 156ms
+12-17 00:46:46.519   541  1259 W WindowManager: Cannot find window which accessibility connection is added to
+12-17 00:46:46.547   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-17 00:46:46.692   541   661 W system_server: Long monitor contention with owner binder:541_13 (1740) at void com.android.server.am.OomAdjuster.updateOomAdjLocked(int)(OomAdjuster.java:570) waiters=1 in void com.android.server.am.ActivityManagerService$LocalService.notifyNetworkPolicyRulesUpdated(int, long) for 241ms
+12-17 00:46:46.716   541  1740 I AppsFilter: interaction: PackageSetting{e5cd92e io.appium.uiautomator2.server.test/10110} -> PackageSetting{6952a15 dev.dth.probe/10109} BLOCKED
+12-17 00:46:46.727   541  1740 I AppsFilter: interaction: PackageSetting{f48accf io.appium.settings/10108} -> PackageSetting{6952a15 dev.dth.probe/10109} BLOCKED
+12-17 00:46:46.763   541   737 V ActivityManager: Got obituary of 2965:dev.dth.probe
+12-17 00:46:46.764   541   568 W system_server: Long monitor contention with owner binder:541_13 (1740) at void com.android.server.am.ActivityManagerService.forceStopPackage(java.lang.String, int, int)(ActivityManagerService.java:3853) waiters=1 in boolean com.android.server.am.BroadcastQueueModernImpl.lambda$new$0(android.os.Message) for 233ms
+12-17 00:46:46.768   541   559 W system_server: Long monitor contention with owner binder:541_13 (1740) at void com.android.server.am.ActivityManagerService.forceStopPackage(java.lang.String, int, int)(ActivityManagerService.java:3853) waiters=3 in void com.android.server.am.BroadcastQueueModernImpl$1.onUidStateChanged(int, int, long, int) for 198ms
+12-17 00:46:46.839   541   559 W Looper  : Slow dispatch took 303ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@6164ef2 m=0
+12-17 00:46:46.860   541   559 W Looper  : Slow delivery took 216ms android.ui h=com.android.server.wm.DisplayPolicy$PolicyHandler c=com.android.server.wm.DisplayPolicy$$ExternalSyntheticLambda8@da4fb1b m=0
+12-17 00:46:46.933   541   559 W Looper  : Drained
+12-17 00:46:46.955   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:46.976   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:46.977   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:46.977   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:47.024   541  1740 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10109; state: DISABLED
+12-17 00:46:47.037   541  1740 W ActivityTaskManager: callingPackage for (uid=2000, pid=2992) has no WPC
+12-17 00:46:47.055  1644  1644 D CarrierSvcBindHelper: onHandleForceStop: [dev.dth.probe]
+12-17 00:46:47.063  1644  1644 D CarrierSvcBindHelper: No carrier app for: 0
+12-17 00:46:47.076   541   561 W system_server: Long monitor contention with owner ActivityManager (568) at void com.android.server.am.BroadcastQueueModernImpl.checkPendingColdStartValidity()(BroadcastQueueModernImpl.java:551) waiters=0 in void com.android.server.am.ActivityManagerService$LocalService.setHasOverlayUi(int, boolean) for 188ms
+12-17 00:46:47.076   541   561 W ActivityManager: setHasOverlayUi called on unknown pid: 2965
+12-17 00:46:47.125   541  1740 V SplashScreenExceptionList: SplashScreen checking exception for package dev.dth.probe (target sdk:34) -> false
+12-17 00:46:47.133   541  1740 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.dth.probe/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-17 00:46:47.151   541  1625 I ImeTracker: com.android.fakesystemapp:1ab5483d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-17 00:46:47.152   541  1625 I ImeTracker: com.android.fakesystemapp:1ab5483d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-17 00:46:47.209   541   561 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10109; state: DISABLED
+12-17 00:46:47.217   541   561 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10109; state: DISABLED
+12-17 00:46:47.224   541   561 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10109; state: DISABLED
+12-17 00:46:47.243   541   561 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10109; state: ENABLED
+12-17 00:46:47.253   541   569 W ActivityManager: Slow operation: 52ms so far, now at startProcess: asking zygote to start proc
+12-17 00:46:47.274   541   561 W ActivityManager: Slow operation: 74ms so far, now at startProcess: done starting proc!
+12-17 00:46:47.316   541   569 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10109; state: ENABLED
+12-17 00:46:47.333   400   400 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-17 00:46:47.353   541   541 W AccessibilityManagerService:  wait for adding window timeout: 15
+12-17 00:46:47.477   352   352 D Zygote  : Forked child process 2998
+12-17 00:46:47.498   541   569 W ActivityManager: Slow operation: 284ms so far, now at startProcess: returned from zygote!
+12-17 00:46:47.511   541   569 W ActivityManager: Slow operation: 300ms so far, now at startProcess: done updating battery stats
+12-17 00:46:47.521   541   569 W ActivityManager: Slow operation: 320ms so far, now at startProcess: building log message
+12-17 00:46:47.521   541   569 I ActivityManager: Start proc 2998:dev.dth.probe/u0a109 for next-top-activity {dev.dth.probe/dev.dth.probe.MainActivity}
+12-17 00:46:47.521   541   569 W ActivityManager: Slow operation: 320ms so far, now at startProcess: starting to update pids map
+12-17 00:46:47.529   541   569 W ActivityManager: Slow operation: 328ms so far, now at startProcess: done updating pids map
+12-17 00:46:47.633  2998  2998 I dev.dth.probe: Late-enabling -Xcheck:jni
+12-17 00:46:47.731  2998  2998 I dev.dth.probe: Using CollectorTypeCC GC.
+12-17 00:46:47.744  2998  2998 W dev.dth.probe: Unexpected CPU variant for x86: x86_64.
+12-17 00:46:47.744  2998  2998 W dev.dth.probe: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-17 00:46:47.802   430   458 I adbd    : jdwp connection from 2998
+12-17 00:46:47.956   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:47.956   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:47.956   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:47.956   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:48.061  2998  2998 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10109; state: ENABLED
+12-17 00:46:48.076  2998  2998 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10109; state: ENABLED
+12-17 00:46:48.160  2998  2998 W ziparchive: Unable to open '/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.dm': No such file or directory
+12-17 00:46:48.161  2998  2998 W ziparchive: Unable to open '/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.dm': No such file or directory
+12-17 00:46:48.184  2998  2998 D nativeloader: Configuring clns-6 for other apk /data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.dth.probe
+12-17 00:46:48.265  2998  2998 V GraphicsEnvironment: Currently set values for:
+12-17 00:46:48.265  2998  2998 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-17 00:46:48.272  2998  2998 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-17 00:46:48.276  2998  2998 V GraphicsEnvironment: ANGLE GameManagerService for dev.dth.probe: false
+12-17 00:46:48.277  2998  2998 V GraphicsEnvironment: dev.dth.probe is not listed in per-application setting
+12-17 00:46:48.277  2998  2998 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-17 00:46:48.322   541   812 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10109. pid: 2998
+12-17 00:46:48.420  2998  3018 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-17 00:46:48.484  2998  3018 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-17 00:46:48.549  2998  3018 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-17 00:46:48.743  2998  2998 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10109; state: ENABLED
+12-17 00:46:48.955   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:48.955   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:48.956   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:48.956   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:49.035  2998  2998 I DTH_PROBE: STARTED mode=idle pid=2998
+12-17 00:46:49.115  2998  2998 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10109; state: DISABLED
+12-17 00:46:49.132  2998  2998 W OpenGLRenderer: Unknown dataspace 0
+12-17 00:46:49.291   541   812 D CoreBackPreview: Window{7f458a6 u0 dev.dth.probe/dev.dth.probe.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eebd3d, mPriority=0, mIsAnimationCallback=false}
+12-17 00:46:49.602  2998  3016 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-17 00:46:49.657     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-17 00:46:49.650   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-17 00:46:49.651  2998  3016 I Gralloc4: mapper 4.x is not supported
+12-17 00:46:49.873   541   558 W ziparchive: Unable to open '/data/app/~~Lwwu3X_PX-V-NTyEhWJUcA==/dev.dth.probe--NYg0CszZAd5lV7rVXWijw==/base.dm': No such file or directory
+12-17 00:46:49.966   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:49.983   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:50.005   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:50.019   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:333
+12-17 00:46:50.121   541   558 I ActivityTaskManager: Displayed dev.dth.probe/.MainActivity for user 0: +2s817ms
+12-17 00:46:50.125   541  1625 W system_server: Long monitor contention with owner android.anim (562) at void com.android.server.wm.WindowAnimator.lambda$new$1(long)(WindowAnimator.java:103) waiters=1 in android.os.IBinder com.android.server.wm.WindowManagerService$LocalService.getFocusedWindowTokenFromWindowStates() for 351ms
+12-17 00:46:50.157   541   541 W AccessibilityManagerService:  wait for adding window timeout: 17
+12-17 00:46:50.157   541   541 W Looper  : Slow dispatch took 105ms main h=com.android.server.accessibility.AccessibilityManagerService$MainHandler c=com.android.server.accessibility.AccessibilityManagerService$SendWindowStateChangedEventRunnable@f278f18 m=0
+12-17 00:46:50.177   541   558 W Looper  : Slow dispatch took 323ms android.fg h=android.os.Handler c=com.android.server.wm.ActivityMetricsLogger$$ExternalSyntheticLambda0@6016d71 m=0
+12-17 00:46:50.237  2920  2955 I appium  : channel read: POST /session/c14a45c7-b64e-4b75-a090-a197f1631b79/element
+12-17 00:46:50.275   541  1625 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10109; state: ENABLED
+12-17 00:46:50.295   541  1625 I ImeTracker: dev.dth.probe:60520465: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-17 00:46:50.312   541  1625 I ImeTracker: dev.dth.probe:60520465: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-17 00:46:50.321  2920  2955 I appium  : FindElement command
+12-17 00:46:50.395  2920  2955 I appium  : method: 'xpath', selector: '//android.widget.TextView[@text='DTH probe']'
+12-17 00:46:50.517  2920  2955 I appium  : Waiting up to 10000ms for the device to idle
+12-17 00:46:50.543   541  1625 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-17 00:46:50.809   541  1102 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-17 00:46:50.862  2920  2955 I appium  : The following attributes will be included to the page source: [text]
+12-17 00:46:50.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:50.959   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:50.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:50.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:51.955   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=60
+12-17 00:46:51.959   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:51.959   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=4
+12-17 00:46:51.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:51.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:52.658  2920  2955 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10111; state: ENABLED
+12-17 00:46:52.955   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:52.956   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:52.956   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:52.956   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:53.375  2920  2955 I appium  : Took 0ms to retrieve 1 matches for '//android.widget.TextView[@text='DTH probe']' XPath2 query
+12-17 00:46:53.398  2920  2955 W tomator2.server: Accessing hidden method Landroid/view/MotionEvent;->setDisplayId(I)V (blocked,test-api, reflection, allowed)
+12-17 00:46:53.485  2920  2955 W tomator2.server: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mSourceNodeId:J (unsupported, reflection, allowed)
+12-17 00:46:53.532  2920  2955 I appium  : AppiumResponse: {"sessionId":"c14a45c7-b64e-4b75-a090-a197f1631b79","value":{"ELEMENT":"00000000-0000-0011-ffff-ffff00000002","element-6066-11e4-a52e-4f735466cecf":"00000000-0000-0011-ffff-ffff00000002"}}
+12-17 00:46:53.594  2920  2955 I appium  : channel read: GET /session/c14a45c7-b64e-4b75-a090-a197f1631b79/element/00000000-0000-0011-ffff-ffff00000002/attribute/displayed
+12-17 00:46:53.613  2920  2955 I appium  : GetElementAttribute command
+12-17 00:46:53.621   541  1740 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-17 00:46:53.679  2920  2955 I appium  : AppiumResponse: {"sessionId":"c14a45c7-b64e-4b75-a090-a197f1631b79","value":"true"}
+12-17 00:46:53.730  2920  2955 I appium  : channel read: POST /session/c14a45c7-b64e-4b75-a090-a197f1631b79/element
+12-17 00:46:53.743  2920  2955 I appium  : FindElement command
+12-17 00:46:53.762  2920  2955 I appium  : method: 'xpath', selector: '//android.widget.TextView[@text='DTH probe']'
+12-17 00:46:53.764  2920  2955 I appium  : Waiting up to 10000ms for the device to idle
+12-17 00:46:53.789  2920  2955 I appium  : The following attributes will be included to the page source: [text]
+12-17 00:46:53.966   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:53.966   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:53.966   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:53.966   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:54.090  2920  2929 I tomator2.server: Background young concurrent copying GC freed 28559(1622KB) AllocSpace objects, 4(160KB) LOS objects, 25% free, 5330KB/7163KB, paused 1.551ms,949us total 191.946ms
+12-17 00:46:54.376  2920  2955 I appium  : Took 0ms to retrieve 1 matches for '//android.widget.TextView[@text='DTH probe']' XPath2 query
+12-17 00:46:54.416  2920  2955 I appium  : AppiumResponse: {"sessionId":"c14a45c7-b64e-4b75-a090-a197f1631b79","value":{"ELEMENT":"00000000-0000-0011-ffff-ffff00000002","element-6066-11e4-a52e-4f735466cecf":"00000000-0000-0011-ffff-ffff00000002"}}
+12-17 00:46:54.491  2920  2955 I appium  : channel read: GET /session/c14a45c7-b64e-4b75-a090-a197f1631b79/element/00000000-0000-0011-ffff-ffff00000002/text
+12-17 00:46:54.527  2920  2955 I appium  : GetText command
+12-17 00:46:54.577  2920  2955 I appium  : AppiumResponse: {"sessionId":"c14a45c7-b64e-4b75-a090-a197f1631b79","value":"DTH probe"}
+12-17 00:46:54.631  2920  2955 I appium  : channel read: GET /session/c14a45c7-b64e-4b75-a090-a197f1631b79/screenshot
+12-17 00:46:54.644  2920  2955 I appium  : CaptureScreenshot command
+12-17 00:46:54.659  2920  2955 W tomator2.server: Accessing hidden method Landroid/view/Display;->getAddress()Landroid/view/DisplayAddress; (blocked, reflection, allowed)
+12-17 00:46:54.660  2920  2955 W tomator2.server: Accessing hidden method Landroid/view/DisplayAddress$Physical;->getPhysicalDisplayId()J (blocked, reflection, allowed)
+12-17 00:46:54.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:54.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:54.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:54.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:55.906  3022  3022 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-17 00:46:55.915  3022  3022 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-17 00:46:55.956   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:55.957   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:55.957   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:55.957   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:333
+12-17 00:46:56.043     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-17 00:46:56.037   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-17 00:46:56.044  3022  3027 I Gralloc4: mapper 4.x is not supported
+12-17 00:46:56.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:56.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:56.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:56.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:57.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:57.958   780  2020 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-17 00:46:57.958   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-17 00:46:57.959   780  2020 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-17 00:46:58.728  2920  2955 I appium  : AppiumResponse: {"sessionId":"c14a45c7-b64e-4b75-a090-a197f1631b79","value":"iVBORw0KGgoAAAANSUhEUgAABDgAAAkkCAYAAAD508+vAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAACAASURBVHic7NhBDQAgEMCwA/+eQQQPsqRVsPfWzJwBAAAACNu/AwAAAABeGRwAAABAnsEBAAAA5BkcAAAAQJ7BAQAAAOQZHAAAAECewQEAAADkGRwAAABAnsEBAAAA5BkcAAAAQJ7BAQAAAOQZHAAAAEC…

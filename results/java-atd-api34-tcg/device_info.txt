@@ -1,0 +1,12 @@
+# Java layer run on the Android Emulator
+date_utc: 2026-12-17T05:41:58Z .. 05:44:38Z
+emulator: Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+ro.build.fingerprint: Android/sdk_slim_x86_64/emulator64_x86_64:14/UE1A.230829.036.A1/11228894:userdebug/test-keys
+ro.build.version.release: 14
+ro.build.version.sdk: 34
+ro.hardware: ranchu
+ro.build.type: userdebug
+accel: -accel off (software CPU emulation, no KVM), DTH_TIMEOUT_SCALE=4
+appium: 4.1.0, appium-uiautomator2-driver 10.8.6, node v24.24.0
+java-client: 11.1.0, selenium-support 4.55.0, junit-jupiter 5.14.5, gradle 9.9.4
+jdk: openjdk version "21.0.13.1" 2026-11-17

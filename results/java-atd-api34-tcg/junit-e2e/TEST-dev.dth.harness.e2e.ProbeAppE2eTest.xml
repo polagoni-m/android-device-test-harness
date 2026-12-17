@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="probe app on the Android Emulator (Appium UiAutomator2)" tests="14" skipped="1" failures="0" errors="0" timestamp="2026-12-17T05:42:09.156Z" hostname="host" time="139.459">
+  <properties/>
+  <testcase name="launchShowsProbeScreen()" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="10.85"/>
+  <testcase name="tapOnLabelLandsInsideItsBounds()" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="8.463"/>
+  <testcase name="tap at (0.50 w, 0.50 h)" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="5.873"/>
+  <testcase name="tap at (0.25 w, 0.33 h)" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="8.13"/>
+  <testcase name="tap at (0.75 w, 0.66 h)" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="5.48"/>
+  <testcase name="keyEventsReachAppInOrder()" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="5.464"/>
+  <testcase name="accel 0.0:9.81:0.0" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="4.192"/>
+  <testcase name="accel 9.81:0.0:0.0" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="4.384"/>
+  <testcase name="accel 1.5:-2.25:9.0" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="5.995"/>
+  <testcase name="battery 37 %" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="0.559"/>
+  <testcase name="battery 5 %" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="0.31"/>
+  <testcase name="battery 100 %" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="0.282"/>
+  <testcase name="demo: intentionally failing check, to show the failure artifacts (only with -Ddth.demo=true)" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="0.001">
+    <skipped/>
+  </testcase>
+  <testcase name="crashModeCrashIsInLogcatAndAppLeavesForeground()" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="8.259"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+</testsuite>

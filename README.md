@@ -100,6 +100,7 @@ scripts/             setup_sdk.sh, start_emulator.sh, stop_emulator.sh,
                      build_probe_apk.sh, run_unit_tests.sh, run_device_tests.sh
 tests/unit/          FakeAdb-driven unit tests (run in CI)
 tests/device/        black-box tests against an attached emulator (run locally)
+java/                Java 17 / JUnit 5 / Appium layer (Gradle wrapper), see below
 results/             recorded outputs of local emulator runs
 ```
 
@@ -169,11 +170,80 @@ screen on: on a slow emulator the verifier otherwise times out
 values back when the session ends; per-test fixtures reset battery overrides and
 airplane mode / Wi-Fi even when the test fails.
 
+## Java / JUnit 5 / Appium layer
+
+`java/` is a Gradle project (wrapper committed, Gradle 9.9.4). Any JDK 17 or newer runs
+it, and classes are compiled with `--release 17`. CI uses Temurin 17; the recorded run
+used OpenJDK 21. The layer has two parts:
+
+* **Unit tests** (`./gradlew test`, no device). These cover a Java port of the harness
+  logic:
+  * `LogcatParser` and `DumpsysParser` (Java/native/ANR crashes, getprop, dumpsys
+    battery, `am start -W`, focus, boot progress, default network, probe log lines);
+  * `AdbRunner`, which bounds every call with a timeout, retries only transport failures,
+    and never retries a side-effecting command that may already have run;
+  * `Scrubber`, the trace-matrix tooling and the failure-artifact hook.
+
+  The tests use JUnit 5 parameterized tests, nested classes, `@TempDir`, a scripted
+  `FakeExecutor` in place of adb, and fixtures. Some fixtures are files the Python suite
+  recorded on the emulator under `results/`.
+* **E2E suite** (`@Tag("e2e")`, `./gradlew e2eTest`). It uses Appium java-client 11 with
+  UiAutomator2 against the probe app on the emulator, and covers the same flows as the
+  Python suite: launch, tap at coordinates, key events, accelerometer via
+  `mobile: sensorSet`, battery via `mobile: powerCapacity` / `batteryInfo`, and crash mode.
+  * `ProbeScreen` is the page object.
+  * Waits are explicit (`WebDriverWait`, and a `FluentWait` over logcat).
+  * The tests verify the app's own `DTH_PROBE` log lines.
+  * A JUnit extension saves screenshot, logcat, page source and the failure when a test
+    fails.
+
+**Traceability** is modeled on practice in regulated (e.g. medical-device) test teams.
+This is not a claim of IEC 62304 compliance.
+
+* `java/requirements.csv` lists 24 requirement IDs.
+* Tests carry `@Requirement("DTH-...")`.
+* A JUnit Platform listener records each linked test's outcome.
+* `./gradlew traceMatrix` writes `build/trace/trace-matrix.{md,csv}` (PASS / FAIL /
+  NOT RUN / NOT COVERED per requirement).
+
+The test plan and report are in [`java/TEST_PLAN.md`](java/TEST_PLAN.md).
+
+```
+cd java && ./gradlew test traceMatrix          # unit tests (what CI runs)
+APPIUM=/path/to/appium DTH_TIMEOUT_SCALE=4 java/scripts/run_e2e.sh   # emulator booted, Appium + uiautomator2 driver installed
+```
+
+The Appium server, Node and Gradle were installed in user space only (outside the repo);
+nothing system-wide was changed.
+
+What ran (`results/java-atd-api34-tcg/`, same AVD and image as above, `-accel off`,
+`DTH_TIMEOUT_SCALE=4`, Appium 4.1.0 + uiautomator2 driver 10.8.6):
+
+| what | result | source |
+|---|---|---|
+| Java unit tests | **103 passed**, 0 failed (JUnit XML test cases, parameterized invocations counted), 0.78 s total test time | `junit-unit/` |
+| Appium e2e suite on the emulator | **13 passed**, 0 failed, 1 skipped (opt-in demo); 139.5 s suite time (68.2 s inside test methods), 2 min 40 s for the whole script incl. Appium start | `junit-e2e/`, `e2e-run.log` |
+| requirements trace matrix | **24 / 24 PASS** | `trace/trace-matrix.md` |
+| failure-artifact demo (`-Ddth.demo=true`) | failed as intended; artifacts captured | `e2e-demo-failure/` |
+
+Notes on that run:
+
+* **adb error wording.** A unit test showed that the ported transport-error marker
+  `device not found` does not match current adb's `device 'emulator-5554' not found`. The
+  Java client now matches both. `dth/adb.py` still has only the old marker.
+* **Black screenshots.** On this headless emulator under software emulation, screenshots
+  (Appium's, and `adb exec-out screencap`) come back black. The page source captured with
+  the same failure does show the probe's TextView.
+* **What CI runs.** CI runs only the Java unit tests (`java-unit` job). The e2e suite is
+  not run in CI.
+
 ## CI
 
 `.github/workflows/ci.yml` (`ubuntu-24.04`): ruff lint + format check, the FakeAdb unit
 tests, a collect-only pass over the device suite, `bash -n` on the scripts, and a
-separate job that builds the probe APK with the runner's preinstalled SDK. The
+separate job that builds the probe APK with the runner's preinstalled SDK, and a
+`java-unit` job (Temurin 17, Gradle wrapper) that runs the Java unit tests and builds the
+trace matrix. The
 emulator suite is **not** run in CI; it is run locally and its outputs are committed
 under `results/`.
 

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.dth.harness.trace.TraceMatrixTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:49:32.261Z" hostname="host" time="0.033">
+  <properties/>
+  <testcase name="duplicateRequirementIdsAreRejected()" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.001"/>
+  <testcase name="reportWritesMarkdownAndCsvFromListenerFiles(Path)" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.01"/>
+  <testcase name="listenerFoldsParameterizedInvocations()" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.0"/>
+  <testcase name="[] -&gt; NOT_COVERED" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.002"/>
+  <testcase name="[PASSED] -&gt; PASS" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.001"/>
+  <testcase name="[PASSED, SKIPPED] -&gt; PASS" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.001"/>
+  <testcase name="[SKIPPED] -&gt; NOT_RUN" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.0"/>
+  <testcase name="[PASSED, FAILED] -&gt; FAIL" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.001"/>
+  <testcase name="[ABORTED, PASSED] -&gt; FAIL" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.0"/>
+  <testcase name="csvRoundTrip()" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.001"/>
+  <testcase name="requirementsFileOfThisProjectParses()" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.003"/>
+  <testcase name="matrixListsEveryRequirementAndFlagsUnknownIds()" classname="dev.dth.harness.trace.TraceMatrixTest" time="0.002"/>
+  <system-out><![CDATA[trace matrix: {PASS=1, FAIL=1, NOT_RUN=0, NOT_COVERED=0} -> /tmp/junit-7189327970975054506/trace-matrix.md
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,36 @@
+appium 4.1.0 on :4723 (pid 1241210), log java/build/appium.log
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses
+> Task :e2eTest
+
+probe app on the Android Emulator (Appium UiAutomator2) > demo: intentionally failing check, to show the failure artifacts (only with -Ddth.demo=true) FAILED
+    org.opentest4j.AssertionFailedError: expected: <a label the probe does not show> but was: <DTH probe>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+        at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+        at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+        at app//dev.dth.harness.e2e.ProbeAppE2eTest.demoFailureArtifacts(ProbeAppE2eTest.java:166)
+
+1 test completed, 1 failed
+
+> Task :e2eTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':e2eTest'.
+> There were failing tests. See the report at: file://~/ws/android-device-test-harness/java/build/reports/tests/e2eTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 5s
+4 actionable tasks: 2 executed, 2 up-to-date
+trace matrix: {PASS=24, FAIL=0, NOT_RUN=0, NOT_COVERED=0} -> ~/ws/android-device-test-harness/java/build/trace/trace-matrix.md
+e2eTest rc=1; JUnit XML in java/build/test-results/e2eTest, trace matrix in java/build/trace/

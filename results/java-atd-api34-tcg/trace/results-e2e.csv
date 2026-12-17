@@ -1,0 +1,8 @@
+requirement,test,status,duration_ms,suite
+DTH-APP-001,ProbeAppE2eTest#launchShowsProbeScreen,PASSED,10850,e2e
+DTH-APP-002,ProbeAppE2eTest#tapOnLabelLandsInsideItsBounds,PASSED,8463,e2e
+DTH-APP-002,ProbeAppE2eTest#tapReachesAppAtInjectedCoordinates,PASSED,17341,e2e
+DTH-APP-003,ProbeAppE2eTest#keyEventsReachAppInOrder,PASSED,5463,e2e
+DTH-APP-005,ProbeAppE2eTest#accelerometerValueReachesApp,PASSED,14569,e2e
+DTH-APP-006,ProbeAppE2eTest#emulatedBatteryLevelIsReported,PASSED,1151,e2e
+DTH-APP-004,ProbeAppE2eTest#crashModeCrashIsInLogcatAndAppLeavesForeground,PASSED,6082,e2e

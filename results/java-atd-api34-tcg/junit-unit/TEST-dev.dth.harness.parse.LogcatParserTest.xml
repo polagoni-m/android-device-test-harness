@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.dth.harness.parse.LogcatParserTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:49:32.208Z" hostname="host" time="0.023">
+  <properties/>
+  <testcase name="probeEventsAndSensorSamples()" classname="dev.dth.harness.parse.LogcatParserTest" time="0.003"/>
+  <testcase name="anrNamesTheProcess()" classname="dev.dth.harness.parse.LogcatParserTest" time="0.002"/>
+  <testcase name="probeEventKindIsValidated()" classname="dev.dth.harness.parse.LogcatParserTest" time="0.0"/>
+  <testcase name="mixedLogKeepsOrder()" classname="dev.dth.harness.parse.LogcatParserTest" time="0.005"/>
+  <testcase name="[1] " classname="dev.dth.harness.parse.LogcatParserTest" time="0.001"/>
+  <testcase name="[2] 12-15 10:00:00.000     1     1 I init    : ok&#10;" classname="dev.dth.harness.parse.LogcatParserTest" time="0.001"/>
+  <testcase name="[3] 12-15 10:00:00.000   500   500 I AndroidRuntime: VM exiting with result code 0&#10;" classname="dev.dth.harness.parse.LogcatParserTest" time="0.0"/>
+  <testcase name="[4] 12-15 10:00:00.000   600   700 I ActivityManager: Start proc 4321:dev.dth.probe/u0a108&#10;" classname="dev.dth.harness.parse.LogcatParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

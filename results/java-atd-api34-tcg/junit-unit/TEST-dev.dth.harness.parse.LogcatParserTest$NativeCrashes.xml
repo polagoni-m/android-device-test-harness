@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="native crashes (debuggerd)" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:49:32.231Z" hostname="host" time="0.02">
+  <properties/>
+  <testcase name="reportIsBoundedToItsOwnLines()" classname="dev.dth.harness.parse.LogcatParserTest$NativeCrashes" time="0.004"/>
+  <testcase name="reportDoesNotBorrowTheNextReportsPid()" classname="dev.dth.harness.parse.LogcatParserTest$NativeCrashes" time="0.002"/>
+  <testcase name="native_crash.txt -&gt; pid 4400, dev.dth.probe, SIGSEGV" classname="dev.dth.harness.parse.LogcatParserTest$NativeCrashes" time="0.005"/>
+  <testcase name="native_crash_interleaved.txt -&gt; pid 2606, dev.dth.probe, SIGSEGV" classname="dev.dth.harness.parse.LogcatParserTest$NativeCrashes" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,47 @@
+2026-12-17T05:41:58Z
+appium 4.1.0 on :4723 (pid 1238200), log java/build/appium.log
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses UP-TO-DATE
+> Task :e2eTest
+
+probe app on the Android Emulator (Appium UiAutomator2) > launchShowsProbeScreen() PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > tapOnLabelLandsInsideItsBounds() PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > tapReachesAppAtInjectedCoordinates(double, double) > tap at (0.50 w, 0.50 h) PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > tapReachesAppAtInjectedCoordinates(double, double) > tap at (0.25 w, 0.33 h) PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > tapReachesAppAtInjectedCoordinates(double, double) > tap at (0.75 w, 0.66 h) PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > keyEventsReachAppInOrder() PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > accelerometerValueReachesApp(double, double, double) > accel 0.0:9.81:0.0 PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > accelerometerValueReachesApp(double, double, double) > accel 9.81:0.0:0.0 PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > accelerometerValueReachesApp(double, double, double) > accel 1.5:-2.25:9.0 PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > emulatedBatteryLevelIsReported(int) > battery 37 % PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > emulatedBatteryLevelIsReported(int) > battery 5 % PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > emulatedBatteryLevelIsReported(int) > battery 100 % PASSED
+
+probe app on the Android Emulator (Appium UiAutomator2) > demo: intentionally failing check, to show the failure artifacts (only with -Ddth.demo=true) SKIPPED
+
+probe app on the Android Emulator (Appium UiAutomator2) > crashModeCrashIsInLogcatAndAppLeavesForeground() PASSED
+
+BUILD SUCCESSFUL in 2m 32s
+4 actionable tasks: 1 executed, 3 up-to-date
+trace matrix: {PASS=24, FAIL=0, NOT_RUN=0, NOT_COVERED=0} -> ~/ws/android-device-test-harness/java/build/trace/trace-matrix.md
+e2eTest rc=0; JUnit XML in java/build/test-results/e2eTest, trace matrix in java/build/trace/
+
+real	2m39.734s
+user	0m32.812s
+sys	0m4.615s
+2026-12-17T05:44:38Z

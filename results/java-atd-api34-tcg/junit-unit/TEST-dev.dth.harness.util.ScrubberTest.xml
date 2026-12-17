@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.dth.harness.util.ScrubberTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:49:32.294Z" hostname="host" time="0.02">
+  <properties/>
+  <testcase name="/home/alice/ws/app/build/dth-probe.apk" classname="dev.dth.harness.util.ScrubberTest" time="0.001"/>
+  <testcase name="alice@devbox:~$ ./gradlew test" classname="dev.dth.harness.util.ScrubberTest" time="0.0"/>
+  <testcase name="&lt;testsuite hostname=&quot;devbox&quot; tests=&quot;3&quot;&gt;" classname="dev.dth.harness.util.ScrubberTest" time="0.001"/>
+  <testcase name="devboxes are not the host" classname="dev.dth.harness.util.ScrubberTest" time="0.0"/>
+  <testcase name="nothing to hide" classname="dev.dth.harness.util.ScrubberTest" time="0.0"/>
+  <testcase name="otherUsersHomeUnderSameNameIsScrubbed()" classname="dev.dth.harness.util.ScrubberTest" time="0.0"/>
+  <testcase name="thisHostScrubberRemovesTheRealHome()" classname="dev.dth.harness.util.ScrubberTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

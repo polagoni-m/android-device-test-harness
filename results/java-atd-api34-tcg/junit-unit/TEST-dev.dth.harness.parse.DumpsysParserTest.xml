@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.dth.harness.parse.DumpsysParserTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:49:32.127Z" hostname="host" time="0.081">
+  <properties/>
+  <testcase name="fixture with an ANR dialog" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.003"/>
+  <testcase name="recorded emulator window_focus.txt" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="only null focus" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.0"/>
+  <testcase name="nothing" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="bootProgressLastOccurrenceWins()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.002"/>
+  <testcase name="[1] null" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="[2] " classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="amStart()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="&quot;foo\nActive default network: 100\nbar&quot; -&gt; 100" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.002"/>
+  <testcase name="&quot;Active default network: none&quot; -&gt; null" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.0"/>
+  <testcase name="&quot;Active default network: NONE&quot; -&gt; null" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="&quot;no such line&quot; -&gt; null" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="battery()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.002"/>
+  <testcase name="getprop()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="recordedEmulatorGetprop()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.012"/>
+  <testcase name="&quot;true&quot; -&gt; java.lang.Boolean" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="&quot;false&quot; -&gt; java.lang.Boolean" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="&quot;42&quot; -&gt; java.lang.Long" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="&quot;-7&quot; -&gt; java.lang.Long" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="&quot;Li-ion&quot; -&gt; java.lang.String" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.0"/>
+  <testcase name="&quot;4.2&quot; -&gt; java.lang.String" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.0"/>
+  <testcase name="meminfoAndSysfs()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.001"/>
+  <testcase name="bootProgressIsSortedByTime()" classname="dev.dth.harness.parse.DumpsysParserTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

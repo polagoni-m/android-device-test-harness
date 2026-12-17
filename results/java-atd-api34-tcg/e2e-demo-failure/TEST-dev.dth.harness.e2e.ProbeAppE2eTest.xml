@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="probe app on the Android Emulator (Appium UiAutomator2)" tests="1" skipped="0" failures="1" errors="0" timestamp="2026-12-17T05:46:48.945Z" hostname="host" time="53.564">
+  <properties/>
+  <testcase name="demo: intentionally failing check, to show the failure artifacts (only with -Ddth.demo=true)" classname="dev.dth.harness.e2e.ProbeAppE2eTest" time="14.05">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;a label the probe does not show&gt; but was: &lt;DTH probe&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;a label the probe does not show&gt; but was: &lt;DTH probe&gt;
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at dev.dth.harness.e2e.ProbeAppE2eTest.demoFailureArtifacts(ProbeAppE2eTest.java:166)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+]]></system-err>
+</testsuite>
