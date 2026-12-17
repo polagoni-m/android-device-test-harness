@@ -1,17 +1,25 @@
 package dev.dth.harness.trace;
 
+import java.io.File;
 import java.io.IOException;
+import java.lang.annotation.Annotation;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
- * {@code TraceReport <requirements.csv> <trace-dir>}: reads every {@code results-*.csv} the
- * trace listener wrote into trace-dir and writes {@code trace-matrix.md} and
- * {@code trace-matrix.csv} next to them. Exits 2 if a test names an unknown requirement.
+ * {@code TraceReport <requirements.csv> <trace-dir> [<test-classes-dir>]}: reads every
+ * {@code results-*.csv} the trace listener wrote into trace-dir and writes
+ * {@code trace-matrix.md} and {@code trace-matrix.csv} next to them. With a test classes
+ * directory (on the classpath), tests that carry {@link Requirement} but did not run are
+ * listed as not executed, so their requirements are NOT RUN rather than NOT COVERED.
+ * Exits 2 if a test names an unknown requirement.
  */
 public final class TraceReport {
 
@@ -19,13 +27,14 @@ public final class TraceReport {
     }
 
     public static void main(String[] args) throws IOException {
-        if (args.length != 2) {
-            System.err.println("usage: TraceReport <requirements.csv> <trace-dir>");
+        if (args.length != 2 && args.length != 3) {
+            System.err.println("usage: TraceReport <requirements.csv> <trace-dir> [<test-classes-dir>]");
             System.exit(64);
         }
         Path dir = Path.of(args[1]);
         Files.createDirectories(dir);
-        TraceMatrix m = TraceMatrix.build(readRequirements(Path.of(args[0])), readExecutions(dir));
+        List<TraceMatrix.Execution> declared = args.length == 3 ? declaredLinks(Path.of(args[2])) : List.of();
+        TraceMatrix m = TraceMatrix.build(readRequirements(Path.of(args[0])), readExecutions(dir), declared);
         Files.writeString(dir.resolve("trace-matrix.md"), m.toMarkdown("Requirements trace matrix"),
                 StandardCharsets.UTF_8);
         Files.writeString(dir.resolve("trace-matrix.csv"), m.toCsv(), StandardCharsets.UTF_8);
@@ -86,6 +95,65 @@ public final class TraceReport {
                     Long.parseLong(f.get(3)), f.get(4)));
         }
         return out;
+    }
+
+    private static final Set<String> TEST_ANNOTATIONS = Set.of(
+            "org.junit.jupiter.api.Test", "org.junit.jupiter.api.RepeatedTest", "org.junit.jupiter.api.TestFactory",
+            "org.junit.jupiter.api.TestTemplate", "org.junit.jupiter.params.ParameterizedTest");
+
+    /**
+     * Every JUnit test method under {@code classesDir} that carries {@link Requirement} (on the
+     * method or its class), as a {@code NOT_EXECUTED} link with the listener's test ID
+     * ({@code SimpleClassName#method}). The classes must be on this program's classpath.
+     */
+    public static List<TraceMatrix.Execution> declaredLinks(Path classesDir) throws IOException {
+        List<TraceMatrix.Execution> out = new ArrayList<>();
+        if (!Files.isDirectory(classesDir)) {
+            return out;
+        }
+        List<Path> classFiles;
+        try (Stream<Path> files = Files.walk(classesDir)) {
+            classFiles = files.filter(p -> p.toString().endsWith(".class")).sorted().toList();
+        }
+        ClassLoader loader = TraceReport.class.getClassLoader();
+        for (Path p : classFiles) {
+            String rel = classesDir.relativize(p).toString().replace(File.separatorChar, '.');
+            String name = rel.substring(0, rel.length() - ".class".length());
+            Class<?> c;
+            try {
+                c = Class.forName(name, false, loader);
+            } catch (ClassNotFoundException | LinkageError e) {
+                throw new IllegalStateException("test class " + name + " is not loadable from the classpath", e);
+            }
+            Requirement onClass = c.getAnnotation(Requirement.class);
+            for (Method m : c.getDeclaredMethods()) {
+                if (!isTestMethod(m)) {
+                    continue;
+                }
+                Set<String> reqs = new LinkedHashSet<>();
+                if (onClass != null) {
+                    reqs.addAll(List.of(onClass.value()));
+                }
+                Requirement onMethod = m.getAnnotation(Requirement.class);
+                if (onMethod != null) {
+                    reqs.addAll(List.of(onMethod.value()));
+                }
+                for (String r : reqs) {
+                    out.add(new TraceMatrix.Execution(r, c.getSimpleName() + "#" + m.getName(),
+                            TraceMatrix.Status.NOT_EXECUTED, 0, "declared"));
+                }
+            }
+        }
+        return out;
+    }
+
+    private static boolean isTestMethod(Method m) {
+        for (Annotation a : m.getAnnotations()) {
+            if (TEST_ANNOTATIONS.contains(a.annotationType().getName())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static final String EXECUTIONS_HEADER = "requirement,test,status,duration_ms,suite";

@@ -73,7 +73,11 @@ tasks.register<JavaExec>("traceMatrix") {
     description = "Writes build/trace/trace-matrix.{md,csv} from requirements.csv and the executed tests."
     group = "verification"
     mainClass.set("dev.dth.harness.trace.TraceReport")
-    classpath = sourceSets.main.get().runtimeClasspath
-    args(file("requirements.csv").absolutePath, traceDir.absolutePath)
+    // Test classes are on the classpath so tests that did not run still count as linked
+    // (their requirements are NOT RUN, not NOT COVERED).
+    classpath = sourceSets.test.get().runtimeClasspath
+    args(file("requirements.csv").absolutePath, traceDir.absolutePath,
+        sourceSets.test.get().java.destinationDirectory.get().asFile.absolutePath)
+    dependsOn(tasks.named("testClasses"))
     mustRunAfter(tasks.test, e2eTest)
 }

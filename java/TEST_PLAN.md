@@ -76,12 +76,15 @@ verification method). There are 24 in total: 18 verified by unit tests and 6 by 
   `build/trace/trace-matrix.{md,csv}`. Each requirement gets one of four verdicts:
   * **PASS**: at least one linked test passed and none failed.
   * **FAIL**: any linked test failed.
-  * **NOT RUN**: linked tests exist but all were skipped or none were executed.
+  * **NOT RUN**: linked tests exist but all were skipped or none were executed. Linked
+    tests that did not run are found in the compiled test classes and listed as
+    `declared: ... -> NOT_EXECUTED`.
   * **NOT COVERED**: no test references the requirement.
 
   The task exits non-zero if a test names an ID that is not in `requirements.csv`.
-* In CI only the unit suite runs, so the six DTH-APP requirements show as NOT COVERED
-  there. That is expected: they are verified by the local emulator run below.
+* In CI only the unit suite runs, so the six DTH-APP requirements show as NOT RUN there
+  (their e2e tests exist but were not executed). They are verified by the local emulator
+  run below.
 
 ## 5. Test report (recorded run)
 
@@ -94,7 +97,7 @@ Environment (`results/java-atd-api34-tcg/device_info.txt`):
 
 | suite | result | time | evidence |
 |---|---|---|---|
-| unit (`./gradlew test`) | **103 passed**, 0 failed, 0 skipped (JUnit XML test cases, parameterized invocations counted individually) | 0.78 s summed test time | `results/java-atd-api34-tcg/junit-unit/` |
+| unit (`./gradlew test`) | **105 passed**, 0 failed, 0 skipped (JUnit XML test cases, parameterized invocations counted individually) | 0.56 s summed test time | `results/java-atd-api34-tcg/junit-unit/` |
 | e2e (`scripts/run_e2e.sh`) | **13 passed**, 0 failed, 1 skipped (the opt-in demo) | 139.5 s suite time, of which 68.2 s inside test methods; 2 min 40 s wall clock for the whole script | `results/java-atd-api34-tcg/junit-e2e/`, `e2e-run.log` |
 | trace matrix | **24 / 24 requirements PASS**, 0 FAIL, 0 NOT RUN, 0 NOT COVERED | | `results/java-atd-api34-tcg/trace/trace-matrix.md` |
 | failure-artifact demo (`-Ddth.demo=true`) | 1 failed as intended. Screenshot, page source, logcat and failure were captured | 65 s build | `results/java-atd-api34-tcg/e2e-demo-failure/` |

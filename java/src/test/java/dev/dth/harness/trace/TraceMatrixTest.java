@@ -1,6 +1,7 @@
 package dev.dth.harness.trace;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -96,6 +97,36 @@ class TraceMatrixTest {
         assertTrue(md.contains("2 requirements: 1 PASS, 1 FAIL, 0 NOT RUN, 0 NOT COVERED."), md);
         assertTrue(md.contains("e2e: `E#f` -> FAILED"), md);
         assertTrue(Files.readString(dir.resolve("trace-matrix.csv")).startsWith("requirement,title,method,verdict"));
+    }
+
+    @Test
+    void declaredButNotExecutedTestsMakeTheRequirementNotRun() {
+        List<Req> reqs = List.of(new Req("R-1", "one", "unit"), new Req("R-2", "two", "e2e"),
+                new Req("R-3", "three", "e2e"));
+        Execution ran = new Execution("R-1", "A#b", Status.PASSED, 3, "unit");
+        List<Execution> declared = List.of(
+                new Execution("R-1", "A#b", Status.NOT_EXECUTED, 0, "declared"),
+                new Execution("R-2", "E#f", Status.NOT_EXECUTED, 0, "declared"));
+        TraceMatrix m = TraceMatrix.build(reqs, List.of(ran), declared);
+        assertEquals(List.of(Verdict.PASS, Verdict.NOT_RUN, Verdict.NOT_COVERED),
+                m.rows().stream().map(TraceMatrix.Row::verdict).toList());
+        assertEquals(List.of(ran), m.rows().get(0).executions(), "a test that ran is not also listed as declared");
+        assertTrue(m.toCsv().contains("R-2,two,e2e,NOT RUN,declared:E#f,0,0,0"), m.toCsv());
+    }
+
+    @Test
+    void declaredLinksAreReadFromTheCompiledTests() throws Exception {
+        Path testClasses = Path.of(TraceMatrixTest.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+        List<Execution> d = TraceReport.declaredLinks(testClasses);
+        assertTrue(d.stream().allMatch(e -> e.status() == Status.NOT_EXECUTED), d::toString);
+        // method-level, on the e2e suite that a unit run does not execute
+        assertTrue(d.contains(new Execution("DTH-APP-004", "ProbeAppE2eTest#crashModeCrashIsInLogcatAndAppLeavesForeground",
+                Status.NOT_EXECUTED, 0, "declared")), d::toString);
+        // class-level annotation applies to each test method of the class
+        assertTrue(d.contains(new Execution("DTH-TRC-001", "TraceMatrixTest#verdictRules",
+                Status.NOT_EXECUTED, 0, "declared")), d::toString);
+        // tests without @Requirement are not linked
+        assertFalse(d.stream().anyMatch(e -> e.testId().endsWith("#demoFailureArtifacts")), d::toString);
     }
 
     @Test

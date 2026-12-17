@@ -221,7 +221,7 @@ What ran (`results/java-atd-api34-tcg/`, same AVD and image as above, `-accel of
 
 | what | result | source |
 |---|---|---|
-| Java unit tests | **103 passed**, 0 failed (JUnit XML test cases, parameterized invocations counted), 0.78 s total test time | `junit-unit/` |
+| Java unit tests | **105 passed**, 0 failed (JUnit XML test cases, parameterized invocations counted), 0.56 s total test time | `junit-unit/` |
 | Appium e2e suite on the emulator | **13 passed**, 0 failed, 1 skipped (opt-in demo); 139.5 s suite time (68.2 s inside test methods), 2 min 40 s for the whole script incl. Appium start | `junit-e2e/`, `e2e-run.log` |
 | requirements trace matrix | **24 / 24 PASS** | `trace/trace-matrix.md` |
 | failure-artifact demo (`-Ddth.demo=true`) | failed as intended; artifacts captured | `e2e-demo-failure/` |

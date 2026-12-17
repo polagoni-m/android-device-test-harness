@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Java crashes" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:49:32.252Z" hostname="host" time="0.008">
+<testsuite name="Java crashes" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-17T05:57:47.717Z" hostname="host" time="0.008">
   <properties/>
-  <testcase name="processPidAndExceptionAreExtracted()" classname="dev.dth.harness.parse.LogcatParserTest$JavaCrashes" time="0.002"/>
-  <testcase name="systemServerCrashIsAttributedToSystemServer()" classname="dev.dth.harness.parse.LogcatParserTest$JavaCrashes" time="0.001"/>
+  <testcase name="processPidAndExceptionAreExtracted()" classname="dev.dth.harness.parse.LogcatParserTest$JavaCrashes" time="0.003"/>
+  <testcase name="systemServerCrashIsAttributedToSystemServer()" classname="dev.dth.harness.parse.LogcatParserTest$JavaCrashes" time="0.0"/>
   <testcase name="recorded emulator logcat (repro-demo bundle) parses to the probe's crash" classname="dev.dth.harness.parse.LogcatParserTest$JavaCrashes" time="0.002"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

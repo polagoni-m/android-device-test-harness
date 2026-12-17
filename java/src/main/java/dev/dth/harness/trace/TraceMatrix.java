@@ -16,10 +16,12 @@ import java.util.TreeSet;
  * <p>Verdict rules: FAIL if any linked test failed or aborted; PASS if at least one linked
  * test passed and none failed; NOT RUN if linked tests exist but all were skipped or were
  * not executed in the collected runs; NOT COVERED if no test references the requirement.
+ * Links of tests that were not executed (e.g. the e2e suite in a unit-only run) come from
+ * the compiled test classes ({@link TraceReport#declaredLinks}) as {@code NOT_EXECUTED}.
  */
 public final class TraceMatrix {
 
-    public enum Status { PASSED, FAILED, ABORTED, SKIPPED }
+    public enum Status { PASSED, FAILED, ABORTED, SKIPPED, NOT_EXECUTED }
 
     public enum Verdict { PASS, FAIL, NOT_RUN, NOT_COVERED }
 
@@ -46,6 +48,26 @@ public final class TraceMatrix {
     }
 
     public static TraceMatrix build(List<Req> requirements, List<Execution> executions) {
+        return build(requirements, executions, List.of());
+    }
+
+    /**
+     * As {@link #build(List, List)}, plus {@code declared}: links found in the test code
+     * (status {@code NOT_EXECUTED}). A declared link is kept only if that test did not run,
+     * so a requirement whose tests exist but were not executed is NOT RUN, not NOT COVERED.
+     */
+    public static TraceMatrix build(List<Req> requirements, List<Execution> executions, List<Execution> declared) {
+        Set<String> executed = new java.util.HashSet<>();
+        for (Execution e : executions) {
+            executed.add(e.requirementId() + "\n" + e.testId());
+        }
+        List<Execution> all = new ArrayList<>(executions);
+        for (Execution d : declared) {
+            if (executed.add(d.requirementId() + "\n" + d.testId())) {
+                all.add(d);
+            }
+        }
+        executions = all;
         Map<String, Req> byId = new LinkedHashMap<>();
         for (Req r : requirements) {
             if (byId.put(r.id(), r) != null) {
@@ -114,6 +136,7 @@ public final class TraceMatrix {
                     case PASSED -> pass++;
                     case FAILED, ABORTED -> fail++;
                     case SKIPPED -> skip++;
+                    case NOT_EXECUTED -> { }
                     default -> throw new IllegalStateException();
                 }
             }
