@@ -278,3 +278,7 @@ under `results/`.
 * The `results/finding-watchdog-meminfo` evidence comes from the stock
   `android-34;default` image under the same software emulation; it was not
   reproduced on the `aosp_atd` image.
+
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
