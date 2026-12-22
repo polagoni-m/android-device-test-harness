@@ -1,5 +1,9 @@
 # android-device-test-harness
 
+![pytest device suite on the Android Emulator: 18 passed](docs/media/demo.gif)
+
+*pytest black-box device suite driving the Android Emulator over ADB (app lifecycle and crash capture, battery HAL, input, kernel probes, network toggles, sensors): 18 passed (replay of the committed log `results/atd-api34-tcg/pytest-functional.log`, sped up; emulator, not a physical device)*
+
 A small embedded-style test harness that drives an Android device programmatically
 over ADB and runs **black-box** tests against it: it only uses what a host can see
 through `adb` (shell, `am`, `pm`, `dumpsys`, `cmd`, `svc`, `settings`, `input`,
