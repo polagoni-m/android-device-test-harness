@@ -31,17 +31,17 @@ Android Emulator 37.3.10, AVD `dth_atd34` (`pixel_5` device profile), image `sys
 | boot-to-ready + reboot soak (separate, earlier session on the same AVD) | **2 passed**, 925.6 s | `results/atd-api34-tcg/pytest-reboot.log`, `junit-reboot.xml` |
 | `adb reboot` -> adb back / `sys.boot_completed` / PM+AM ready | 77.4 s / 214.5 s / 219.8 s | `metrics-reboot.json` (`boot`) |
 | kernel start -> `boot_progress_start` -> `enable_screen` | 67.1 s -> 200.5 s (events log, ms since kernel start) | `metrics-reboot.json` (`boot.boot_progress_ms`) |
-| reboot soak, 3 cycles: `boot_completed` | 173.3 / 179.5 / 183.5 s, 0 system_server crashes | `soak.csv`, `metrics-reboot.json` (`soak`) |
+| reboot soak, 3 cycles: `boot_completed` | 173.3 / 179.5 / 183.5 s, 0 system_server crashes in the crash log buffer | `soak.csv`, `metrics-reboot.json` (`soak`) |
 | probe cold launch (`am start -W` TotalTime) | 3641 ms | `metrics-functional.json` (`app`) |
 | airplane mode off -> default network back, 3 cycles | 19.3 / 22.2 / 31.8 s (median 22.2 s) | `metrics-functional.json` (`network.airplane`) |
-| Wi-Fi off -> default network moves to netId 105; Wi-Fi on -> back | 5.1 s | `metrics-functional.json` (`network.wifi`) |
+| Wi-Fi off -> default network moves to netId 105; Wi-Fi on -> Wi-Fi reports enabled and a default network is present | 5.1 s | `metrics-functional.json` (`network.wifi`) |
 | `adb emu power capacity N` -> sysfs + BatteryService both = N | 1.0-1.4 s (N = 37, 5, 100) | `metrics-functional.json` (`battery.hal_propagation_s`) |
 | `dumpsys battery set level 15` | framework shows 15, sysfs stays 100 | `metrics-functional.json` (`battery.framework_override`) |
 | `adb emu sensor set acceleration` -> value seen in app (+-0.05) | 1.2 / 1.5 / 5.0 s for 3 vectors | `metrics-functional.json` (`sensors`) |
 | `kill -SEGV` on the app | debuggerd report + zygote reap; `tombstone_00` written | `metrics-functional.json` (`crash.native`) |
 | taps / key events verified in the app | 3 / 3 | `metrics-functional.json` (`input`) |
 | system_server restarted during functional session | no | `metrics-functional.json` |
-| re-run on a freshly booted emulator, after the fixes below | **18 passed**, 0 failed, 629.7 s; cold launch 8013 ms; airplane recovery median 15.3 s; Wi-Fi back 8.7 s; battery 6.1-8.3 s; accelerometer 1.0-4.0 s; tombstone not written (tombstoned notify failed) | `results/atd-api34-tcg-verify/` |
+| re-run on a freshly booted emulator, after the fixes below | **18 passed**, 0 failed, 629.7 s; cold launch 8013 ms; airplane recovery median 15.3 s; Wi-Fi enabled with a default network 8.7 s; battery 6.1-8.3 s; accelerometer 1.0-4.0 s; tombstone not written (tombstoned notify failed) | `results/atd-api34-tcg-verify/` |
 
 ### Failures the harness caught (and how they were isolated)
 
@@ -118,7 +118,7 @@ results/             recorded outputs of local emulator runs
 | `test_battery.py` | `dumpsys battery set` changes the framework value but **not** sysfs; `adb emu power capacity` changes sysfs **and** BatteryService (timed); AC plug/unplug | framework vs. kernel power_supply / health HAL |
 | `test_sensors.py` | `adb emu sensor set acceleration x:y:z` values arrive in the app's `SensorEventListener` (+-0.05), and sensorservice lists the app's connection | emulator -> sensors HAL -> sensorservice -> app |
 | `test_kernel_probe.py` | `/proc/version` vs `uname -r`; ro.* props are read-only; `/proc/meminfo` MemTotal vs `free` (sysinfo(2)) within 1 %; SELinux enforcing; dmesg (root); health + sensors HALs registered with servicemanager / hwservicemanager | kernel, init/property service, servicemanager |
-| `test_boot.py` | reboot -> adb back -> `sys.boot_completed` -> PM/AM answering, with `boot_progress_*` stages in order; reboot-loop soak (N cycles, no system_server crash) | whole stack |
+| `test_boot.py` | reboot -> adb back -> `sys.boot_completed` -> PM/AM answering, with `boot_progress_*` stages in order; reboot-loop soak (N cycles, no system_server crash in the crash log buffer) | whole stack |
 
 `test_repro_demo.py` is an intentionally failing test (only with `DTH_DEMO=1`) used to
 show what a repro bundle looks like.
@@ -128,7 +128,9 @@ show what a repro bundle looks like.
 When a device test fails, a pytest hook writes `results/<run>/repro/<test>-<time>/`:
 
 * `repro.sh` - the exact adb command sequence that test issued, replayable with
-  `SERIAL=emulator-5554 ./repro.sh` (polling loops are collapsed to one line with a count),
+  `SERIAL=emulator-5554 ./repro.sh` (polling loops are collapsed to one line with a count). Install the probe app first
+  (`adb install app/build/dth-probe.apk`): the suite installs it once per session, before the
+  recorded commands,
 * `commands.json` - same sequence with return codes and durations,
 * `failure.txt`, `getprop.txt`, `logcat_all.txt`, `logcat_crash.txt`,
   `dumpsys_{battery,connectivity,activity,sensorservice,power}.txt`, `window_focus.txt`,
@@ -143,6 +145,9 @@ python -m dth bundle --name stuck-ui      # snapshot the device right now
 ```
 
 ## Running it
+
+On Windows, clone with `git clone -c core.longpaths=true`: some committed result paths are more than 150
+characters long.
 
 ```
 DTH_IMAGE="system-images;android-34;aosp_atd;x86_64" DTH_AVD=dth_atd34 \

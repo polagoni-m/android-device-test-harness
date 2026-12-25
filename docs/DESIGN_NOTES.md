@@ -149,7 +149,7 @@ and `free` must agree within 1 % ([`tests/device/test_kernel_probe.py`](../tests
 | Soak, 3 cycles, boot_completed | 173.27 / 179.49 / 183.45 s | `tests/device/test_boot.py` | [`results/atd-api34-tcg/metrics-reboot.json`](../results/atd-api34-tcg/metrics-reboot.json), [`results/atd-api34-tcg/soak.csv`](../results/atd-api34-tcg/soak.csv) |
 | Probe cold launch (`am start -W`) | 3641 ms | `tests/device/test_app_lifecycle.py` | [`results/atd-api34-tcg/metrics-functional.json`](../results/atd-api34-tcg/metrics-functional.json) |
 | Airplane mode recovery, 3 cycles | median 22.24 s (max 31.78 s) | `tests/device/test_network.py` | [`results/atd-api34-tcg/metrics-functional.json`](../results/atd-api34-tcg/metrics-functional.json) |
-| Wi-Fi off and on, default network back | 5.08 s | `tests/device/test_network.py` | [`results/atd-api34-tcg/metrics-functional.json`](../results/atd-api34-tcg/metrics-functional.json) |
+| Wi-Fi off and on, Wi-Fi enabled with a default network | 5.08 s | `tests/device/test_network.py` | [`results/atd-api34-tcg/metrics-functional.json`](../results/atd-api34-tcg/metrics-functional.json) |
 | First functional run | 16 passed, 2 failed (input focus held by an ANR dialog) | `scripts/run_device_tests.sh` | [`results/atd-api34-tcg/run1-functional/`](../results/atd-api34-tcg/run1-functional/) |
 | Re-run on a fresh emulator | 18 passed, 629.7 s | `scripts/run_device_tests.sh` | [`results/atd-api34-tcg-verify/pytest-functional.log`](../results/atd-api34-tcg-verify/pytest-functional.log) |
 | Java unit tests | 105 passed | `./gradlew test` | [`results/java-atd-api34-tcg/junit-unit/`](../results/java-atd-api34-tcg/junit-unit/) |
